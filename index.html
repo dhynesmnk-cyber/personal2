@@ -7,12 +7,12 @@
 <meta name="description" content="I help leaders decide what AI is worth building, work with engineers to make it reliable, and help teams use it. Production AI systems for Wärtsilä USA. Eight years of change that stuck.">
 <style>
   :root{
-    --cream:#F7F3EA;--sage:#ECF2EC;--card:#FFFFFF;
+    --cream:#F7F3EA;--sage:#ECF2EC;--card:#FFFFFF;--block:var(--cream);
     --ink:#1D2B23;--muted:#56655C;--faint:#87948B;
     --forest:#1E5B41;--forest-2:#174934;--forest-3:#2D6A4F;--forest-soft:#E4EFE7;--forest-line:#CFE0D4;
     --sand:#F0E7D6;--sand-ink:#8A6D3B;--sand-line:#E2D5BC;
     --pass:#2F6B4F;--warn:#B5761F;--refuse:#A33A2A;
-    --line:#E6E0D4;--line-2:#D8D2C4;
+    --line:#E6E0D4;--line-2:#D8D2C4;--btn-ink:#fff;
     --shadow:0 1px 2px rgba(29,43,35,.05),0 6px 18px rgba(29,43,35,.06);
     --shadow-lg:0 14px 34px rgba(29,43,35,.12);
     --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
@@ -20,11 +20,20 @@
     --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
     --maxw:1080px;--casew:920px;--r:18px;--ease:cubic-bezier(.22,.68,.24,1);
   }
+  .theme-dark{
+    --cream:#0E1F16;--sage:#143024;--card:#163026;--block:#0E1F16;
+    --ink:#E9F1EA;--muted:#A7BBAE;--faint:#7E9488;
+    --forest:#6FCF9F;--forest-2:#8ADBB4;--forest-3:#5FBF95;--forest-soft:rgba(111,207,159,.14);--forest-line:rgba(111,207,159,.32);
+    --sand:rgba(216,178,106,.14);--sand-ink:#D8B26A;--sand-line:rgba(216,178,106,.3);
+    --line:rgba(233,241,234,.10);--line-2:rgba(233,241,234,.20);--btn-ink:#06130D;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+    --shadow-lg:0 16px 40px rgba(0,0,0,.5);
+  }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
   body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17.5px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden;}
   ::selection{background:rgba(30,91,65,.18);}
-  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.16;margin:0 0 .5em;letter-spacing:-.012em;color:var(--ink);}
+  h1,h2,h3,h4{font-family:var(--serif);font-weight:600;line-height:1.18;margin:0 0 .5em;letter-spacing:-.012em;color:var(--ink);}
   h1{font-size:clamp(2.1rem,4.8vw,3.3rem);}
   h2{font-size:clamp(1.5rem,3vw,2.15rem);}
   h3{font-size:1.2rem;}
@@ -37,13 +46,34 @@
   .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--forest);margin-bottom:.9rem;}
   .lead{font-size:1.12rem;color:var(--muted);max-width:64ch;}
   .view{display:none;}.view.active{display:block;}
-  section{padding:88px 0;border-top:1px solid var(--line);position:relative;}
-  section::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 52% at 85% 0%,rgba(30,91,65,.05),transparent 70%),radial-gradient(44% 44% at 6% 100%,rgba(255,255,255,.5),transparent 70%);}
-  #view-home>section:nth-of-type(odd){background:var(--cream);}
-  #view-home>section:nth-of-type(even){background:var(--sage);}
+  section{padding:88px 0;border-top:1px solid var(--line);position:relative;background:var(--block);}
+  section::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 52% at 85% 0%,rgba(30,91,65,.05),transparent 70%),radial-gradient(44% 44% at 6% 100%,rgba(255,255,255,.5),transparent 70%);transform:translateY(var(--gy,0px));}
+  .block-cream{--block:var(--cream);}
+  .block-sage{--block:var(--sage);}
+  .theme-dark::before{background:radial-gradient(56% 56% at 82% 0%,rgba(111,207,159,.14),transparent 68%),radial-gradient(46% 46% at 8% 100%,rgba(216,178,106,.06),transparent 70%);}
   .cwrap>.csection:nth-of-type(even){background:rgba(30,91,65,.035);}
+  .csection.theme-dark{background:var(--block);border-radius:20px;padding:40px;margin:24px 0;border-top:none;}
+  .csection.theme-dark::before{content:"";position:absolute;inset:0;border-radius:20px;pointer-events:none;background:radial-gradient(56% 56% at 82% 0%,rgba(111,207,159,.14),transparent 68%);}
+  .csection{position:relative;}
 
   #progress{position:fixed;top:0;left:0;height:3px;width:0;background:linear-gradient(90deg,var(--forest),var(--forest-3));z-index:100;transition:width .12s linear;}
+
+  /* chapter spine */
+  .spine{position:fixed;left:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:26px;z-index:40;}
+  .spine::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line-2);}
+  .spine::after{content:"";position:absolute;left:5px;top:6px;width:2px;height:calc(var(--sp,0)*100%);max-height:calc(100% - 12px);background:var(--forest);transition:height .15s linear;}
+  .spine a{width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--line-2);position:relative;z-index:1;transition:.25s;}
+  .spine a.on{border-color:var(--forest);background:var(--forest);box-shadow:0 0 0 4px var(--forest-soft);}
+  .spine a::after{content:attr(data-label);position:absolute;left:22px;top:50%;transform:translateY(-50%);font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--card);border:1px solid var(--line);padding:3px 9px;border-radius:6px;white-space:nowrap;opacity:0;pointer-events:none;transition:.2s;box-shadow:var(--shadow);}
+  .spine a:hover::after{opacity:1;}
+  @media(max-width:1180px){.spine{display:none;}}
+
+  /* persistent primary CTA */
+  .float-cta{position:fixed;right:22px;bottom:22px;z-index:60;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;background:linear-gradient(135deg,var(--forest),var(--forest-3));color:#fff;font-weight:600;font-size:.95rem;box-shadow:0 12px 34px rgba(30,91,65,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:.35s var(--ease);}
+  .float-cta.show{opacity:1;transform:none;pointer-events:auto;}
+  .float-cta:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 16px 40px rgba(30,91,65,.45);}
+  .float-cta .arr{transition:transform .2s;}
+  .float-cta:hover .arr{transform:translateX(4px);}
 
   header.nav{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
   .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:18px;}
@@ -54,20 +84,26 @@
   nav.links a:hover{color:var(--forest);text-decoration:none;}
   nav.links a:not(.btn)::after{content:"";position:absolute;left:0;bottom:-4px;width:0;height:1.5px;background:var(--forest);transition:width .25s var(--ease);}
   nav.links a:not(.btn):hover::after{width:100%;}
-  .btn{display:inline-block;padding:12px 22px;border-radius:12px;font-size:.92rem;font-weight:600;border:1px solid var(--forest);background:var(--forest);color:#fff;cursor:pointer;transition:.18s var(--ease);}
+  .btn{display:inline-block;padding:12px 22px;border-radius:12px;font-size:.92rem;font-weight:600;border:1px solid var(--forest);background:var(--forest);color:var(--btn-ink);cursor:pointer;transition:.18s var(--ease);}
   .btn:hover{background:var(--forest-2);text-decoration:none;transform:translateY(-1px);box-shadow:0 8px 22px rgba(30,91,65,.22);}
   .btn.ghost{background:transparent;color:var(--forest);}
   .btn.ghost:hover{background:var(--forest-soft);}
+  .btn.ghost.light{border-color:rgba(255,255,255,.5);color:#EAF4EE;}
+  .btn.ghost.light:hover{background:rgba(255,255,255,.12);}
   .btn.sm{padding:8px 15px;font-size:.82rem;}
+  .btn.primary{padding:16px 30px;font-size:1.02rem;border-radius:14px;background:linear-gradient(135deg,var(--forest),var(--forest-3));border:none;color:#fff;box-shadow:0 10px 30px rgba(30,91,65,.3);display:inline-flex;align-items:center;gap:10px;}
+  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(30,91,65,.4);}
+  .btn.primary .arr{transition:transform .2s;}
+  .btn.primary:hover .arr{transform:translateX(5px);}
   @media(max-width:860px){nav.links a.hide-sm{display:none;}}
 
   .hero{padding:96px 0 68px;}
   .hero::before{background:radial-gradient(58% 58% at 74% 0%,rgba(30,91,65,.09),transparent 66%),radial-gradient(48% 48% at 8% 92%,rgba(255,255,255,.65),transparent 70%);}
-  .hero h1{margin-bottom:.3em;}
-  .hero .accent-line{color:var(--forest);display:block;font-size:.8em;margin-top:.3em;}
+  .hero h1{margin-bottom:.4em;}
+  .hero .accent-line{color:var(--forest);display:block;font-size:.78em;margin-top:.4em;line-height:1.3;}
   .stamp{font-style:italic;white-space:nowrap;color:var(--forest-3);}
-  .hero .lede{font-size:1.18rem;color:var(--muted);max-width:60ch;margin:1.1em 0 1.9em;}
-  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:2.8rem;}
+  .hero .lede{font-size:1.18rem;color:var(--muted);max-width:60ch;margin:1.3em 0 2em;}
+  .cta-row{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:2.8rem;align-items:center;}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
   .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px;box-shadow:var(--shadow);transition:.25s var(--ease);}
   .stat:hover{transform:translateY(-4px);border-color:var(--forest-line);box-shadow:var(--shadow-lg);}
@@ -81,7 +117,10 @@
   .meta-row{display:flex;flex-wrap:wrap;gap:24px;font-size:.9rem;color:var(--muted);margin-top:.9em;}
   .meta-row strong{color:var(--ink);}
 
-  .three{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  /* scrollytelling: sticky thesis, scrolling evidence */
+  .scrolly{display:grid;grid-template-columns:1fr 1.35fr;gap:48px;align-items:start;}
+  .scrolly-sticky{position:sticky;top:96px;}
+  .three{display:grid;grid-template-columns:1fr;gap:22px;}
   .help-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:var(--shadow);transition:.25s var(--ease);}
   .help-card:hover{transform:translateY(-4px);border-color:var(--forest-line);box-shadow:var(--shadow-lg);}
   .help-card .ic{font-size:1.5rem;}
@@ -89,7 +128,7 @@
   .help-card p{font-size:.95rem;color:var(--muted);margin:0 0 .8em;}
   .help-card ul{margin:0;padding-left:18px;font-size:.9rem;color:var(--muted);}
   .help-card li{margin-bottom:.45em;}
-  @media(max-width:860px){.three{grid-template-columns:1fr;}}
+  @media(max-width:860px){.scrolly{grid-template-columns:1fr;gap:28px;}.scrolly-sticky{position:static;}}
 
   .work-grid{display:grid;grid-template-columns:1fr;gap:22px;}
   .work-card{display:block;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:var(--shadow);transition:.25s var(--ease);color:inherit;cursor:pointer;}
@@ -114,10 +153,13 @@
   .side-card li{margin-bottom:.55em;}
   @media(max-width:860px){.about-grid{grid-template-columns:1fr;}}
 
-  .timeline{border-left:2px solid var(--line-2);margin-left:8px;padding-left:28px;}
+  /* timeline that draws with scroll */
+  .timeline{position:relative;margin-left:8px;padding-left:28px;}
+  .timeline::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--line-2);}
+  .timeline::after{content:"";position:absolute;left:0;top:0;width:2px;height:calc(var(--tl,0)*100%);background:var(--forest);}
   .tl-item{position:relative;padding-bottom:30px;}
-  .tl-item::before{content:"";position:absolute;left:-35px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--forest);border:2px solid var(--cream);transition:.3s;}
-  .tl-item.in::before{box-shadow:0 0 0 4px var(--forest-soft);}
+  .tl-item::before{content:"";position:absolute;left:-33px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--line-2);border:2px solid var(--block);transition:.3s;z-index:1;}
+  .tl-item.on::before{background:var(--forest);box-shadow:0 0 0 4px var(--forest-soft);}
   .tl-item .when{font-family:var(--mono);font-size:.74rem;color:var(--forest);letter-spacing:.05em;}
   .tl-item h3{font-size:1.1rem;margin:.25em 0;}
   .tl-item p{font-size:.93rem;color:var(--muted);margin:0;}
@@ -138,11 +180,13 @@
   .principle p{font-size:.9rem;color:var(--muted);margin:0;}
   @media(max-width:860px){.principles{grid-template-columns:1fr;}}
 
-  #contact{background:var(--cream);}
-  .contact{background:linear-gradient(135deg,var(--forest),var(--forest-3));color:#F2F7F3;border-radius:22px;padding:50px;box-shadow:0 20px 50px rgba(30,91,65,.25);}
+  .contact{background:linear-gradient(135deg,#1E5B41,#2D6A4F);color:#F2F7F3;border-radius:22px;padding:50px;box-shadow:0 20px 50px rgba(30,91,65,.25);position:relative;overflow:hidden;}
+  .contact::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 60% at 85% 0%,rgba(255,255,255,.14),transparent 65%);}
   .contact h2{color:#fff;}.contact .eyebrow{color:#A9D8C4;}.contact a{color:#D6ECE0;}
   .contact p{color:#DCEAE1;}
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:24px;}
+  .contact .btn.primary{background:var(--cream);color:#1E5B41;box-shadow:0 12px 30px rgba(0,0,0,.25);}
+  .contact .btn.primary:hover{background:#fff;}
+  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:28px;position:relative;}
   .contact-grid .cl{font-family:var(--mono);font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:#A9C4B6;margin-bottom:6px;}
   .contact-grid .cv{font-size:.98rem;}
   @media(max-width:860px){.contact-grid{grid-template-columns:1fr;}.contact{padding:32px;}}
@@ -155,9 +199,12 @@
   .mini-stats{display:flex;flex-wrap:wrap;gap:32px;margin:26px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .mini-stat .n{font-family:var(--serif);font-size:1.6rem;color:var(--forest);}
   .mini-stat .l{font-size:.76rem;color:var(--muted);}
-  .pipeline{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;}
-  .step{flex:1;min-width:108px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 11px;text-align:center;box-shadow:var(--shadow);}
-  .step .sn{font-family:var(--mono);font-size:.62rem;color:var(--forest);}
+  /* pipeline that runs with scroll */
+  .pipeline{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;position:relative;background:linear-gradient(90deg,var(--forest-soft) calc(var(--p,0)*100%),transparent 0);border-radius:14px;padding:6px;transition:background .1s linear;}
+  .step{flex:1;min-width:108px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 11px;text-align:center;box-shadow:var(--shadow);opacity:.55;transition:.35s var(--ease);}
+  .step.on{opacity:1;border-color:var(--forest-line);transform:translateY(-2px);}
+  .step .sn{font-family:var(--mono);font-size:.62rem;color:var(--faint);transition:.3s;}
+  .step.on .sn{color:var(--forest);}
   .step .st{font-size:.82rem;font-weight:600;margin-top:4px;color:var(--ink);}
   .step .sd{font-size:.7rem;color:var(--muted);margin-top:3px;}
   .step.gate{background:var(--forest-soft);border-color:var(--forest-line);}
@@ -182,7 +229,7 @@
   .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;}
   .preset{font-family:var(--mono);font-size:.73rem;padding:7px 13px;border-radius:9px;border:1px solid var(--line-2);background:var(--cream);cursor:pointer;color:var(--muted);transition:.14s;}
   .preset:hover{border-color:var(--forest);color:var(--forest);}
-  .preset.active{background:var(--forest);color:#fff;border-color:var(--forest);}
+  .preset.active{background:var(--forest);color:var(--btn-ink);border-color:var(--forest);}
   table.gates{width:100%;border-collapse:collapse;font-size:.86rem;min-width:520px;}
   table.gates th{text-align:left;font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);padding:9px 10px;border-bottom:1px solid var(--line);}
   table.gates td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);}
@@ -231,41 +278,40 @@
   .backlink{display:inline-block;font-family:var(--mono);font-size:.8rem;color:var(--forest);margin-bottom:18px;cursor:pointer;}
 
   .cv-toolbar{display:flex;gap:12px;align-items:center;margin:24px 0 8px;}
-  .cv-toolbar button{font-size:14px;padding:10px 19px;border-radius:10px;border:1px solid var(--forest);background:var(--forest);color:#fff;cursor:pointer;font-weight:600;}
+  .cv-toolbar button{font-size:14px;padding:10px 19px;border-radius:10px;border:1px solid var(--forest);background:var(--forest);color:var(--btn-ink);cursor:pointer;font-weight:600;}
   .cv-page{background:#fff;color:#20281F;border:1px solid var(--line);border-radius:14px;padding:46px 54px;margin:16px 0 40px;font-size:13px;line-height:1.55;box-shadow:var(--shadow-lg);}
   .cv-page h1{font-size:30px;margin:0 0 2px;color:#16241C;}
-  .cv-role{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--forest);margin-bottom:10px;}
+  .cv-role{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#1E5B41;margin-bottom:10px;}
   .cv-contact{font-size:11px;color:#56605A;margin-bottom:16px;}
   .cv-contact span{margin-right:12px;}
-  .cv-page h2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest);border-bottom:1.5px solid #E7E2D8;padding-bottom:5px;margin:20px 0 11px;}
+  .cv-page h2{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#1E5B41;border-bottom:1.5px solid #E7E2D8;padding-bottom:5px;margin:20px 0 11px;}
   .cv-summary{font-size:12.5px;color:#3A443D;}
   .cv-job{margin-bottom:13px;}
   .cv-job .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;}
   .cv-job h3{font-family:var(--serif);font-size:15px;margin:0;color:#16241C;}
   .cv-job .when{font-family:var(--mono);font-size:10px;color:#56605A;white-space:nowrap;}
-  .cv-job .org{font-size:11.5px;color:var(--forest);font-weight:600;margin:1px 0 4px;}
+  .cv-job .org{font-size:11.5px;color:#1E5B41;font-weight:600;margin:1px 0 4px;}
   .cv-job ul{margin:4px 0 0;padding-left:18px;}
   .cv-job li{margin-bottom:3px;font-size:12.5px;color:#2A332C;}
   .cv-two{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:12.5px;color:#2A332C;}
   .cv-page .tag{background:#F3EFE7;border-color:#D7D1C3;color:#1E2622;}
-  .cv-page a{color:var(--forest);}
-  .metric{font-weight:700;color:var(--forest);}
+  .cv-page a{color:#1E5B41;}
+  .metric{font-weight:700;color:#1E5B41;}
 
   footer{padding:38px 0;text-align:center;font-size:.82rem;color:var(--faint);border-top:1px solid var(--line);position:relative;z-index:1;}
 
-  /* larger scroll animations */
-  .reveal{opacity:0;transform:translateY(46px) scale(.985);transition:opacity .9s var(--ease),transform .9s var(--ease);}
+  /* scrollytelling reveals: curtain wipe for headings, settle for cards, fade for copy. No float-up. */
+  .wipe{clip-path:inset(0 0 100% 0);transition:clip-path .9s var(--ease);}
+  .wipe.in{clip-path:inset(0 0 -8% 0);}
+  .reveal{opacity:0;transform:scale(.97);transition:opacity .7s var(--ease),transform .7s var(--ease);}
   .reveal.in{opacity:1;transform:none;}
-  h1.reveal,h2.reveal,h3.reveal,p.reveal,.lead.reveal,.lede.reveal,.pull.reveal,.plain.reveal,.quote.reveal{transform:translateY(68px) scale(.98);filter:blur(6px);transition:opacity 1.05s var(--ease),transform 1.05s var(--ease),filter 1.05s var(--ease);}
-  .reveal.in{filter:blur(0);}
-  .reveal-left{opacity:0;transform:translateX(-44px);transition:opacity .9s var(--ease),transform .9s var(--ease);}
-  .reveal-left.in{opacity:1;transform:none;}
   @media(prefers-reduced-motion:reduce){
-    .reveal,.reveal-left{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;}
-    html{scroll-behavior:auto;}#progress{transition:none;}.live-dot{animation:none;}
+    .wipe{clip-path:none!important;transition:none!important;}
+    .reveal{opacity:1!important;transform:none!important;transition:none!important;}
+    .step{opacity:1!important;}html{scroll-behavior:auto;}#progress{transition:none;}.live-dot{animation:none;}
+    .spine::after{height:100%!important;}.timeline::after{height:100%!important;}
   }
 
-  /* mobile */
   @media(max-width:600px){
     body{font-size:16.5px;}
     section{padding:60px 0;}
@@ -273,25 +319,27 @@
     .wrap,.cwrap{padding:0 18px;}
     .nav-inner{padding:12px 18px;gap:12px;}
     nav.links{gap:14px;}
-    .stat{padding:18px;}
-    .stat .n{font-size:1.55rem;}
+    .stat{padding:18px;}.stat .n{font-size:1.55rem;}
     .looking{padding:24px;}
     .help-card,.work-card,.principle,.res-card,.side-card,.sys,.mock{padding:22px;}
     .contact{padding:26px;}
     .cv-page{padding:26px 22px;}
-    .cta-row .btn{flex:1;text-align:center;}
+    .cta-row .btn{flex:1;text-align:center;justify-content:center;}
     .mini-stats{gap:20px;}
     .step{min-width:88px;}
     .auditor-inputs input{font-size:16px;}
     .wc-nums{gap:20px;}
     .about-grid{gap:28px;}
+    .float-cta{right:16px;bottom:16px;left:16px;justify-content:center;}
+    .csection.theme-dark{padding:26px;}
   }
 
   @media print{
     body{background:#fff;}
-    header.nav,footer,.cv-toolbar,#progress,.no-print{display:none!important;}
+    header.nav,footer,.cv-toolbar,#progress,.no-print,.spine,.float-cta{display:none!important;}
     .view{display:none!important;}.view.active{display:block!important;}
-    .reveal,.reveal-left{opacity:1!important;transform:none!important;filter:none!important;}
+    .wipe{clip-path:none!important;}.reveal{opacity:1!important;transform:none!important;}
+    .step{opacity:1!important;}
     .cv-page{border:none;border-radius:0;padding:0;margin:0;font-size:10.5px;box-shadow:none;}
     .cv-page h2{margin:14px 0 7px;}.cv-job{margin-bottom:9px;}a{color:#000;text-decoration:none;}
   }
@@ -301,6 +349,15 @@
 </head>
 <body>
 <div id="progress" class="no-print"></div>
+<nav class="spine no-print" id="spine" aria-label="Chapters">
+  <a data-view="home" data-scroll="looking" data-label="The offer"></a>
+  <a data-view="home" data-scroll="help" data-label="How I help"></a>
+  <a data-view="home" data-scroll="work" data-label="The work"></a>
+  <a data-view="home" data-scroll="approach" data-label="Rules"></a>
+  <a data-view="home" data-scroll="about" data-label="The story"></a>
+  <a data-view="home" data-scroll="contact" data-label="Contact"></a>
+</nav>
+<a class="float-cta no-print" id="floatCta" data-view="home" data-scroll="contact">Talk about a role <span class="arr">→</span></a>
 
 <header class="nav no-print">
   <div class="nav-inner">
@@ -311,7 +368,8 @@
       <a data-view="home" data-scroll="about" class="hide-sm">About</a>
       <a data-view="home" data-scroll="resources" class="hide-sm">Writing</a>
       <a data-view="home" data-scroll="contact">Contact</a>
-      <a data-view="cv" class="btn sm ghost">Download CV</a>
+      <a data-view="home" data-scroll="contact" class="btn sm">Talk about a role</a>
+      <a data-view="cv" class="hide-sm">CV</a>
     </nav>
   </div>
 </header>
@@ -319,15 +377,15 @@
 <main>
 <!-- HOME -->
 <div class="view active" id="view-home">
-  <section class="hero" id="top" style="border-top:none;">
+  <section class="hero block-cream" id="top" style="border-top:none;">
     <div class="wrap">
       <div class="eyebrow reveal">AI strategy · reliability · enablement</div>
-      <h1 class="reveal">Anyone can build an AI tool in <span class="stamp" data-stamp>December 2026</span>.
+      <h1 class="wipe">Anyone can build an AI tool in <span class="stamp" data-stamp>December 2026</span>.
         <span class="accent-line">Making it work reliably, and getting people to trust it, is the hard part. That is what I do.</span>
       </h1>
       <p class="lede reveal">I help leaders decide what is worth building, work alongside engineers to make it dependable, and help teams change how they work. Eight years of making change stick in hospitality consulting, and production AI systems for Wärtsilä's US data-centre business and others.</p>
       <div class="cta-row reveal">
-        <a class="btn" data-view="home" data-scroll="contact">Get in touch about a role</a>
+        <a class="btn primary" data-view="home" data-scroll="contact">Talk about a role <span class="arr">→</span></a>
         <a class="btn ghost" data-view="home" data-scroll="work">See the work</a>
       </div>
       <div class="stats" data-stagger>
@@ -339,7 +397,7 @@
     </div>
   </section>
 
-  <section id="looking">
+  <section id="looking" class="block-sage">
     <div class="wrap">
       <div class="looking reveal">
         <div class="eyebrow">What I'm looking for</div>
@@ -355,23 +413,27 @@
     </div>
   </section>
 
-  <section id="help">
+  <section id="help" class="block-cream">
     <div class="wrap">
+      <div class="scrolly">
+      <div class="scrolly-sticky">
       <div class="eyebrow reveal">How I help</div>
-      <h2 class="reveal">I work with leaders, teams, and engineers.</h2>
+      <h2 class="wipe">I work with leaders, teams, and engineers.</h2>
       <p class="lead reveal" style="margin-bottom:28px;">Most AI projects stall on the decisions and the people around the technology. I work across all of it.</p>
+      </div>
       <div class="three" data-stagger>
         <div class="help-card reveal"><div class="ic">🧭</div><h3>With leadership</h3><p>Deciding what is worth building, what good looks like, and how you know it is paying off.</p><ul><li>Turned executive AI goals into a governed plan delivery teams could run (Tier-1 firm).</li><li><a href="https://goodpotatoes.netlify.app/" target="_blank" rel="noopener">Good Potatoes</a>: judge AI like any other spend. Return, risk, evidence.</li><li>Board-defensible payback, vendor-negotiation leverage, privacy and compliance.</li></ul></div>
         <div class="help-card reveal"><div class="ic">🌱</div><h3>With teams</h3><p>I write the training myself and coach people to lead the change.</p><ul><li><a href="https://aicoursework.netlify.app/" target="_blank" rel="noopener">AI Without the Sales Pitch</a>: a free, plain-language AI course and tools.</li><li>Eight years coaching venue staff through change that held.</li><li>Coached 50 non-technical winemakers into online B2B trading.</li></ul></div>
         <div class="help-card reveal"><div class="ic">🔧</div><h3>With engineers</h3><p>Technical enough to read the code, shape and test each AI skill, and sign off with evidence.</p><ul><li>49 ingestion gates, eval drift-quarantine, 128 automated tests.</li><li>The model can rank, but a person confirms. Enforced in code.</li><li>Multi-agent pipelines in production.</li></ul></div>
       </div>
+      </div>
     </div>
   </section>
 
-  <section id="work">
+  <section id="work" class="block-sage">
     <div class="wrap">
       <div class="eyebrow reveal">Selected work</div>
-      <h2 class="reveal">Systems I owned, and what happened when things broke.</h2>
+      <h2 class="wipe">Systems I owned, and what happened when things broke.</h2>
       <p class="lead reveal" style="margin-bottom:26px;">Each case study opens with the plain-English story, then goes as deep as you want into the engineering.</p>
       <div class="work-grid" data-stagger>
         <a class="work-card reveal" data-view="coldpath">
@@ -399,10 +461,10 @@
     </div>
   </section>
 
-  <section id="approach">
+  <section id="approach" class="theme-dark">
     <div class="wrap">
       <div class="eyebrow reveal">How I work</div>
-      <h2 class="reveal">Rules I don't bend.</h2>
+      <h2 class="wipe">Rules I don't bend.</h2>
       <div class="principles" data-stagger>
         <div class="principle reveal"><h3>Every rule has a test</h3><p>Each safety check is a small, predictable function with a reason attached, so it can be tested automatically on every change. No black boxes.</p></div>
         <div class="principle reveal"><h3>Refusals stay visible</h3><p>When the system says no, it keeps the record and the reason where a person can see it. Nothing is silently dropped. The loudest problems are the most visible.</p></div>
@@ -411,10 +473,10 @@
     </div>
   </section>
 
-  <section id="about">
+  <section id="about" class="block-cream">
     <div class="wrap">
       <div class="eyebrow reveal">The through-line</div>
-      <h2 class="reveal">Soil to glass, code to customer.</h2>
+      <h2 class="wipe">Soil to glass, code to customer.</h2>
       <div class="about-grid">
         <div>
           <p class="reveal">Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.</p>
@@ -428,10 +490,10 @@
     </div>
   </section>
 
-  <section id="experience">
+  <section id="experience" class="block-sage">
     <div class="wrap">
       <div class="eyebrow reveal">Experience</div>
-      <h2 class="reveal">The timeline</h2>
+      <h2 class="wipe">The timeline</h2>
       <div class="timeline" data-stagger>
         <div class="tl-item reveal"><div class="when">SEPT 2026 TO PRESENT</div><h3>AI systems &amp; strategy advisory</h3><p>Wärtsilä (USA): multi-agent market intelligence, executive triage, briefing. Tier-1 professional services firm: governed tooling strategy and acquisition-analysis engine. Coldpath: account-intelligence engine for a US energy-services company. Reliability, governance and adoption owned end to end.</p></div>
         <div class="tl-item reveal"><div class="when">JAN TO AUG 2026</div><h3>Career break, medical treatment</h3><p>A planned break for treatment and recovery. Returned to client work in September.</p></div>
@@ -443,10 +505,10 @@
     </div>
   </section>
 
-  <section id="resources">
+  <section id="resources" class="block-cream">
     <div class="wrap">
       <div class="eyebrow reveal">Writing &amp; resources</div>
-      <h2 class="reveal">On the record</h2>
+      <h2 class="wipe">On the record</h2>
       <div class="res-grid" data-stagger>
         <a class="res-card reveal" href="https://goodpotatoes.netlify.app/" target="_blank" rel="noopener"><div class="k">Advisory · for leaders</div><h3>Good Potatoes</h3><p>Judge AI like any other spend: return, risk, evidence. 18 pieces on AI ROI, privacy and vendor contracts, including the Privacy Act duty for automated decisions starting 10 December, plus a 26-chapter Hospitality Tools Resource.</p><span class="go">goodpotatoes.netlify.app →</span></a>
         <a class="res-card reveal" href="https://aicoursework.netlify.app/" target="_blank" rel="noopener"><div class="k">Enablement · free course</div><h3>AI Without the Sales Pitch</h3><p>A plain-language AI course with free tools and Q&amp;A. No hype, no sales pitch. Built to show non-technical people what good looks like.</p><span class="go">aicoursework.netlify.app →</span></a>
@@ -456,12 +518,13 @@
     </div>
   </section>
 
-  <section id="contact">
+  <section id="contact" class="theme-dark">
     <div class="wrap">
       <div class="contact reveal">
         <div class="eyebrow">Contact</div>
         <h2>Let's talk about a role.</h2>
         <p style="color:#C7CCC7;max-width:60ch;">If you are hiring someone to own AI reliability and adoption, across the leadership conversation, the engineering, and the people, I would welcome a chat. I can walk you through the live demos too.</p>
+        <div class="cta-row" style="margin:1.6rem 0 0;"><a class="btn primary" href="mailto:d.hynes.mnk@gmail.com?subject=Role%20enquiry">Email me about a role <span class="arr">→</span></a><a class="btn ghost light" href="tel:+61411039718">+61 411 039 718</a></div>
         <div class="contact-grid">
           <div><div class="cl">Email</div><div class="cv"><a href="mailto:d.hynes.mnk@gmail.com?subject=Role%20enquiry">d.hynes.mnk@gmail.com</a></div></div>
           <div><div class="cl">Phone</div><div class="cv"><a href="tel:+61411039718">+61 411 039 718</a></div></div>
@@ -494,11 +557,11 @@
     </div>
     <div class="csection" style="border-top:none;padding-top:8px;">
       <div class="eyebrow reveal">The plain-English story</div>
-      <h2 class="reveal">Lists tell you who exists. They never tell you who you are missing.</h2>
+      <h2 class="wipe">Lists tell you who exists. They never tell you who you are missing.</h2>
       <p class="muted reveal">The client sells demand-response services to cold-chain operators: refrigerated warehouses and distribution centres. Like most sales teams, they bought lists, scraped directories, and asked reps to find more. Those lists quietly include existing customers under their subsidiaries' names, and arrive with no evidence attached.</p>
       <p class="muted reveal">So we reframed the question: which companies in our market are absent from our CRM, and why would they take the call? The answer was regulatory. Any US facility holding more than 10,000 lb of anhydrous ammonia must file a Risk Management Plan with the EPA, and those filings are public: name, address, industry, chemical quantity, accident history, grid region. That makes the register a near-complete, regularly updated census of the cold-chain market, free of charge.</p>
       <div class="plain reveal"><h3>What I owned</h3><p>Fetching the data was the easy part. The real work was deciding what may be trusted, what a person must review, and what must never reach outbound, then proving those decisions in code. The model can rank a lead. A person confirms it. That policy lives in the export filter.</p></div>
-      <div class="pipeline" data-stagger>
+      <div class="pipeline" data-stagger data-run>
         <div class="step reveal"><div class="sn">01</div><div class="st">Public register</div><div class="sd">1,382 EPA filings</div></div>
         <div class="step reveal"><div class="sn">02</div><div class="st">Safety gates</div><div class="sd">pass / warn / refuse</div></div>
         <div class="step reveal"><div class="sn">03</div><div class="st">Entity resolution</div><div class="sd">same company, many names</div></div>
@@ -511,7 +574,7 @@
     </div>
     <div class="csection">
       <div class="eyebrow reveal">Two bugs caught before launch</div>
-      <h2 class="reveal">The defects that became permanent guardrails.</h2>
+      <h2 class="wipe">The defects that became permanent guardrails.</h2>
       <p class="muted reveal">Both of these are real, measured failures from the live data. Each one is now a regression test: if the protection ever stops working, the build fails.</p>
       <div class="defects" data-stagger>
         <div class="defect reveal"><div class="dh">DEFECT 1 · A NUMBER THAT WAS NOT REAL</div><div class="db"><dl><dt>Symptom</dt><dd>A self-reported units error makes a marine terminal the highest-scoring cold-chain prospect in the country.</dd><dt>Root cause</dt><dd>EPA data is self-reported; the EPA itself warns it "may contain errors or omissions". Trusting a field just because it exists was the defect.</dd><dt>Fix</dt><dd>A distribution check: anything above ten times the 99th percentile is excluded from scoring and sent for human review with its reason recorded. Nothing is silently dropped.</dd></dl><div class="now"><strong>Now:</strong> Neches Terminal (89 million lb) is a regression test. If the gate ever stops catching it, the build fails.</div></div></div>
@@ -520,7 +583,7 @@
     </div>
     <div class="csection">
       <div class="eyebrow reveal">Try it yourself</div>
-      <h2 class="reveal">The real logic, running in your browser.</h2>
+      <h2 class="wipe">The real logic, running in your browser.</h2>
       <p class="muted reveal">These are not mock-ups. The matcher below is ported from the engine's actual source (<span class="mono" style="font-size:.82rem;">app/src/lib/resolve</span>), and the gates use the spec's real constants from the 13 September 2026 pull.</p>
       <div class="widget reveal">
         <div class="widget-head"><span class="live-dot"></span><h4>Gate visualiser</h4><span class="src">median 20,000 lb · p99 158,000 lb · outlier 1,580,000 lb</span></div>
@@ -548,9 +611,9 @@
       </div>
       <div class="quote reveal">Refusing is a success state. A gate that blocks bad data has worked. A gate that lets it through quietly has failed.<cite>Coldpath ingestion gate specification</cite></div>
     </div>
-    <div class="csection">
+    <div class="csection theme-dark">
       <div class="eyebrow reveal">For the technically curious</div>
-      <h2 class="reveal">How it is built</h2>
+      <h2 class="wipe">How it is built</h2>
       <p class="muted reveal">Every gate is a <strong style="color:var(--ink);">pure function with a test</strong>: it takes a record and its context and returns pass, warn or refuse with a reason. No database, network or model inside, so the whole acceptance suite runs on every change. Entity resolution strips legal suffixes and generic industry words, then requires a shared <em>distinctive</em> token (typo tolerance ≥0.84 only on distinctive words). A fuzzy hit alone is never enough, and two candidates within 0.12 of each other go to a human. Customer suppression requires positive evidence: an exact alias or a distinctive-token match. Confidence is earned. Regulator publications and filings rank high; a rep's interpretation ranks low and never reaches outbound. The model-judgement sidecar carries provenance hashes, an append-only audit log, versioned scoring rules, and an eval-set drift gate that quarantines all score lifts if a rule or prompt change shifts more than 5 of 50 cases.</p>
       <p class="muted reveal">128 automated tests; 43/43 integration checks on both PGlite and PostgreSQL 16; reproducible reference outputs; idempotent migrations. The code is public: <a href="https://github.com/dhynesmnk-cyber/coldpath" target="_blank" rel="noopener">github.com/dhynesmnk-cyber/coldpath</a>.</p>
     </div>
@@ -575,24 +638,24 @@
     </div>
     <div class="csection" style="border-top:none;padding-top:8px;">
       <div class="eyebrow reveal">The plain-English story</div>
-      <h2 class="reveal">Spotting the real opportunities in a flood of public proposals.</h2>
+      <h2 class="wipe">Spotting the real opportunities in a flood of public proposals.</h2>
       <p class="muted reveal">Data centres need enormous amounts of power. The proposals, grid-interconnection requirements and energy filings that signal a real opportunity are public, but scattered, unstructured and constant. The commercial team needs to know which ones matter, quickly. The Head of BD needs to spend time on decisions instead of drowning in email, messages and call transcripts.</p>
       <div class="plain reveal"><h3>Working with leadership</h3><p>This is an advisory and delivery partnership with a senior commercial leader. I translate between the technical systems and the executive decisions they feed: turning raw infrastructure data into a qualified pipeline the commercial strategy can act on, and giving the leader one prioritised brief instead of a flooded inbox.</p></div>
     </div>
     <div class="csection">
       <div class="eyebrow reveal">The systems</div>
-      <h2 class="reveal">What I built for the commercial team.</h2>
+      <h2 class="wipe">What I built for the commercial team.</h2>
       <div class="sys-grid" data-stagger>
         <div class="sys reveal"><h3>1 · Market-intelligence pipeline</h3><p>A multi-agent research pipeline that monitors, qualifies and tracks public energy proposals and grid-interconnection requirements for US data-centre developments. It turns unstructured public infrastructure data into a qualified pipeline of power opportunities feeding the commercial strategy for large-scale engine power plants.</p>
-          <div class="pipeline" style="margin-bottom:0;"><div class="step"><div class="sn">01</div><div class="st">Public proposals</div></div><div class="step"><div class="sn">02</div><div class="st">Interconnection</div></div><div class="step"><div class="sn">03</div><div class="st">Monitor</div></div><div class="step"><div class="sn">04</div><div class="st">Qualify</div><div class="sd">evaluation gate</div></div><div class="step"><div class="sn">05</div><div class="st">Track</div></div><div class="step"><div class="sn">06</div><div class="st">Opportunities</div><div class="sd">to strategy</div></div></div>
+          <div class="pipeline" style="margin-bottom:0;" data-run><div class="step"><div class="sn">01</div><div class="st">Public proposals</div></div><div class="step"><div class="sn">02</div><div class="st">Interconnection</div></div><div class="step"><div class="sn">03</div><div class="st">Monitor</div></div><div class="step"><div class="sn">04</div><div class="st">Qualify</div><div class="sd">evaluation gate</div></div><div class="step"><div class="sn">05</div><div class="st">Track</div></div><div class="step"><div class="sn">06</div><div class="st">Opportunities</div><div class="sd">to strategy</div></div></div>
         </div>
         <div class="sys reveal"><h3>2 · Executive triage &nbsp;<span class="big">−65%</span></h3><p>A triage toolset that brings together email, messaging platforms, video-call transcripts and internal notes, then ranks what needs attention first: one prioritised brief. Daily administrative overhead for the Head of Business Development down 65%.</p></div>
         <div class="sys reveal"><h3>3 · Briefing assistant</h3><p>An AI briefing assistant that turns technical and commercial data into conference materials for executive stakeholders, so the leader walks into the room with the right numbers, sourced and ready.</p></div>
       </div>
     </div>
-    <div class="csection">
+    <div class="csection theme-dark">
       <div class="eyebrow reveal">For the technically curious</div>
-      <h2 class="reveal">Reliability and adoption, owned end to end.</h2>
+      <h2 class="wipe">Reliability and adoption, owned end to end.</h2>
       <p class="muted reveal">The pipeline is multi-agent: separate agents monitor sources, qualify candidates against an evaluation gate, and track state over time. The qualify step is a gate with defined criteria. A candidate must meet them before it becomes an opportunity, and anything uncertain is surfaced for a person. The triage toolset normalises heterogeneous inputs (email, messaging, transcripts, notes) into a single ranked brief with provenance, so the leader can see why something is prioritised. I own the evaluation, the observability and the human adoption, measuring whether the systems change how the team works.</p>
       <div class="quote reveal">The physical limits of AI show up here first: power, grid connections and timing. My independent research on Australian data centres tells the same story.<cite>see Writing &amp; resources</cite></div>
     </div>
@@ -617,15 +680,15 @@
     </div>
     <div class="csection" style="border-top:none;padding-top:8px;">
       <div class="eyebrow reveal">The plain-English story</div>
-      <h2 class="reveal">From "we should use AI" to a plan teams can run.</h2>
+      <h2 class="wipe">From "we should use AI" to a plan teams can run.</h2>
       <p class="muted reveal">Leadership had set the direction. The missing piece was the middle: which tools to use, the checks each one must pass before it is trusted, and the guardrails around them, with a named owner and a test for every tool. That is what lets staff use AI confidently from day one, instead of guessing whether an output is safe to send.</p>
       <div class="plain reveal"><h3>Working with leadership</h3><p>I translated executive intent into an executable strategy and a governance model the delivery teams could carry out, then designed the engine that puts it into practice. The project lead signs off quickly because the evidence is already in order, with the gate result on the front page.</p></div>
     </div>
     <div class="csection">
       <div class="eyebrow reveal">The engine</div>
-      <h2 class="reveal">Acquisition analysis, with a person at the gate.</h2>
+      <h2 class="wipe">Acquisition analysis, with a person at the gate.</h2>
       <p class="muted reveal">Target data comes in from approved sources; every item keeps its source. Facts go into a fixed format so every breakdown reads the same way. Before anything moves on, an evaluation gate checks source coverage, consistency and compliance. Anything that fails goes to a person, is corrected, and is checked again.</p>
-      <div class="pipeline" data-stagger>
+      <div class="pipeline" data-stagger data-run>
         <div class="step reveal"><div class="sn">01</div><div class="st">Gather</div><div class="sd">approved sources, provenance kept</div></div>
         <div class="step reveal"><div class="sn">02</div><div class="st">Structure</div><div class="sd">fixed format</div></div>
         <div class="step gate reveal"><div class="sn">03</div><div class="st">Evaluation gate</div><div class="sd">coverage, consistency, compliance</div></div>
@@ -640,9 +703,9 @@
         <div class="ev">Evidence [1] [2] [3] [4] [5] · prepared for project-lead review · illustrative mockup, client details withheld</div>
       </div>
     </div>
-    <div class="csection">
+    <div class="csection theme-dark">
       <div class="eyebrow reveal">For the technically curious</div>
-      <h2 class="reveal">Governance enforced in code.</h2>
+      <h2 class="wipe">Governance enforced in code.</h2>
       <p class="muted reveal">The strategy specifies, for each tool: an owner, an evaluation gate (source coverage, consistency, compliance), and guardrails (role-based access, an audit trail, evidence standards, human sign-off). The engine enforces the gate programmatically: a breakdown only advances when coverage and consistency checks pass, and every claim cites a source that exists. Failures route to a human review queue, are corrected, and re-checked, the same fail-closed, visible-refusal discipline as Coldpath. The result is a breakdown in the same shape every time, with the evidence attached and the gate result on the front page, so the lead reviews quickly and confidently. Review time down 60%.</p>
     </div>
     <div class="case-nav"><a data-view="wartsila">← Wärtsilä</a><a data-view="home" data-scroll="work">All work →</a></div>
@@ -691,25 +754,50 @@ function showView(name,scroll){
   if(VIEWS.indexOf(name)<0)name="home";
   VIEWS.forEach(function(v){var el=document.getElementById("view-"+v);if(el)el.classList.toggle("active",v===name);});
   try{history.replaceState(null,"","#/"+name);}catch(e){}
-  if(name==="home"&&scroll){var t=document.getElementById(scroll);if(t){t.scrollIntoView({behavior:"smooth",block:"start"});return;}}
+  if(name==="home"&&scroll){var t=document.getElementById(scroll);if(t){t.scrollIntoView({behavior:"smooth",block:"start"});requestAnimationFrame(update);return;}}
   window.scrollTo({top:0,behavior:"auto"});
+  requestAnimationFrame(update);
 }
 document.addEventListener("click",function(e){var t=e.target.closest("[data-view]");if(!t)return;e.preventDefault();showView(t.getAttribute("data-view"),t.getAttribute("data-scroll"));});
 window.addEventListener("hashchange",function(){var m=(location.hash||"").match(/^#\/(\w+)/);if(m)showView(m[1]);});
 (function(){var m=(location.hash||"").match(/^#\/(\w+)/);if(m&&VIEWS.indexOf(m[1])>=0)showView(m[1]);})();
 
-/* scroll progress */
-var prog=document.getElementById("progress");
-function onScroll(){var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;var p=max>0?(h.scrollTop||window.pageYOffset)/max:0;prog.style.width=(p*100)+"%";}
-window.addEventListener("scroll",onScroll,{passive:true});onScroll();
-
-/* stagger delays */
-document.querySelectorAll("[data-stagger]").forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){if(c.classList.contains("reveal")||c.classList.contains("reveal-left"))c.style.transitionDelay=(i*110)+"ms";});});
-
-/* reveal on scroll */
+/* ===== scrollytelling engine ===== */
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.12,rootMargin:"0px 0px -40px 0px"});
-document.querySelectorAll(".reveal,.reveal-left").forEach(function(el){if(reduce)el.classList.add("in");else io.observe(el);});
+var prog=document.getElementById("progress");
+var spine=document.getElementById("spine");
+var spineLinks=spine?Array.prototype.slice.call(spine.querySelectorAll("a")):[];
+var floatCta=document.getElementById("floatCta");
+var hero=document.querySelector(".hero");
+var contactSec=document.getElementById("contact");
+var runs=Array.prototype.slice.call(document.querySelectorAll("[data-run]"));
+var timelines=Array.prototype.slice.call(document.querySelectorAll(".timeline"));
+var glowSecs=Array.prototype.slice.call(document.querySelectorAll(".hero, section.theme-dark"));
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function progOf(el){var r=el.getBoundingClientRect();var vh=window.innerHeight;return clamp((vh*0.85-r.top)/(r.height+vh*0.35),0,1);}
+function update(){
+  var h=document.documentElement;var max=h.scrollHeight-h.clientHeight;var sp=max>0?(h.scrollTop||window.pageYOffset)/max:0;
+  prog.style.width=(sp*100)+"%";
+  if(spine)spine.style.setProperty("--sp",sp);
+  var vh=window.innerHeight;
+  spineLinks.forEach(function(a){var t=document.getElementById(a.getAttribute("data-scroll"));if(t)a.classList.toggle("on",t.getBoundingClientRect().top<vh*0.6);});
+  if(floatCta){var homeActive=document.getElementById("view-home").classList.contains("active");var past=hero&&window.pageYOffset>hero.offsetHeight*0.5;var contactNear=contactSec&&contactSec.getBoundingClientRect().top<vh*0.75;floatCta.classList.toggle("show",!!(homeActive&&past&&!contactNear));}
+  if(!reduce){
+    runs.forEach(function(el){var p=progOf(el);el.style.setProperty("--p",p);var steps=el.querySelectorAll(".step");var n=steps.length;for(var i=0;i<n;i++){steps[i].classList.toggle("on",p>=(i+0.6)/n);}});
+    timelines.forEach(function(el){var p=progOf(el);el.style.setProperty("--tl",p);var items=el.querySelectorAll(".tl-item");var H=el.clientHeight||1;for(var i=0;i<items.length;i++){items[i].classList.toggle("on",p>=(items[i].offsetTop/H)*0.9);}});
+    glowSecs.forEach(function(el){var r=el.getBoundingClientRect();el.style.setProperty("--gy",clamp(r.top*-0.05,-40,40)+"px");});
+  }
+}
+var ticking=false;
+window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(function(){update();ticking=false;});}},{passive:true});
+window.addEventListener("resize",update);
+
+/* stagger delays for settle reveals */
+document.querySelectorAll("[data-stagger]").forEach(function(g){Array.prototype.forEach.call(g.children,function(c,i){if(c.classList.contains("reveal"))c.style.transitionDelay=(i*90)+"ms";});});
+
+/* curtain-wipe headings + settle cards + fade copy, triggered once in view */
+var io=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target);}});},{threshold:.15,rootMargin:"0px 0px -40px 0px"});
+document.querySelectorAll(".reveal,.wipe").forEach(function(el){if(reduce)el.classList.add("in");else io.observe(el);});
 
 /* count-up numbers */
 function countUp(el){
@@ -722,6 +810,10 @@ function countUp(el){
 }
 var cio=new IntersectionObserver(function(es){es.forEach(function(en){if(en.isIntersecting){countUp(en.target);cio.unobserve(en.target);}});},{threshold:.5});
 document.querySelectorAll("[data-count]").forEach(function(el){if(reduce){countUp(el);}else cio.observe(el);});
+
+/* reduced motion: show the whole story statically */
+if(reduce){runs.forEach(function(el){el.style.setProperty("--p",1);el.querySelectorAll(".step").forEach(function(s){s.classList.add("on");});});timelines.forEach(function(el){el.style.setProperty("--tl",1);el.querySelectorAll(".tl-item").forEach(function(s){s.classList.add("on");});});spineLinks.forEach(function(a){a.classList.add("on");});}
+update();
 
 /* ===== real matcher ported from coldpath app/src/lib/resolve ===== */
 var JUNK=new Set(['na','n a','n/a','unknown','none','-','','test','tbd','xxx','not applicable']);
@@ -780,6 +872,7 @@ function renderGates(){
   else{d.className='disposition eligible';d.innerHTML='<strong>Eligible.</strong> Passed every gate, cleared for the whitespace list and sourced research. A person still confirms before it reaches the CRM.';}
 }
 renderGates();renderAuditor();
+
 </script>
 </body>
 </html>
