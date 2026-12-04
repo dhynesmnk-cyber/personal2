@@ -17,7 +17,7 @@ This file is the agent-readable version of the website at `index.html`. The inte
 
 ## What I am looking for
 
-A role owning AI reliability and adoption, across the tech and the people. Product management and engineering are converging, and my strength is doing both. I want to own the layer that proves an AI system works (evaluation, observability, governance) and lead the change that gets a team using it well. I am equally at home in a leadership conversation, a workshop, or the code.
+A role owning AI reliability and adoption, across the tech and the people. Product management and engineering are converging, and my strength is doing both. I want to own the layer that proves an autonomous agent system works (evaluation, observability, governance) and lead the change that gets a team using it well. I am equally at home in a leadership conversation, a workshop, or the code.
 
 Target roles: AI Delivery Lead, Founding / AI Product Engineer, Forward-Deployed Engineer, Technical AI Enablement.
 
@@ -40,23 +40,23 @@ I write the training myself and coach people to lead the change.
 ### With engineers
 Technical enough to read the code, shape and test each AI skill, and sign off with evidence.
 - 49 ingestion gates, eval drift-quarantine, 128 automated tests.
-- The model can rank, but a person confirms. Enforced in code.
-- Multi-agent pipelines in production.
+- Agents run autonomously and delegate to sub-agents; a person owns the final sign-off. Enforced in code.
+- Eval harness, trace console and steering controls in production.
 
 ## Selected work
 
 ### Coldpath: finding the customers you are missing
 Account intelligence from public data. US energy-services client (client name withheld, data and code real). Code: https://github.com/dhynesmnk-cyber/coldpath
 
-A sales team kept buying contact lists that told them who exists. The lists never showed who they were missing. I built an engine that reads a public safety register and surfaces the companies absent from their CRM, with a person checking every output. I owned the reliability layer: what may be trusted, what a person must review, and what must never reach outbound.
+A sales team kept buying contact lists that told them who exists. The lists never showed who they were missing. I built an agent that reads a public safety register and surfaces the companies absent from their CRM. It runs ingestion, resolution and suppression autonomously, delegates research to sub-agents, and hands a person an evidenced shortlist to sign off. I owned the reliability layer: what may be trusted, what a person must review, and what must never reach outbound.
 
 Numbers: 1,382 facilities read from the EPA register; 49 specified safety gates; 272 aliases resolved to 126 real accounts; 112 untapped accounts absent from the CRM; 128 automated tests.
 
 The story: the client sells demand-response services to cold-chain operators (refrigerated warehouses and distribution centres). Purchased lists quietly include existing customers under subsidiary names and arrive with no evidence. We reframed the question to: which companies in our market are absent from our CRM, and why would they take the call? The answer was regulatory. Any US facility holding more than 10,000 lb of anhydrous ammonia must file a Risk Management Plan with the EPA, and those filings are public (name, address, industry, chemical quantity, accident history, grid region). That makes the register a near-complete, regularly updated census of the cold-chain market, free of charge.
 
-What I owned: fetching the data was the easy part. The real work was deciding what may be trusted, what a person must review, and what must never reach outbound, then proving those decisions in code. The model can rank a lead. A person confirms it. That policy lives in the export filter.
+What I owned: fetching the data was the easy part. The real work was deciding what may be trusted, what a person must review, and what must never reach outbound, then proving those decisions in code. The agent ranks and pursues leads on its own. A person owns the final sign-off, and that policy lives in the export filter.
 
-Pipeline: public register (1,382 EPA filings) -> safety gates (pass / warn / refuse) -> entity resolution (same company, many names) -> customer check (do not pitch your own client) -> whitespace (register minus CRM = 112) -> research (cite a source or drop) -> human gate (AI ranks, people confirm) -> CRM (confirmed leads + briefs).
+Pipeline: public register (1,382 EPA filings) -> safety gates (pass / warn / refuse) -> entity resolution (same company, many names) -> customer check (do not pitch your own client) -> whitespace (register minus CRM = 112) -> research (sub-agents cite or drop) -> human sign-off (agent runs, person owns outcome) -> CRM (confirmed leads + briefs).
 
 Two bugs caught before launch, now permanent regression tests:
 1. A number that was not real. A self-reported units error makes a marine terminal (Neches Terminal, 89 million lb) the highest-scoring cold-chain prospect in the country. Root cause: EPA data is self-reported and may contain errors; trusting a field just because it exists was the defect. Fix: a distribution check, anything above ten times the 99th percentile is excluded from scoring and sent for human review with its reason recorded. Nothing is silently dropped.
@@ -91,9 +91,9 @@ Reliability and adoption: the pipeline is multi-agent (separate agents monitor s
 Related: independent research on Australian data centres (power, grid connections, timing).
 
 ### Tier-1 advisory: governed AI, sourced claims
-AI tooling strategy + acquisition-analysis engine. Enterprise advisory, client not named.
+AI tooling strategy + acquisition-analysis agent. Enterprise advisory, client not named.
 
-A professional-services firm had clear AI goals from leadership, but no plan the delivery teams could run, and no governance that let staff use AI with confidence. I turned those goals into a governed tooling strategy, then designed an acquisition-analysis engine where every claim is sourced and a person signs off before anything reaches a client.
+A professional-services firm had clear AI goals from leadership, but no plan the delivery teams could run, and no governance that let staff use AI with confidence. I turned those goals into a governed tooling strategy, then designed an acquisition-analysis agent where every claim is sourced and a person signs off before anything reaches a client.
 
 Numbers: 60% less time reviewing acquisition analysis; every tool has an owner and a test; human sign-off at the gate.
 
@@ -105,13 +105,24 @@ The engine: target data comes in from approved sources (every item keeps its sou
 
 Guardrails: role-based access, audit trail, evidence standards, compliance rules, human sign-off.
 
-Governance enforced in code: the strategy specifies, for each tool, an owner, an evaluation gate (source coverage, consistency, compliance), and guardrails (RBAC, audit trail, evidence standards, human sign-off). The engine enforces the gate programmatically: a breakdown only advances when coverage and consistency checks pass, and every claim cites a source that exists. Failures route to a human review queue, are corrected, and re-checked (the same fail-closed, visible-refusal discipline as Coldpath). The result is a breakdown in the same shape every time, with the evidence attached and the gate result on the front page. Review time down 60%.
+Governance enforced in code: the strategy specifies, for each tool, an owner, an evaluation gate (source coverage, consistency, compliance), and guardrails (RBAC, audit trail, evidence standards, human sign-off). The agent enforces the gate programmatically: a breakdown only advances when coverage and consistency checks pass, and every claim cites a source that exists. Failures route to a human review queue, are corrected, and re-checked (the same fail-closed, visible-refusal discipline as Coldpath). The result is a breakdown in the same shape every time, with the evidence attached and the gate result on the front page. Review time down 60%.
 
 ## How I work (rules I don't bend)
 
 - Every rule has a test: each safety check is a small, predictable function with a reason attached, so it can be tested automatically on every change. No black boxes.
 - Refusals stay visible: when the system says no, it keeps the record and the reason where a person can see it. Nothing is silently dropped. The loudest problems are the most visible.
-- AI drafts, people confirm: the model can suggest and rank. It can never confirm a lead or clear a suppression on its own. A person signs off every output, enforced in the code.
+- Autonomous inside, accountable at the edge: agents work independently and delegate to sub-agents. A person owns the final outcome and can pause, redirect or re-scope the run at any time. Autonomy inside, accountability at the edge, enforced in the code.
+
+## Governance & observability
+
+Agents should be as autonomous as possible: a clear mandate, sub-agents to delegate the work, and a human only at the end. That autonomy is only safe when the company can see the work, review it, steer it mid-run, and stand behind the outcome. So I build the internal tools that make that possible.
+
+- Eval harness: every gate, prompt and scoring rule replayed against a fixed eval set on each change; a drift gate quarantines any score lift that shifts too many cases.
+- Trace console: each sub-agent's inputs, outputs, provenance and cost, visible as the work happens.
+- Steering controls: pause, redirect, re-scope or add direction mid-run; changes take effect on the next step.
+- Review queue & sign-off: exceptions and final outcomes land with a named owner who reviews the evidence and signs off the result.
+- Accountability ledger: an append-only audit of decisions, rule versions and who approved what.
+- Policy as code: role-based access, evidence standards and compliance rules enforced in the export filter and the gates.
 
 ## The through-line: soil to glass, code to customer
 
@@ -123,7 +134,7 @@ From 2020 to 2024 I founded a multivendor B2B marketplace and scaled it to 50+ v
 
 Those systems now run market intelligence for Wärtsilä's US data-centre business, found 112 untapped accounts in a public register, and cut acquisition-analysis review time 60% at a Tier-1 advisory firm.
 
-The through-line never changed: know the whole system, translate it for the people who use it, and make the change hold. That is why I build AI that fails safely, shows its evidence, and keeps a human in the loop.
+The through-line never changed: know the whole system, translate it for the people who use it, and make the change hold. That is why I build AI that fails safely, shows its evidence, and hands a person a reviewable outcome they can stand behind.
 
 What this means for a team:
 - I can read the engineer's code and verify the checks. Sign-off rests on evidence.
@@ -133,7 +144,7 @@ What this means for a team:
 
 ## Experience timeline
 
-- Sept 2026 to present: AI systems & strategy advisory. Wärtsilä (USA): multi-agent market intelligence, executive triage, briefing. Tier-1 professional services firm: governed tooling strategy and acquisition-analysis engine. Coldpath: account-intelligence engine for a US energy-services company. Reliability, governance and adoption owned end to end.
+- Sept 2026 to present: AI systems & strategy advisory. Wärtsilä (USA): multi-agent market intelligence, executive triage, briefing. Tier-1 professional services firm: governed tooling strategy and acquisition-analysis agent. Coldpath: account-intelligence agent for a US energy-services company. Reliability, governance and adoption owned end to end.
 - Jan to Aug 2026: career break, medical treatment. A planned break for treatment and recovery. Returned to client work in September.
 - 2024 to 2026: hospitality operations. The marketplace had failed. I stayed in hospitality work to pay back the vendors who supported the platform and believed in the vision, and kept building AI systems throughout.
 - 2020 to 2024: founder, multivendor B2B marketplace. Scaled to 50+ vendors. Explained online B2B access to non-technical winemakers and coached them into trading. Product, engineering, go-to-market and adoption.

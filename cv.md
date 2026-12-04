@@ -12,19 +12,19 @@ I help leaders decide what AI is worth building, work with engineers to make it 
 
 ### AI Systems & Strategy Advisory · Wärtsilä (USA)
 *Sept 2026 to present · power for US data-centre development*
-- Multi-agent market-intelligence pipeline: monitors, qualifies (evaluation gate) and tracks public energy proposals and grid-interconnection requirements, producing a qualified pipeline of power opportunities feeding commercial strategy.
+- Multi-agent market-intelligence system: delegates monitoring, qualification (evaluation gate) and tracking to sub-agents across public energy proposals and grid-interconnection requirements, producing a qualified pipeline of power opportunities feeding commercial strategy.
 - Executive triage (email, messaging, transcripts, notes into one prioritised brief): **65% reduction** in daily admin for the Head of Business Development. Briefing assistant for executive conference materials.
 - Partner to a senior commercial leader; own reliability, governance and adoption end to end.
 
-### Governed AI Tooling Strategy + Acquisition-Analysis Engine · Tier-1 professional services firm
+### Governed AI Tooling Strategy + Acquisition-Analysis Agent · Tier-1 professional services firm
 *Recent · client not named*
 - Turned executive AI goals into an executable, governed strategy: tool selection, evaluation gates, guardrails, an owner and a test for every tool (RBAC, audit trail, evidence standards, compliance, human sign-off).
-- Acquisition-analysis engine (gather, structure, evaluation gate, breakdown, lead review); failures route to a person, corrected and re-checked. **60% reduction** in review time.
+- Acquisition-analysis agent (gather, structure, evaluation gate, breakdown, lead review); failures route to a person, corrected and re-checked. **60% reduction** in review time.
 
-### Coldpath, Account-Intelligence / Whitespace Engine · US energy-services company
+### Coldpath, Account-Intelligence / Whitespace Agent · US energy-services company
 *Recent · client name withheld*
 - Owned the reliability layer: EPA RMP register (1,382 facilities), **49 ingestion gates**, entity resolution (272 aliases to 126 accounts), customer suppression, **112 untapped accounts**, sourced research, human gate, CRM.
-- Eval drift-quarantine, versioned scoring rules, provenance; **the model ranks but never confirms a lead or clears a suppression**, enforced in the export filter. Two measured defects turned into regression tests. **128 automated tests**; live in-browser demos of the real logic.
+- Eval drift-quarantine, versioned scoring rules, provenance; **the agent runs autonomously and a person owns the final sign-off**, enforced in the export filter. Two measured defects turned into regression tests. **128 automated tests**; live in-browser demos of the real logic.
 - Code: https://github.com/dhynesmnk-cyber/coldpath
 
 ## Advisory & enablement products
@@ -56,6 +56,10 @@ I help leaders decide what AI is worth building, work with engineers to make it 
 - Written submission to the **Parliament of Australia** on AI.
 - Independent research on **Australian data centres**: power, grid, timing.
 
+## Governance & internal tooling
+
+Autonomous agents with sub-agent delegation and a human only at the end, kept safe by internal tooling: eval harness with drift quarantine, trace console over sub-agent inputs/outputs/provenance, steering controls (pause, redirect, re-scope mid-run), review queue with named-owner sign-off, append-only accountability ledger, and policy-as-code guardrails (RBAC, evidence standards, compliance).
+
 ## Capabilities
 
-Agentic orchestration · Evaluation pipelines · Entity resolution · Observability · Governance & RBAC · Human-in-the-loop · Python · TypeScript · PostgreSQL · Leadership advisory · Change delivery · Training & coaching · Process design · VC / data rooms
+Agentic orchestration · Sub-agent delegation · Evaluation pipelines · Entity resolution · Observability · Governance & RBAC · Human-in-the-loop · Python · TypeScript · PostgreSQL · Leadership advisory · Change delivery · Training & coaching · Process design · VC / data rooms
