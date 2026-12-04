@@ -119,7 +119,7 @@ Since 2018 I have been a hospitality consultant: opening venues, rebranding and 
 
 > I didn't make the wine. But I knew the farmers, the grapes, the seasons, the soil, the delivery and the branding well enough to choose it, implement it, and coach the staff to run with it.
 
-From 2020 to 2024 I founded a multivendor B2B marketplace and scaled it to 50+ vendors, most of them winemakers I had to explain online B2B access to from scratch. The startup failed. I spent two years in hospitality work paying off its debts, and kept building AI systems the whole time.
+From 2020 to 2024 I founded a multivendor B2B marketplace and scaled it to 50+ vendors, most of them winemakers I had to explain online B2B access to from scratch. The startup failed. I spent two years in hospitality work paying back the vendors who had supported the platform and believed in the vision, and kept building AI systems the whole time.
 
 Those systems now run market intelligence for Wärtsilä's US data-centre business, found 112 untapped accounts in a public register, and cut acquisition-analysis review time 60% at a Tier-1 advisory firm.
 
@@ -135,7 +135,7 @@ What this means for a team:
 
 - Sept 2026 to present: AI systems & strategy advisory. Wärtsilä (USA): multi-agent market intelligence, executive triage, briefing. Tier-1 professional services firm: governed tooling strategy and acquisition-analysis engine. Coldpath: account-intelligence engine for a US energy-services company. Reliability, governance and adoption owned end to end.
 - Jan to Aug 2026: career break, medical treatment. A planned break for treatment and recovery. Returned to client work in September.
-- 2024 to 2026: hospitality operations. Paying off the startup's debts, and kept building AI systems throughout.
+- 2024 to 2026: hospitality operations. The marketplace had failed. I stayed in hospitality work to pay back the vendors who supported the platform and believed in the vision, and kept building AI systems throughout.
 - 2020 to 2024: founder, multivendor B2B marketplace. Scaled to 50+ vendors. Explained online B2B access to non-technical winemakers and coached them into trading. Product, engineering, go-to-market and adoption.
 - 2018 to present: hospitality transformation consulting. 16+ venues: openings, rebrands, relaunches, beverage-operations redesign (procurement to sales to customer service). Every engagement measured on long-term change. Built and delivered staff training and coaching so it held.
 

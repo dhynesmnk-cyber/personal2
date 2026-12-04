@@ -49,7 +49,7 @@ I help leaders decide what AI is worth building, work with engineers to make it 
 
 ### Hospitality operations · career break
 *2024 to 2026*
-- Paid off startup debts (2024 to 2026), kept building AI throughout; planned medical-treatment break Jan to Aug 2026.
+- The marketplace failed; I worked in hospitality (2024 to 2026) to pay back the vendors who supported the platform and believed in the vision, and kept building AI throughout. Planned medical-treatment break Jan to Aug 2026.
 
 ## Public work
 
