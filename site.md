@@ -1,0 +1,149 @@
+# David Hynes
+
+**AI that works, and people who trust it.**
+
+I help leaders decide what AI is worth building, work alongside engineers to make it dependable, and help teams change how they work. Eight years of making change stick in hospitality consulting, and production AI systems for Wärtsilä's US data-centre business and others.
+
+This file is the agent-readable version of the website at `index.html`. The interactive demos (gate visualiser, suppression auditor) run in the HTML; their logic and constants are described below.
+
+## Contact
+
+- Email: d.hynes.mnk@gmail.com
+- Phone: +61 411 039 718
+- LinkedIn: https://www.linkedin.com/in/david-hynes-b22608249
+- Code: https://github.com/dhynesmnk-cyber
+- Location: Australian citizen, ABN + US LLC. Sydney or remote (will match employer timezone via digital-nomad visa).
+- Availability: within four weeks. No sponsorship required in Australia.
+
+## What I am looking for
+
+A role owning AI reliability and adoption, across the tech and the people. Product management and engineering are converging, and my strength is doing both. I want to own the layer that proves an AI system works (evaluation, observability, governance) and lead the change that gets a team using it well. I am equally at home in a leadership conversation, a workshop, or the code.
+
+Target roles: AI Delivery Lead, Founding / AI Product Engineer, Forward-Deployed Engineer, Technical AI Enablement.
+
+## How I help
+
+Most AI projects stall on the decisions and the people around the technology. I work across all of it.
+
+### With leadership
+Deciding what is worth building, what good looks like, and how you know it is paying off.
+- Turned executive AI goals into a governed plan delivery teams could run (Tier-1 firm).
+- [Good Potatoes](https://goodpotatoes.netlify.app/): judge AI like any other spend. Return, risk, evidence.
+- Board-defensible payback, vendor-negotiation leverage, privacy and compliance.
+
+### With teams
+I write the training myself and coach people to lead the change.
+- [AI Without the Sales Pitch](https://aicoursework.netlify.app/): a free, plain-language AI course and tools.
+- Eight years coaching venue staff through change that held.
+- Coached 50 non-technical winemakers into online B2B trading.
+
+### With engineers
+Technical enough to read the code, shape and test each AI skill, and sign off with evidence.
+- 49 ingestion gates, eval drift-quarantine, 128 automated tests.
+- The model can rank, but a person confirms. Enforced in code.
+- Multi-agent pipelines in production.
+
+## Selected work
+
+### Coldpath: finding the customers you are missing
+Account intelligence from public data. US energy-services client (client name withheld, data and code real). Code: https://github.com/dhynesmnk-cyber/coldpath
+
+A sales team kept buying contact lists that told them who exists. The lists never showed who they were missing. I built an engine that reads a public safety register and surfaces the companies absent from their CRM, with a person checking every output. I owned the reliability layer: what may be trusted, what a person must review, and what must never reach outbound.
+
+Numbers: 1,382 facilities read from the EPA register; 49 specified safety gates; 272 aliases resolved to 126 real accounts; 112 untapped accounts absent from the CRM; 128 automated tests.
+
+The story: the client sells demand-response services to cold-chain operators (refrigerated warehouses and distribution centres). Purchased lists quietly include existing customers under subsidiary names and arrive with no evidence. We reframed the question to: which companies in our market are absent from our CRM, and why would they take the call? The answer was regulatory. Any US facility holding more than 10,000 lb of anhydrous ammonia must file a Risk Management Plan with the EPA, and those filings are public (name, address, industry, chemical quantity, accident history, grid region). That makes the register a near-complete, regularly updated census of the cold-chain market, free of charge.
+
+What I owned: fetching the data was the easy part. The real work was deciding what may be trusted, what a person must review, and what must never reach outbound, then proving those decisions in code. The model can rank a lead. A person confirms it. That policy lives in the export filter.
+
+Pipeline: public register (1,382 EPA filings) -> safety gates (pass / warn / refuse) -> entity resolution (same company, many names) -> customer check (do not pitch your own client) -> whitespace (register minus CRM = 112) -> research (cite a source or drop) -> human gate (AI ranks, people confirm) -> CRM (confirmed leads + briefs).
+
+Two bugs caught before launch, now permanent regression tests:
+1. A number that was not real. A self-reported units error makes a marine terminal (Neches Terminal, 89 million lb) the highest-scoring cold-chain prospect in the country. Root cause: EPA data is self-reported and may contain errors; trusting a field just because it exists was the defect. Fix: a distribution check, anything above ten times the 99th percentile is excluded from scoring and sent for human review with its reason recorded. Nothing is silently dropped.
+2. A prospect that vanished. VersaCold matched Americold at 0.79 whole-string similarity and was suppressed as a customer, because the metric rewarded shared generic words like "logistics". Fix: a match needs at least one shared distinctive word; generic and weak words are stripped first; typo tolerance applies only to distinctive words at >= 0.84. VersaCold is now a named regression test. Fuzzy similarity alone never suppresses a record; it goes to a person.
+
+Live demos (in the HTML):
+- Gate visualiser: pick a record and watch the safety checks respond. Constants from the 13 September 2026 pull: median 20,000 lb, p99 158,000 lb, outlier threshold 1,580,000 lb (10x p99). A refusal is a success state.
+- Suppression auditor: type any two company names; the real matcher (ported from `app/src/lib/resolve`, `match.ts` + `normalise.ts`) decides whether they are the same company. Verified results: VersaCold Logistics vs Americold Logistics = not a match (score 0.316), sent to a person; Lineage LLC vs Lineage, Inc. = match (0.990); Americold Logistics, LLC vs Americold Realty Trust = match (0.990); Kroger vs The Kroger Co. = match (0.990); Sysco vs Kroger = not a match (0.000); Perdue Farms Incorporated vs Perdue Farms, Inc. = match (0.990).
+
+How it is built: every gate is a pure function with a test (takes a record and context, returns pass / warn / refuse with a reason; no database, network or model inside, so the acceptance suite runs on every change). Entity resolution strips legal suffixes and generic industry words, then requires a shared distinctive token (typo tolerance >= 0.84 only on distinctive words). A fuzzy hit alone is never enough; two candidates within 0.12 of each other go to a human. Customer suppression requires positive evidence (exact alias or distinctive-token match). Confidence is earned: regulator publications and filings rank high; a rep's interpretation ranks low and never reaches outbound. The model-judgement sidecar carries provenance hashes, an append-only audit log, versioned scoring rules, and an eval-set drift gate that quarantines all score lifts if a rule or prompt change shifts more than 5 of 50 cases. 128 automated tests; 43/43 integration checks on PGlite and PostgreSQL 16; reproducible reference outputs; idempotent migrations.
+
+Principle: refusing is a success state. A gate that blocks bad data has worked. A gate that lets it through quietly has failed.
+
+### Wärtsilä (USA): AI for data-centre power
+Market intelligence and executive operations. Current engagement since September 2026.
+
+Wärtsilä supplies utility-scale power plants and microgrids for the fast-growing energy needs of US data centres. I work directly with their Head of Business Development, building AI systems that speed up market intelligence and executive operations. I own their reliability and adoption.
+
+Numbers: 65% less daily admin for the Head of BD; multi-agent pipeline in production; 3 systems (intelligence, triage, briefing).
+
+The story: data centres need enormous amounts of power. The proposals, grid-interconnection requirements and energy filings that signal a real opportunity are public but scattered, unstructured and constant. The commercial team needs to know which ones matter quickly. The Head of BD needs to spend time on decisions instead of drowning in email, messages and call transcripts.
+
+Working with leadership: an advisory and delivery partnership with a senior commercial leader. I translate between the technical systems and the executive decisions they feed, turning raw infrastructure data into a qualified pipeline the commercial strategy can act on, and giving the leader one prioritised brief instead of a flooded inbox.
+
+Systems:
+1. Market-intelligence pipeline: a multi-agent research pipeline that monitors, qualifies (evaluation gate) and tracks public energy proposals and grid-interconnection requirements for US data-centre developments, producing a qualified pipeline of power opportunities feeding commercial strategy for large-scale engine power plants. Steps: public proposals -> interconnection -> monitor -> qualify (evaluation gate) -> track -> opportunities to strategy.
+2. Executive triage (65% reduction): brings together email, messaging platforms, video-call transcripts and internal notes, then ranks what needs attention first into one prioritised brief. Daily administrative overhead for the Head of Business Development down 65%.
+3. Briefing assistant: turns technical and commercial data into conference materials for executive stakeholders.
+
+Reliability and adoption: the pipeline is multi-agent (separate agents monitor sources, qualify candidates against an evaluation gate, and track state over time). The qualify step is a gate with defined criteria; a candidate must meet them before it becomes an opportunity, and anything uncertain is surfaced for a person. The triage toolset normalises heterogeneous inputs into a single ranked brief with provenance. I own the evaluation, the observability and the human adoption, measuring whether the systems change how the team works.
+
+Related: independent research on Australian data centres (power, grid connections, timing).
+
+### Tier-1 advisory: governed AI, sourced claims
+AI tooling strategy + acquisition-analysis engine. Enterprise advisory, client not named.
+
+A professional-services firm had clear AI goals from leadership, but no plan the delivery teams could run, and no governance that let staff use AI with confidence. I turned those goals into a governed tooling strategy, then designed an acquisition-analysis engine where every claim is sourced and a person signs off before anything reaches a client.
+
+Numbers: 60% less time reviewing acquisition analysis; every tool has an owner and a test; human sign-off at the gate.
+
+The story: leadership had set the direction. The missing piece was the middle: which tools to use, the checks each one must pass before it is trusted, and the guardrails around them, with a named owner and a test for every tool. That is what lets staff use AI confidently from day one.
+
+Working with leadership: I translated executive intent into an executable strategy and a governance model the delivery teams could carry out, then designed the engine that puts it into practice. The project lead signs off quickly because the evidence is already in order, with the gate result on the front page.
+
+The engine: target data comes in from approved sources (every item keeps its source); facts go into a fixed format; before anything moves on, an evaluation gate checks source coverage, consistency and compliance; anything that fails goes to a person, is corrected, and is checked again. Steps: gather (approved sources, provenance kept) -> structure (fixed format) -> evaluation gate (coverage, consistency, compliance) -> breakdown (target, numbers, risks, questions) -> lead review (evidence in order, sign-off). Fail the gate? Human review, corrected, re-checked. Nothing reaches a client on machine judgement alone.
+
+Guardrails: role-based access, audit trail, evidence standards, compliance rules, human sign-off.
+
+Governance enforced in code: the strategy specifies, for each tool, an owner, an evaluation gate (source coverage, consistency, compliance), and guardrails (RBAC, audit trail, evidence standards, human sign-off). The engine enforces the gate programmatically: a breakdown only advances when coverage and consistency checks pass, and every claim cites a source that exists. Failures route to a human review queue, are corrected, and re-checked (the same fail-closed, visible-refusal discipline as Coldpath). The result is a breakdown in the same shape every time, with the evidence attached and the gate result on the front page. Review time down 60%.
+
+## How I work (rules I don't bend)
+
+- Every rule has a test: each safety check is a small, predictable function with a reason attached, so it can be tested automatically on every change. No black boxes.
+- Refusals stay visible: when the system says no, it keeps the record and the reason where a person can see it. Nothing is silently dropped. The loudest problems are the most visible.
+- AI drafts, people confirm: the model can suggest and rank. It can never confirm a lead or clear a suppression on its own. A person signs off every output, enforced in the code.
+
+## The through-line: soil to glass, code to customer
+
+Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.
+
+> I didn't make the wine. But I knew the farmers, the grapes, the seasons, the soil, the delivery and the branding well enough to choose it, implement it, and coach the staff to run with it.
+
+From 2020 to 2024 I founded a multivendor B2B marketplace and scaled it to 50+ vendors, most of them winemakers I had to explain online B2B access to from scratch. The startup failed. I spent two years in hospitality work paying off its debts, and kept building AI systems the whole time.
+
+Those systems now run market intelligence for Wärtsilä's US data-centre business, found 112 untapped accounts in a public register, and cut acquisition-analysis review time 60% at a Tier-1 advisory firm.
+
+The through-line never changed: know the whole system, translate it for the people who use it, and make the change hold. That is why I build AI that fails safely, shows its evidence, and keeps a human in the loop.
+
+What this means for a team:
+- I can read the engineer's code and verify the checks. Sign-off rests on evidence.
+- I can run the leadership conversation, the discovery workshop, and the training module.
+- I have made change stick in businesses where staff had every reason to resist it.
+- I judge engagements on sustained adoption, and I define the ROI.
+
+## Experience timeline
+
+- Sept 2026 to present: AI systems & strategy advisory. Wärtsilä (USA): multi-agent market intelligence, executive triage, briefing. Tier-1 professional services firm: governed tooling strategy and acquisition-analysis engine. Coldpath: account-intelligence engine for a US energy-services company. Reliability, governance and adoption owned end to end.
+- Jan to Aug 2026: career break, medical treatment. A planned break for treatment and recovery. Returned to client work in September.
+- 2024 to 2026: hospitality operations. Paying off the startup's debts, and kept building AI systems throughout.
+- 2020 to 2024: founder, multivendor B2B marketplace. Scaled to 50+ vendors. Explained online B2B access to non-technical winemakers and coached them into trading. Product, engineering, go-to-market and adoption.
+- 2018 to present: hospitality transformation consulting. 16+ venues: openings, rebrands, relaunches, beverage-operations redesign (procurement to sales to customer service). Every engagement measured on long-term change. Built and delivered staff training and coaching so it held.
+
+Capabilities: agentic orchestration, evaluation pipelines, entity resolution, observability, governance & RBAC, human-in-the-loop, Python, TypeScript, PostgreSQL, change delivery, training & coaching, leadership advisory, process design.
+
+## Writing & resources
+
+- [Good Potatoes](https://goodpotatoes.netlify.app/): judge AI like any other spend (return, risk, evidence). 18 pieces on AI ROI, privacy and vendor contracts, including the Privacy Act duty for automated decisions starting 10 December, plus a 26-chapter Hospitality Tools Resource.
+- [AI Without the Sales Pitch](https://aicoursework.netlify.app/): a plain-language AI course with free tools and Q&A. No hype, no sales pitch.
+- Written submission to the Parliament of Australia on AI.
+- Independent research on Australian data centres: the physical limits of AI (power, grid connections, timing).
