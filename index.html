@@ -197,6 +197,9 @@
   .gov-card .idx::after{content:"";display:block;width:34px;height:1px;background:var(--line-2);margin-top:8px;}
   .gov-card h3{font-size:1.1rem;margin:.7em 0 .35em;}
   .gov-card p{font-size:.9rem;color:var(--muted);margin:0;}
+  a.gov-card{display:block;color:inherit;}
+  a.gov-card:hover{text-decoration:none;transform:translate(-3px,-3px);box-shadow:var(--hard-lg);}
+  .gov-card .go{font-family:var(--mono);font-size:.76rem;color:var(--forest);margin-top:14px;display:inline-block;}
   @media(max-width:860px){.gov-grid{grid-template-columns:1fr;}}
 
   .contact{background:linear-gradient(160deg,#0B1811 0%,#12281D 55%,#0B1811 100%);color:#E9F1EA;border-radius:var(--r);padding:52px;box-shadow:var(--hard);position:relative;overflow:hidden;border:1px solid rgba(111,207,159,.2);}
@@ -506,7 +509,7 @@
       <h2 class="reveal">Autonomous agents, a company that stays in command.</h2>
       <p class="lead reveal" style="margin-bottom:26px;">Agents should be as autonomous as possible: a clear mandate, sub-agents to delegate the work, and a human only at the end. That autonomy is only safe when the company can see the work, review it, steer it mid-run, and stand behind the outcome. So I build the internal tools that make that possible.</p>
       <div class="gov-grid" data-stagger>
-        <div class="gov-card reveal"><div class="idx">01</div><h3>Eval harness</h3><p>Every gate, prompt and scoring rule replayed against a fixed eval set on each change. A drift gate quarantines any score lift that shifts too many cases, so improvement is proven before it ships.</p></div>
+        <a class="gov-card reveal" data-view="gov-eval"><div class="idx">01</div><h3>Eval harness</h3><p>Every gate, prompt and scoring rule replayed against a fixed eval set on each change. A drift gate quarantines any score lift that shifts too many cases, so improvement is proven before it ships.</p><span class="go">Read the page →</span></a>
         <div class="gov-card reveal"><div class="idx">02</div><h3>Trace console</h3><p>Each sub-agent's inputs, outputs, provenance and cost, visible as the work happens. The company sees the work in progress and the finished result with its evidence.</p></div>
         <div class="gov-card reveal"><div class="idx">03</div><h3>Steering controls</h3><p>Pause, redirect, re-scope or add direction mid-run. Changes take effect on the next step, so the ongoing process can be corrected without restarting it.</p></div>
         <div class="gov-card reveal"><div class="idx">04</div><h3>Review queue &amp; sign-off</h3><p>Exceptions and final outcomes land with a named owner. A person reviews the evidence and signs off the result, confident and accountable for what ships.</p></div>
@@ -755,6 +758,72 @@
   </div>
 </div>
 
+<!-- GOV 01 EVAL HARNESS -->
+<div class="view" id="view-gov-eval">
+  <div class="cwrap">
+    <div class="case-hero">
+      <a class="backlink" data-view="home" data-scroll="governance">← Governance &amp; observability</a>
+      <span class="badge live">Governance · 01</span>
+      <h1 style="margin-top:14px;">Eval harness</h1>
+      <div class="case-sub">The internal tool that proves an autonomous agent still does what you meant</div>
+      <p class="lede">An eval harness is the infrastructure that runs your agent against a fixed set of tasks, grades what it actually did, and decides whether a change is allowed to ship. It is the difference between knowing your agent works and hoping it does. Without it, every prompt edit, model upgrade or new tool is a gamble taken in production.</p>
+    </div>
+    <div class="csection" style="border-top:none;padding-top:8px;">
+      <div class="eyebrow reveal">Why it matters</div>
+      <h2 class="reveal">Autonomy is only safe if improvement is measurable.</h2>
+      <p class="muted reveal">An autonomous agent delegates to sub-agents and acts across many turns. That independence is the point, but it also means a small change can ripple into behaviour nobody intended. An eval harness turns "it feels worse" into a number you can act on: run the same tasks, grade the same criteria, compare against the last known-good run.</p>
+      <p class="muted reveal">It also encodes what success means. Two engineers reading the same spec will disagree about edge cases; a task with explicit success criteria settles the argument in code. And it makes model upgrades fast: with a harness you can trial a new model against your own distribution in hours, instead of weeks of manual guesswork.</p>
+      <div class="plain reveal"><h3>The compounding effect</h3><p>Every production failure becomes a new task in the suite. The harness gets stricter as the system gets older, so quality ratchets up instead of drifting.</p></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">The dangers of not having it</div>
+      <h2 class="reveal">Flying blind, in production, with customers watching.</h2>
+      <div class="mini-stats">
+        <div class="mini-stat reveal"><div class="n">&lt;50%</div><div class="l">one-shot task success, even state-of-the-art agents (Sierra τ-bench)</div></div>
+        <div class="mini-stat reveal"><div class="n">~25%</div><div class="l">success when the same task is repeated eight times (pass^k)</div></div>
+        <div class="mini-stat reveal"><div class="n">8×</div><div class="l">repeated trials needed to expose inconsistency a single run hides</div></div>
+      </div>
+      <div class="defects" data-stagger>
+        <div class="defect a-left"><div class="dh">DANGER 1 · THE REACTIVE LOOP</div><div class="db"><dl><dt>Symptom</dt><dd>Issues surface only after real users hit them.</dd><dt>Root cause</dt><dd>No pre-ship test, so debugging is wait for complaints, reproduce manually, patch, hope nothing else regressed.</dd><dt>Cost</dt><dd>Every fix risks a new regression, and trust erodes one incident at a time.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 2 · REGRESSION VS NOISE</div><div class="db"><dl><dt>Symptom</dt><dd>The agent seems worse after a change, but nobody can prove it.</dd><dt>Root cause</dt><dd>Model output varies run to run; without repeated trials over a fixed suite you cannot separate a real decline from randomness.</dd><dt>Cost</dt><dd>You either ship regressions or freeze improvements, flying blind either way.</dd></dl></div></div>
+        <div class="defect a-left"><div class="dh">DANGER 3 · SILENT DRIFT ON CHANGE</div><div class="db"><dl><dt>Symptom</dt><dd>Scores look green while real behaviour quietly declines.</dd><dt>Root cause</dt><dd>A model upgrade or prompt tweak shifts the cases you did not write, usually through a tool call nobody checked.</dd><dt>Cost</dt><dd>Confidently wrong answers reach customers before any dashboard notices.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 4 · GRADING WORDS, NOT OUTCOMES</div><div class="db"><dl><dt>Symptom</dt><dd>The agent says "your flight is booked" while nothing was booked.</dd><dt>Root cause</dt><dd>Grading the transcript (what it said) instead of the outcome (what changed in the world).</dd><dt>Cost</dt><dd>A harness that rewards plausible language over real results is worse than no harness, because it certifies failure.</dd></dl></div></div>
+      </div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">How I create it</div>
+      <h2 class="reveal">A reference architecture you can adopt.</h2>
+      <p class="muted reveal">This is the build method I use, generalised from production work. It is fail-closed and evidence-first: a change ships only when it proves itself against the suite, and every refusal is visible.</p>
+      <div class="pipeline" data-stagger data-run>
+        <div class="step reveal"><div class="sn">01</div><div class="st">Define success</div><div class="sd">tasks + graders, outcome over transcript</div></div>
+        <div class="step reveal"><div class="sn">02</div><div class="st">Golden dataset</div><div class="sd">versioned, real distributions + edge cases</div></div>
+        <div class="step reveal"><div class="sn">03</div><div class="st">Repeated trials</div><div class="sd">multiple runs per task to beat noise</div></div>
+        <div class="step reveal"><div class="sn">04</div><div class="st">Deterministic first</div><div class="sd">exact checks before any model judge</div></div>
+        <div class="step reveal"><div class="sn">05</div><div class="st">Calibrated judges</div><div class="sd">product rubrics + human calibration</div></div>
+        <div class="step reveal"><div class="sn">06</div><div class="st">CI regression gate</div><div class="sd">every change replayed; fail blocks ship</div></div>
+        <div class="step reveal"><div class="sn">07</div><div class="st">Drift quarantine</div><div class="sd">score shifts held for review</div></div>
+        <div class="step reveal"><div class="sn">08</div><div class="st">Online evals + review</div><div class="sd">production scored; humans calibrate</div></div>
+      </div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Version everything (prompts, rules, datasets) with provenance; keep an append-only record of each run; route failures to a named reviewer; and treat a refusal as a success state. The harness is internal tooling the company owns, not a vendor dashboard you rent.</p></div>
+      <div class="quote reveal">Start with two questions: what would count as doing the job, and what would make a seemingly successful run unacceptable? For agents, that means checking both the result and how the agent got there.<cite>Andrey Khomutov, Senior Data Scientist, Perplexity</cite></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">Who is building it for real</div>
+      <h2 class="reveal">Labs, vendors, and the teams shipping on them.</h2>
+      <div class="plain reveal"><h3>Why these examples</h3><p>OpenAI and Anthropic both do this too. The companies here actually have revenue and a plan, shipping evals against paying customers every day, which is why they are the examples worth copying.</p></div>
+      <div class="res-grid" data-stagger>
+        <a class="res-card reveal" href="https://sierra.ai/blog/tau-bench-shaping-development-evaluation-agents" target="_blank" rel="noopener"><div class="k">Agent company · benchmark author</div><h3>Sierra</h3><p>Wrote τ-bench and τ²-bench, the tool-agent-user benchmarks the industry now uses to measure whether an agent follows policy and succeeds consistently across repeated trials (pass^k), rather than a single run. Sierra ships customer-service agents to paying enterprises on exactly this discipline.</p><span class="go">sierra.ai →</span></a>
+        <a class="res-card reveal" href="https://www.databricks.com/product/artificial-intelligence/agent-bricks" target="_blank" rel="noopener"><div class="k">Enterprise platform · $7B run-rate</div><h3>Databricks Agent Bricks</h3><p>Build, evaluate and govern production agents on governed Unity Catalog data: every agent, MCP server, model and tool tracked with ownership and end-to-end permissions, sessions traced in MLflow. Customers include Novo Nordisk, Franklin Templeton, Hawaiian Electric and Edmunds.</p><span class="go">databricks.com →</span></a>
+        <a class="res-card reveal" href="https://www.perplexity.ai/hub/blog/ai-agent-evaluation" target="_blank" rel="noopener"><div class="k">AI product · published method</div><h3>Perplexity</h3><p>Publishes its own six-step agent-evaluation method: close the specification gap, grade task success, action correctness, answer quality, reliability and cost/latency, and calibrate LLM graders against humans. Built for high-risk actions like issuing refunds on a user's behalf.</p><span class="go">perplexity.ai →</span></a>
+        <a class="res-card reveal" href="https://www.braintrust.dev/" target="_blank" rel="noopener"><div class="k">Vendor · eval-driven loop</div><h3>Braintrust</h3><p>Connects production traces, versioned datasets, experiments, scorers and CI/CD into one eval-driven loop. Scores whole traces and runs repeated trials rather than a single answer.</p><span class="go">braintrust.dev →</span></a>
+        <a class="res-card reveal" href="https://www.langchain.com/blog/agent-evaluation-readiness-checklist" target="_blank" rel="noopener"><div class="k">Vendor · LangChain teams</div><h3>LangSmith</h3><p>Evaluation readiness checklist: calibrate LLM-as-a-judge graders to human preferences, and keep quality assessment and regression testing as separate evaluators so a regression is never mistaken for a quality score.</p><span class="go">langchain.com →</span></a>
+        <a class="res-card reveal" href="https://arize.com/resources/llm-and-agent-evaluation-platforms/" target="_blank" rel="noopener"><div class="k">Vendor + open source</div><h3>Arize / Langfuse</h3><p>Arize AX pairs agent evaluation with production observability and online evals, alerting when scores drift below threshold; its Phoenix and Langfuse offer the same tracing and evals open-source and self-hosted for teams that want to own the harness.</p><span class="go">arize.com →</span></a>
+      </div>
+    </div>
+    <div class="case-nav"><a data-view="home" data-scroll="governance">← Governance &amp; observability</a><a data-view="home">Back to site →</a></div>
+  </div>
+</div>
+
 <!-- CV -->
 <div class="view" id="view-cv">
   <div class="cwrap">
@@ -793,7 +862,7 @@ document.documentElement.classList.add('js');
 (function(){var m=["January","February","March","April","May","June","July","August","September","October","November","December"];var d=new Date(),label=m[d.getMonth()]+" "+d.getFullYear();document.querySelectorAll("[data-stamp]").forEach(function(el){el.textContent=label;});})();
 
 /* view router */
-var VIEWS=["home","coldpath","wartsila","tier1","cv"];
+var VIEWS=["home","coldpath","wartsila","tier1","cv","gov-eval"];
 function showView(name,scroll){
   if(VIEWS.indexOf(name)<0)name="home";
   VIEWS.forEach(function(v){var el=document.getElementById("view-"+v);if(el)el.classList.toggle("active",v===name);});
@@ -803,8 +872,8 @@ function showView(name,scroll){
   requestAnimationFrame(update);
 }
 document.addEventListener("click",function(e){var t=e.target.closest("[data-view]");if(!t)return;e.preventDefault();showView(t.getAttribute("data-view"),t.getAttribute("data-scroll"));});
-window.addEventListener("hashchange",function(){var m=(location.hash||"").match(/^#\/(\w+)/);if(m)showView(m[1]);});
-(function(){var m=(location.hash||"").match(/^#\/(\w+)/);if(m&&VIEWS.indexOf(m[1])>=0)showView(m[1]);})();
+window.addEventListener("hashchange",function(){var m=(location.hash||"").match(/^#\/([\w-]+)/);if(m)showView(m[1]);});
+(function(){var m=(location.hash||"").match(/^#\/([\w-]+)/);if(m&&VIEWS.indexOf(m[1])>=0)showView(m[1]);})();
 
 /* ===== scrollytelling engine ===== */
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
