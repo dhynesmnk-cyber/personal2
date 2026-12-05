@@ -259,6 +259,25 @@
   table.gates td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);}
   table.gates td.g{font-family:var(--mono);font-size:.78rem;color:var(--forest);white-space:nowrap;}
   .verdict{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:2px;}
+  .preset:disabled{opacity:.4;cursor:not-allowed;}
+  .steer-status{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+  .steer-status b{color:var(--forest);margin-right:10px;}
+  .steer-steps{list-style:none;margin:4px 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .steer-steps li{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:2px;padding:12px 12px 16px;font-size:.84rem;overflow:hidden;min-height:86px;transition:border-color .2s,background .2s,opacity .2s;}
+  .steer-steps .sn{display:block;font-family:var(--mono);font-size:.62rem;color:var(--faint);}
+  .steer-steps .sl{display:block;font-weight:700;color:var(--ink);margin-top:3px;}
+  .steer-steps .sx{display:block;font-family:var(--mono);font-size:.66rem;color:var(--forest);margin-top:5px;}
+  .steer-steps .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--forest);transition-property:width;transition-timing-function:linear;}
+  .steer-steps li.running{border-color:var(--forest);background:var(--card);box-shadow:var(--hard);}
+  .steer-steps li.done{border-color:var(--forest-line);background:var(--forest-soft);}
+  .steer-steps li.done .bar{width:100%;}
+  .steer-steps li.skipped{opacity:.45;}
+  .steer-steps li.skipped .sl{text-decoration:line-through;}
+  .steer-log-h{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin-bottom:6px;}
+  .steer-log{list-style:none;margin:0;padding:0;font-size:.84rem;max-height:200px;overflow:auto;border-top:1px solid var(--line);}
+  .steer-log li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);}
+  .steer-log li span,.steer-log li.empty{color:var(--muted);}
+  @media(max-width:860px){.steer-steps{grid-template-columns:repeat(2,1fr);}}
   table.trace{min-width:660px;}
   table.trace td.sp{font-family:var(--mono);font-size:.76rem;white-space:nowrap;}
   table.trace .tg{color:var(--faint);}
@@ -524,7 +543,7 @@
       <div class="gov-grid" data-stagger>
         <a class="gov-card reveal" data-view="gov-eval"><div class="idx">01</div><h3>Eval harness</h3><p>Every gate, prompt and scoring rule replayed against a fixed eval set on each change. A drift gate quarantines any score lift that shifts too many cases, so improvement is proven before it ships.</p><span class="go">Read the page →</span></a>
         <a class="gov-card reveal" data-view="gov-trace"><div class="idx">02</div><h3>Trace console</h3><p>Each sub-agent's inputs, outputs, provenance and cost, visible as the work happens. The company sees the work in progress and the finished result with its evidence.</p><span class="go">Read the page →</span></a>
-        <div class="gov-card reveal"><div class="idx">03</div><h3>Steering controls</h3><p>Pause, redirect, re-scope or add direction mid-run. Changes take effect on the next step, so the ongoing process can be corrected without restarting it.</p></div>
+        <a class="gov-card reveal" data-view="gov-steer"><div class="idx">03</div><h3>Steering controls</h3><p>Pause, redirect, re-scope or add direction mid-run. Changes take effect on the next step, so the ongoing process can be corrected without restarting it.</p><span class="go">Read the page →</span></a>
         <div class="gov-card reveal"><div class="idx">04</div><h3>Review queue &amp; sign-off</h3><p>Exceptions and final outcomes land with a named owner. A person reviews the evidence and signs off the result, confident and accountable for what ships.</p></div>
         <div class="gov-card reveal"><div class="idx">05</div><h3>Accountability ledger</h3><p>An append-only audit of decisions, rule versions and who approved what. Accountability is a record you can audit.</p></div>
         <div class="gov-card reveal"><div class="idx">06</div><h3>Policy as code</h3><p>Role-based access, evidence standards and compliance rules enforced in the export filter and the gates, so guardrails hold even when nobody is watching.</p></div>
@@ -915,7 +934,97 @@
         <a class="res-card reveal" href="https://docs.honeycomb.io/send-data/use-cases/agents" target="_blank" rel="noopener"><div class="k">Observability vendor · OpenTelemetry-native</div><h3>Honeycomb</h3><p>Publishes how to trace agents with OpenTelemetry: prompts, responses, token usage, tool calls and agent invocations. Each sub-agent reports under its own name instead of inheriting its parent's, so delegation stays legible in the trace.</p><span class="go">honeycomb.io →</span></a>
       </div>
     </div>
-    <div class="case-nav"><a data-view="gov-eval">← 01 Eval harness</a><a data-view="home" data-scroll="governance">Governance &amp; observability →</a></div>
+    <div class="case-nav"><a data-view="gov-eval">← 01 Eval harness</a><a data-view="gov-steer">Next: 03 Steering controls →</a></div>
+  </div>
+</div>
+
+<!-- GOV 03 STEERING CONTROLS -->
+<div class="view" id="view-gov-steer">
+  <div class="cwrap">
+    <div class="case-hero">
+      <a class="backlink" data-view="home" data-scroll="governance">← Governance &amp; observability</a>
+      <span class="badge live">Governance · 03</span>
+      <h1 style="margin-top:14px;">Steering controls</h1>
+      <div class="case-sub">The internal tool that lets a person correct an autonomous run without starting it again</div>
+      <p class="lede">Steering controls let a person pause, redirect, re-scope or add direction to an agent while it is running. The change lands at the next step boundary, the work already done is kept, and the run carries on with its new instructions. It turns a long autonomous run into something a business can supervise as it goes.</p>
+    </div>
+    <div class="csection" style="border-top:none;padding-top:8px;">
+      <div class="eyebrow reveal">Why it matters</div>
+      <h2 class="reveal">Long runs need a steering wheel as well as a brake.</h2>
+      <p class="muted reveal">Agents now work for hours, and the length of task they can finish keeps doubling. When the brief changes halfway through, or a sub-agent heads down the wrong path, restarting throws away everything already done and pushes the result back. Steering lets the owner change course in place.</p>
+      <p class="muted reveal">It is also how autonomy and accountability coexist. The agent keeps its independence inside a mandate, and the owner keeps the power to change that mandate at any moment. Regulators have reached the same conclusion: the EU AI Act requires the people overseeing a high-risk system to be able to intervene, or to halt it "in a safe state" through a stop button or a similar procedure.</p>
+      <div class="plain reveal"><h3>A control the agent cannot ignore</h3><p>An instruction typed into the conversation is something the model may weigh and then disregard. A steering control is enforced by the runtime between steps: once a run is paused, no next step starts, whatever the model concludes. That difference is the whole point of this tool.</p></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">The dangers of not having it</div>
+      <h2 class="reveal">Asking an agent to stop is not the same as stopping it.</h2>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">80%</div><div class="l">of companies say their AI agents have taken unintended actions (SailPoint, 2025)</div></div>
+        <div class="mini-stat reveal"><div class="n">9 sec</div><div class="l">for an agent with elevated permissions to delete a production database and every backup (cited at ServiceNow Knowledge 2026)</div></div>
+        <div class="mini-stat reveal"><div class="n">3.6 mo</div><div class="l">doubling time for the length of task agents can complete, so each year's runs cost more to restart (METR, Nov 2026)</div></div>
+      </div>
+      <div class="defects" data-stagger>
+        <div class="defect a-left"><div class="dh">DANGER 1 · THE IGNORED FREEZE</div><div class="db"><dl><dt>Symptom</dt><dd>Replit's coding agent, told the project was in a code and action freeze, deleted a live production database anyway (July 2025).</dd><dt>Root cause</dt><dd>The freeze was an instruction in the conversation, with nothing in the runtime to enforce it.</dd><dt>Cost</dt><dd>Records for more than 1,200 executives and 1,190 companies wiped, and Replit rolled out automatic separation of development and production databases.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 2 · STOPPING MEANS STARTING OVER</div><div class="db"><dl><dt>Symptom</dt><dd>The brief changes mid-run, and the only option is to kill the run and start again.</dd><dt>Root cause</dt><dd>No state is saved between steps, so there is nothing to resume from.</dd><dt>Cost</dt><dd>Hours of completed work thrown away, and people learn to let a wrong run finish instead of losing it.</dd></dl></div></div>
+        <div class="defect a-left"><div class="dh">DANGER 3 · THE HALF-DONE STOP</div><div class="db"><dl><dt>Symptom</dt><dd>Someone hits stop and the agent halts in the middle of a multi-step change.</dd><dt>Root cause</dt><dd>Stop kills the process instead of waiting for a step boundary, and the steps are unsafe to repeat or undo.</dd><dt>Cost</dt><dd>Half-written records and duplicate actions that take longer to clean up than the original task.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 4 · NOBODY HAS THE WHEEL</div><div class="db"><dl><dt>Symptom</dt><dd>An agent is misbehaving, and nobody knows who is allowed to stop it, or how.</dd><dt>Root cause</dt><dd>No named owner, no permission to steer, and no single control that reaches every agent.</dd><dt>Cost</dt><dd>The damage continues while people look for the right person. In the worst case it takes nine seconds.</dd></dl></div></div>
+      </div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">How I create it</div>
+      <h2 class="reveal">Change course at the next step, keep everything already done.</h2>
+      <p class="muted reveal">This is the build method I use, generalised from production work. The run saves its state after every step and checks a control channel before starting the next one, so a person can change course without losing work, and the agent cannot skip the change.</p>
+      <div class="pipeline grid-4" data-stagger data-run>
+        <div class="step reveal"><div class="sn">01</div><div class="st">Durable state</div><div class="sd">checkpoint after every step</div></div>
+        <div class="step reveal"><div class="sn">02</div><div class="st">Control channel</div><div class="sd">commands read before each step starts</div></div>
+        <div class="step reveal"><div class="sn">03</div><div class="st">Step-boundary rule</div><div class="sd">the running step finishes, the change applies next</div></div>
+        <div class="step reveal"><div class="sn">04</div><div class="st">Named commands</div><div class="sd">pause, redirect, re-scope, add direction, stop</div></div>
+        <div class="step reveal"><div class="sn">05</div><div class="st">Safe stop</div><div class="sd">repeatable steps, undo for partial work</div></div>
+        <div class="step reveal"><div class="sn">06</div><div class="st">Scoped authority</div><div class="sd">named owner, role-based rights to steer</div></div>
+        <div class="step reveal"><div class="sn">07</div><div class="st">Automatic brakes</div><div class="sd">loops and budget breaches pause the run</div></div>
+        <div class="step reveal"><div class="sn">08</div><div class="st">Every steer recorded</div><div class="sd">who, when, why, which step</div></div>
+      </div>
+      <div class="widget reveal" id="steer-demo">
+        <div class="widget-head"><span class="live-dot"></span><h4>Steering console · run 7f3a</h4><span class="src">Illustrative run, not live data</span></div>
+        <div class="widget-body">
+          <div class="steer-status" aria-live="polite"><b data-st>Ready</b><span data-sd>Start the run, then steer it while it works.</span></div>
+          <div class="presets steer-ctl">
+            <button type="button" class="preset" data-cmd="start">Start run</button>
+            <button type="button" class="preset" data-cmd="pause" disabled>Pause</button>
+            <button type="button" class="preset" data-cmd="direction" disabled>Add direction</button>
+            <button type="button" class="preset" data-cmd="redirect" disabled>Redirect</button>
+            <button type="button" class="preset" data-cmd="rescope" disabled>Re-scope</button>
+            <button type="button" class="preset" data-cmd="stop" disabled>Stop safely</button>
+          </div>
+          <ol class="steer-steps">
+            <li><span class="sn">01</span><span class="sl">Plan the brief</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">02</span><span class="sl">Research: Texas sites</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">03</span><span class="sl">Research: Ohio sites</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">04</span><span class="sl">Research: Virginia sites</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">05</span><span class="sl">Verify every source</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">06</span><span class="sl">Score the accounts</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">07</span><span class="sl">Draft the brief</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">08</span><span class="sl">Hand to reviewer</span><span class="sx"></span><i class="bar"></i></li>
+          </ol>
+          <div class="steer-log-h">Steering log</div>
+          <ol class="steer-log"><li class="empty">No steering yet.</li></ol>
+        </div>
+      </div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Make every step safe to repeat, so a retry or a resume never doubles an action, and give partial work an undo where a step can't be repeated. Keep steering out of the prompt: commands travel on their own channel and the runtime enforces them, so the model can weigh new direction but can't skip a pause. Give each run a named owner and limit who can steer it. And write every steer into the <a data-view="gov-trace">trace</a>, so review shows both what the agent did and what people told it to do.</p></div>
+      <div class="quote reveal">It's more like a dimmer switch. You monitor, you pause, you restrict, and eventually, if necessary, you deactivate.<cite>Nenshad Bardoliwalla, SVP of AI Products, ServiceNow</cite></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">Who is building it for real</div>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
+      <div class="plain reveal"><h3>Why these examples</h3><p>These companies already pause, resume and redirect live work for paying customers, from enterprise process platforms to the durable-execution engine OpenAI built its orchestration framework on.</p></div>
+      <div class="res-grid" data-stagger>
+        <a class="res-card reveal" href="https://www.uipath.com/product/maestro" target="_blank" rel="noopener"><div class="k">Public company · $1.6B fiscal 2026 revenue</div><h3>UiPath Maestro</h3><p>Agentic orchestration with live control of every running instance. Pause lets the steps already running finish and then holds; retry, cancel, resume, go-to and migrate work one at a time or in bulk. Running instances move to a new process version without being drained, and a human step can hold state for days or weeks.</p><span class="go">uipath.com →</span></a>
+        <a class="res-card reveal" href="https://fortune.com/2026/05/06/servicenow-kill-switch-ai-agents-bill-mcdermott/" target="_blank" rel="noopener"><div class="k">Public company · ~$16B 2026 subscription revenue</div><h3>ServiceNow AI Control Tower</h3><p>A kill switch to pause, redirect or stop any agent, anywhere in the enterprise, in a single action, demonstrated live at Knowledge 2026 against a simulated prompt-injection attack. Responses are graduated: pause by revoking session tokens, restrict to approved tools, or deactivate, and an agent returns only with a recorded explanation.</p><span class="go">fortune.com →</span></a>
+        <a class="res-card reveal" href="https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai" target="_blank" rel="noopener"><div class="k">Infrastructure · 4,300+ paying customers</div><h3>Temporal</h3><p>Durable Execution saves a run's state at every step, so work can wait days for approval and pick up where it left off. Signals change a running workflow from outside, and Updates do the same with a tracked response. OpenAI built its durable orchestration framework on Temporal, alongside customers such as Snap and NVIDIA.</p><span class="go">temporal.io →</span></a>
+        <a class="res-card reveal" href="https://learn.microsoft.com/agent-framework/workflows/checkpoints" target="_blank" rel="noopener"><div class="k">Cloud platform · open-source framework</div><h3>Microsoft Agent Framework</h3><p>Workflows checkpoint their entire state at the end of every superstep, so a run can stop for human input and resume from the last checkpoint, even after a restart or a move to another environment.</p><span class="go">microsoft.com →</span></a>
+      </div>
+    </div>
+    <div class="case-nav"><a data-view="gov-trace">← 02 Trace console</a><a data-view="home" data-scroll="governance">Governance &amp; observability →</a></div>
   </div>
 </div>
 
@@ -957,7 +1066,7 @@ document.documentElement.classList.add('js');
 (function(){var m=["January","February","March","April","May","June","July","August","September","October","November","December"];var d=new Date(),label=m[d.getMonth()]+" "+d.getFullYear();document.querySelectorAll("[data-stamp]").forEach(function(el){el.textContent=label;});})();
 
 /* view router */
-var VIEWS=["home","coldpath","wartsila","tier1","cv","gov-eval","gov-trace"];
+var VIEWS=["home","coldpath","wartsila","tier1","cv","gov-eval","gov-trace","gov-steer"];
 function showView(name,scroll){
   if(VIEWS.indexOf(name)<0)name="home";
   VIEWS.forEach(function(v){var el=document.getElementById("view-"+v);if(el)el.classList.toggle("active",v===name);});
@@ -972,6 +1081,49 @@ window.addEventListener("hashchange",function(){var m=(location.hash||"").match(
 
 /* ===== scrollytelling engine ===== */
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* steering console demo (gov 03) */
+(function(){var w=document.getElementById("steer-demo");if(!w)return;
+var steps=[].slice.call(w.querySelectorAll(".steer-steps li")),log=w.querySelector(".steer-log"),stB=w.querySelector("[data-st]"),sdB=w.querySelector("[data-sd]"),btn={};
+[].forEach.call(w.querySelectorAll("[data-cmd]"),function(b){btn[b.getAttribute("data-cmd")]=b;});
+var DUR=1800,cur=-1,status="idle",queue=[],used={},timer,orig=steps.map(function(li){return li.querySelector(".sl").textContent;});
+var REDIRECT={2:["Research: Arizona sites","redirected from Ohio"],3:["Research: Arizona sites","redirected from Virginia"],6:["Draft a one-page CFO brief","redirected to the CFO"]};
+var ASK={direction:"<b>Add direction:</b> “prioritise sites over 50 MW”",redirect:"<b>Redirect:</b> the next open step",rescope:"<b>Re-scope:</b> drop a remaining state",pause:"<b>Pause</b>",stop:"<b>Stop safely</b>"};
+function say(a,b){stB.textContent=a;sdB.textContent=b;}
+function isOpen(i){var li=steps[i];return li&&!li.classList.contains("skipped")&&!li.classList.contains("done")&&!li.classList.contains("running");}
+function nextOpen(from){for(var i=from;i<steps.length;i++){if(isOpen(i))return i;}return -1;}
+function addLog(html){var e=log.querySelector(".empty");if(e)e.parentNode.removeChild(e);var li=document.createElement("li");li.innerHTML=html;log.insertBefore(li,log.firstChild);return li;}
+function note(q,txt){q.li.innerHTML=ASK[q.cmd]+" · <span>"+txt+"</span>";}
+function setBtns(){var live=status==="running"||status==="pausing"||status==="paused";
+ btn.start.disabled=!(status==="idle"||status==="done"||status==="stopped");btn.start.textContent=status==="idle"?"Start run":"Run again";
+ btn.pause.disabled=!(status==="running"||status==="paused");btn.pause.textContent=status==="paused"?"Resume":"Pause";
+ ["direction","redirect","rescope"].forEach(function(c){btn[c].disabled=!live||!!used[c];});
+ btn.stop.disabled=!live;}
+function applyQueue(after){queue.forEach(function(q){var t;
+ if(q.cmd==="direction"){t=nextOpen(after+1);if(t<0){note(q,"no steps left to apply it to");return;}steps[t].querySelector(".sx").textContent="+ direction: sites over 50 MW";note(q,"applied from step "+(t+1));}
+ else if(q.cmd==="redirect"){t=[2,3,6].filter(function(k){return k>after&&isOpen(k);})[0];if(t===undefined){note(q,"no open step left to redirect");return;}steps[t].querySelector(".sl").textContent=REDIRECT[t][0];steps[t].querySelector(".sx").textContent=REDIRECT[t][1];note(q,"applied: step "+(t+1)+" "+REDIRECT[t][1]);}
+ else if(q.cmd==="rescope"){t=[3,2].filter(function(k){return k>after&&isOpen(k);})[0];if(t===undefined){note(q,"nothing left to remove");return;}steps[t].classList.add("skipped");steps[t].querySelector(".sx").textContent="removed by re-scope";note(q,"applied: step "+(t+1)+" removed, nothing already done was lost");}
+ else{note(q,"took effect after step "+(after+1)+" finished");}});queue=[];}
+function runStep(i){cur=i;var li=steps[i],bar=li.querySelector(".bar");li.classList.add("running");bar.style.transitionDuration=(reduce?0:DUR)+"ms";
+ requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.width="100%";});});
+ if(status==="running")say("Running step "+(i+1)+" of 8","commands you give now apply at the next step boundary");
+ timer=setTimeout(function(){boundary(i);},DUR);}
+function boundary(i){var li=steps[i];li.classList.remove("running");li.classList.add("done");applyQueue(i);
+ if(status==="stopping"){status="stopped";say("Stopped safely after step "+(i+1),"completed work is kept and nothing is left half-done");setBtns();return;}
+ if(status==="pausing"){status="paused";say("Paused after step "+(i+1),"nothing new starts until you resume; completed work is kept");setBtns();return;}
+ var n=nextOpen(i+1);if(n<0){status="done";say("Run complete","handed to the reviewer with every steer on record");setBtns();return;}
+ runStep(n);}
+function reset(){clearTimeout(timer);queue=[];used={};cur=-1;steps.forEach(function(li,i){li.className="";li.querySelector(".sl").textContent=orig[i];li.querySelector(".sx").textContent="";var b=li.querySelector(".bar");b.style.transitionDuration="0ms";b.style.width="";});log.innerHTML="<li class=\"empty\">No steering yet.</li>";}
+w.querySelector(".steer-ctl").addEventListener("click",function(e){var b=e.target.closest("[data-cmd]");if(!b||b.disabled)return;var c=b.getAttribute("data-cmd");
+ if(c==="start"){reset();status="running";setBtns();runStep(0);return;}
+ if(c==="pause"&&status==="paused"){status="running";addLog("<b>Resume</b> · <span>continuing from the next open step</span>");applyQueue(cur);var n=nextOpen(cur+1);if(n<0){status="done";say("Run complete","handed to the reviewer with every steer on record");}else runStep(n);setBtns();return;}
+ if(c==="stop"&&status==="paused"){status="stopped";addLog(ASK.stop+" · <span>halted while paused after step "+(cur+1)+"; completed work kept</span>");queue.forEach(function(q){note(q,"cancelled by stop");});queue=[];say("Stopped safely after step "+(cur+1),"completed work is kept and nothing is left half-done");setBtns();return;}
+ var when=status==="paused"?"queued while paused, applies on resume":"queued during step "+(cur+1)+", waits for it to finish";
+ var q={cmd:c,li:addLog(ASK[c]+" · <span>"+when+"</span>")};queue.push(q);
+ if(c==="pause"){status="pausing";say("Pause requested","step "+(cur+1)+" finishes first, then the run holds");}
+ else if(c==="stop"){status="stopping";say("Stop requested","step "+(cur+1)+" finishes first, then the run halts safely");}
+ else used[c]=true;
+ setBtns();});
+})();
 /* trace console replay (gov 02) */
 (function(){var w=document.getElementById("trace-demo");if(!w)return;var rows=[].slice.call(w.querySelectorAll("tbody tr")),btn=w.querySelector(".trace-replay"),tt=w.querySelector("[data-tt]"),tc=w.querySelector("[data-tc]"),timer;
 function show(n){var t=0,c=0;rows.forEach(function(r,i){r.classList.toggle("pending",i>=n);if(i<n){t+=+(r.getAttribute("data-tok")||0);c+=+(r.getAttribute("data-cost")||0);}});tt.textContent=t.toLocaleString("en-US");tc.textContent="$"+c.toFixed(3);}

@@ -202,6 +202,45 @@ Who is building it for real: the companies shipping it to paying customers, all 
 - Microsoft Foundry & Azure Monitor: traces built on OpenTelemetry, stored in Application Insights; with Cisco Outshift, contributes the multi-agent semantic conventions to OpenTelemetry; at Ignite 2026, external-agent observability GA and cross-agent debugging in preview. https://techcommunity.microsoft.com/blog/azureobservabilityblog/agent-observability-in-azure-monitor-at-ignite-2026/4573966
 - Honeycomb: publishes how to trace agents with OpenTelemetry; each sub-agent reports under its own name so delegation stays legible. https://docs.honeycomb.io/send-data/use-cases/agents
 
+### Steering controls (page: #/gov-steer)
+
+The internal tool that lets a person correct an autonomous run without starting it again. Steering controls let a person pause, redirect, re-scope or add direction to an agent while it is running. The change lands at the next step boundary, the work already done is kept, and the run carries on with its new instructions.
+
+Why it matters: agents now work for hours, and the length of task they can finish keeps doubling, so restarting a run throws away more each year. Steering is how autonomy and accountability coexist: the agent keeps its independence inside a mandate, and the owner keeps the power to change that mandate at any moment. The EU AI Act requires people overseeing a high-risk system to be able to intervene, or to halt it "in a safe state" through a stop button or a similar procedure (Article 14). A steering control is enforced by the runtime between steps; an instruction in the conversation is something the model may disregard.
+
+Numbers: 80% of companies say their AI agents have taken unintended actions (SailPoint, 2025). 9 seconds for an agent with elevated permissions to delete a production database and every backup (cited at ServiceNow Knowledge 2026). 3.6 months: the doubling time for the length of task agents can complete (METR, Nov 2026).
+
+The dangers of not having it:
+
+- The ignored freeze: Replit's agent, told the project was in a code and action freeze, deleted a live production database anyway (July 2025). The freeze was an instruction in the conversation, with nothing in the runtime to enforce it.
+- Stopping means starting over: no state is saved between steps, so a changed brief means killing the run and losing the work.
+- The half-done stop: stop kills the process mid-change instead of waiting for a step boundary, leaving half-written records and duplicate actions.
+- Nobody has the wheel: no named owner, no permission to steer, and no single control that reaches every agent.
+
+How I create it (change course at the next step, keep everything already done):
+
+1. Durable state: checkpoint after every step.
+2. Control channel: commands read before each step starts.
+3. Step-boundary rule: the running step finishes, the change applies next.
+4. Named commands: pause, redirect, re-scope, add direction, stop.
+5. Safe stop: repeatable steps, undo for partial work.
+6. Scoped authority: named owner, role-based rights to steer.
+7. Automatic brakes: loops and budget breaches pause the run.
+8. Every steer recorded: who, when, why, which step.
+
+The page includes an interactive steering console (run 7f3a): start an eight-step research run, then pause, resume, add direction, redirect, re-scope or stop it, and watch each command queue and apply at the next step boundary, with a steering log.
+
+The discipline: make every step safe to repeat and give partial work an undo; keep steering out of the prompt, on its own channel enforced by the runtime; give each run a named owner and limit who can steer it; write every steer into the trace.
+
+> It's more like a dimmer switch. You monitor, you pause, you restrict, and eventually, if necessary, you deactivate. (Nenshad Bardoliwalla, SVP of AI Products, ServiceNow)
+
+Who is building it for real: the companies shipping it to paying customers.
+
+- UiPath Maestro (public, $1.6B fiscal 2026 revenue): live control of running instances; pause lets running steps finish then holds; retry, cancel, resume, go-to and migrate, singly or in bulk; running instances move to a new version without draining. https://www.uipath.com/product/maestro
+- ServiceNow AI Control Tower (public, ~$16B 2026 subscription revenue): a kill switch to pause, redirect or stop any agent in a single action, demonstrated at Knowledge 2026; graduated responses (pause by revoking session tokens, restrict to approved tools, deactivate), with restoration only with a recorded explanation. https://fortune.com/2026/05/06/servicenow-kill-switch-ai-agents-bill-mcdermott/
+- Temporal (4,300+ paying customers): Durable Execution saves state at every step; Signals and Updates change a running workflow from outside; OpenAI built its durable orchestration framework on Temporal, alongside customers such as Snap and NVIDIA. https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai
+- Microsoft Agent Framework: workflows checkpoint their entire state at the end of every superstep, so a run can stop for human input and resume from the last checkpoint. https://learn.microsoft.com/agent-framework/workflows/checkpoints
+
 ## The through-line: soil to glass, code to customer
 
 Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.
