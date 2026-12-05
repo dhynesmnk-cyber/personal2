@@ -79,6 +79,7 @@
   .float-cta .arr{transition:transform .2s;}
   .float-cta:hover .arr{transform:translateX(4px);}
 
+  main{overflow-x:clip;}
   header.nav{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
   .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:18px;}
   .brand{font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--ink);white-space:nowrap;cursor:pointer;}
@@ -422,6 +423,7 @@
   .js .a-left.in{opacity:1;transform:none;}
   .js .a-right{opacity:0;transform:translateX(46px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
   .js .a-right.in{opacity:1;transform:none;}
+  @media(max-width:860px){.js .a-left,.js .a-right{transform:translateY(26px);}}
   .js .a-zoom{opacity:0;transform:scale(.94);transition:opacity .8s var(--ease),transform .8s var(--ease);}
   .js .a-zoom.in{opacity:1;transform:none;}
   @media(prefers-reduced-motion:reduce){
@@ -437,7 +439,10 @@
     .hero{padding:64px 0 48px;}
     .wrap,.cwrap{padding:0 18px;}
     .nav-inner{padding:12px 18px;gap:12px;}
-    nav.links{gap:14px;}
+    nav.links{gap:14px;flex-shrink:0;}
+    .brand small .tl2{display:block;}
+    nav.links a[data-scroll="contact"]:not(.btn){display:none;}
+    nav.links a.btn{white-space:nowrap;padding:8px 12px;}
     .stat{padding:18px;}.stat .n{font-size:1.55rem;}
     .looking{padding:24px;}
     .help-card,.work-card,.principle,.res-card,.side-card,.sys,.mock{padding:22px;}
@@ -483,7 +488,7 @@
 
 <header class="nav no-print">
   <div class="nav-inner">
-    <div class="brand" data-view="home">David Hynes<small>AI that works · people who trust it</small></div>
+    <div class="brand" data-view="home">David Hynes<small>AI that works · <span class="tl2">people who trust it</span></small></div>
     <nav class="links">
       <a data-view="home" data-scroll="work">Work</a>
       <a data-view="home" data-scroll="help" class="hide-sm">How I help</a>
