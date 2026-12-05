@@ -56,7 +56,8 @@
   .block-cream{--block:var(--cream);}
   .block-sage{--block:var(--sage);}
   .theme-dark::before{background:radial-gradient(56% 56% at 82% 0%,rgba(111,207,159,.14),transparent 68%),radial-gradient(46% 46% at 8% 100%,rgba(216,178,106,.06),transparent 70%);}
-  .cwrap>.csection:nth-of-type(even){background:rgba(30,91,65,.035);}
+  .cwrap>.csection:nth-of-type(even):not(.theme-dark){background:rgba(30,91,65,.035);}
+  .cwrap>.csection.theme-dark{background:var(--block);}
   .csection.theme-dark{background:var(--block);padding:40px;margin:24px 0;border-top:none;}
   .csection.theme-dark::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(56% 56% at 82% 0%,rgba(111,207,159,.14),transparent 68%);}
   .csection{position:relative;}
