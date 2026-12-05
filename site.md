@@ -124,6 +124,240 @@ Agents should be as autonomous as possible: a clear mandate, sub-agents to deleg
 - Accountability ledger: an append-only audit of decisions, rule versions and who approved what.
 - Policy as code: role-based access, evidence standards and compliance rules enforced in the export filter and the gates.
 
+### Eval harness (page: #/gov-eval)
+
+The internal tool that proves an autonomous agent still does what you meant. An eval harness runs your agent against a fixed set of tasks, grades what it actually did, and decides whether a change is allowed to ship. Without it, every prompt edit, model upgrade or new tool is a gamble taken in production.
+
+Why it matters: an autonomous agent delegates to sub-agents and acts across many turns, so a small change can ripple into behaviour nobody intended. The harness turns "it feels worse" into a number you can act on, encodes what success means in code, and lets you trial a new model against your own distribution in hours. Every production failure becomes a new task in the suite, so quality ratchets up instead of drifting.
+
+The dangers of not having it:
+
+- The reactive loop: issues surface only after real users hit them; every fix risks a new regression.
+- Regression vs noise: model output varies run to run; without repeated trials over a fixed suite you cannot tell a real decline from randomness.
+- Silent drift on change: a model upgrade or prompt tweak shifts the cases you did not write, usually through a tool call nobody checked.
+- Grading words, not outcomes: the agent says "your flight is booked" while nothing was booked. A harness that grades the transcript certifies failure.
+
+Reliability numbers (Sierra τ-bench): under 50% task success for the best agents at launch in 2024, and under 25% pass^8 in retail (the same task solved on all eight repeated runs). Today's best models pass 80%+ in a single run on the retail domain, and are still inconsistent across repeats.
+
+How I create it (reference architecture, fail-closed and evidence-first):
+
+1. Define success: tasks and graders, outcome over transcript.
+2. Golden dataset: versioned, real distributions plus edge cases.
+3. Repeated trials: multiple runs per task to beat noise.
+4. Deterministic first: exact checks before any model judge.
+5. Calibrated judges: product rubrics plus human calibration.
+6. CI regression gate: every change replayed; a fail blocks the ship.
+7. Drift quarantine: score shifts held for review.
+8. Online evals and review: production scored; humans calibrate.
+
+The discipline: version everything (prompts, rules, datasets) with provenance; keep an append-only record of each run; route failures to a named reviewer; and treat a refusal as a success state. The company owns the harness as internal tooling; vendor platforms plug into it as parts.
+
+> Start with two questions: what would count as doing the job, and what would make a seemingly successful run unacceptable? For agents, that means checking both the result and how the agent got there. (Andrey Khomutov, Senior Data Scientist, Perplexity)
+
+Who is building it for real: the companies shipping it to paying customers.
+
+- Sierra: wrote τ-bench and its successors, the tool-agent-user benchmarks that measure policy-following and consistency across repeated trials (pass^k). https://sierra.ai/blog/tau-bench-shaping-development-evaluation-agents
+- Databricks Agent Bricks ($7B revenue run-rate): build, evaluate and govern production agents on governed Unity Catalog data; LLM-as-judge evals; every session traced in MLflow. AstraZeneca, 7-Eleven, Fox Corporation and Block have shipped agents on it. https://www.databricks.com/product/artificial-intelligence/agent-bricks
+- Perplexity: publishes a six-step agent-evaluation method (success criteria, real-task test sets, repeatable environments, graders, regression checks, production monitoring), built for high-risk actions like issuing refunds. https://www.perplexity.ai/hub/blog/ai-agent-evaluation
+- Braintrust: connects production traces, datasets, experiments, scorers and CI/CD into one eval-driven loop. https://www.braintrust.dev/
+- LangSmith: evaluation readiness checklist; separate capability evals from regression evals, with one domain expert owning datasets and judge calibration. https://www.langchain.com/blog/agent-evaluation-readiness-checklist
+- Arize / Langfuse: Arize AX pairs evaluation with production observability and online evals; Arize's open-source Phoenix, and Langfuse (acquired by ClickHouse in January 2026), offer tracing and evals self-hosted. https://arize.com/resources/llm-and-agent-evaluation-platforms/
+
+### Trace console (page: #/gov-trace)
+
+The internal tool that shows what every agent is doing, while it is doing it. A trace console records every step an autonomous agent takes: each sub-agent it calls, each tool it uses, what went in, what came out, where the evidence came from and what it cost. It shows all of that to the company while the run is still going.
+
+Why it matters: an autonomous run is a tree of decisions. When the answer comes back wrong, slow or expensive, the final output says nothing about which branch caused it; a trace keeps the whole tree. It is also the only honest way to manage cost: agents use about 4x the tokens of a chat, and multi-agent systems about 15x (Anthropic), so every step needs a meter. The trace is the raw record every other governance tool reads: failed runs become eval tasks, steering acts on the live trace, reviewers sign off against it, and the ledger keeps what must never change.
+
+Numbers: 15x more tokens for multi-agent systems than chat (Anthropic, 2025). Gartner expects 40%+ of agentic AI projects to be canceled by end of 2027, on cost, value or risk controls. EU AI Act Article 12 requires high-risk AI systems to keep automatic logs over their lifetime, from 2 December 2027 for stand-alone (Annex III) systems.
+
+The dangers of not having it:
+
+- We couldn't see why: users reported Anthropic's research agent "not finding obvious information" and the team could not see why, until full production tracing let them fix issues systematically.
+- The silent loop: agents rarely crash; they loop, retry and fan out while uptime dashboards stay green, and nothing meters tokens per agent or per step.
+- Blame in the wrong place: the error started upstream, but without parent and child spans the last agent gets fixed and the real fault ships again.
+- The evidence gap: the output was kept, but the inputs, sources, tool calls and rule versions behind it were thrown away, so the result can't be defended.
+
+How I create it (instrument once, read it anywhere):
+
+1. Adopt the standard: OpenTelemetry GenAI conventions, version pinned.
+2. One trace per run: run ID carried through every sub-agent.
+3. Span every agent: invoke_agent, own name, parent link.
+4. Span every tool: execute_tool with inputs, result, errors.
+5. Attach provenance: source IDs and content hashes per claim.
+6. Meter every step: tokens and cost per span, rolled up.
+7. Redact by policy: sensitive content masked, structure kept.
+8. Alert and route: loops, budget breaches, errors to an owner.
+
+The page includes an illustrative trace (run 7f3a: orchestrator, two researchers, verifier, with tool calls, tokens, cost, retries and content hashes) that can be replayed step by step.
+
+The discipline: keep every span of a run that errored, looped or breached budget, and sample only the healthy ones; mask content by policy and keep the structure; pin the convention version you emit, because the OpenTelemetry GenAI agent spans are still marked Development; the company owns the trace store, and vendor consoles read from it.
+
+> Agents don't crash with stack traces. They loop, hallucinate, burn tokens, and produce plausible-looking output that's subtly wrong. (Sabith K Soopy, Principal Engineer, StackGen, CNCF blog, 2026)
+
+Who is building it for real: the companies shipping it to paying customers, all reading the same open standard.
+
+- Datadog (public, ~$4.5B 2026 revenue guidance): Agent Observability maps each agent's decision path in an interactive graph; drill into latency spikes, incorrect tool calls and infinite loops, correlated with quality, security and cost. Accepts OpenTelemetry GenAI traces. https://www.datadoghq.com/products/ai/agent-observability/
+- AWS Bedrock AgentCore (GA Oct 2025): CloudWatch dashboards over end-to-end agent execution, OpenTelemetry instrumentation, export to Dynatrace, Datadog, Arize Phoenix, LangSmith and Langfuse. Early customers include Ericsson, Sony, Thomson Reuters, Experian, Cox Automotive and National Australia Bank. https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-is-now-generally-available/
+- Microsoft Foundry & Azure Monitor: traces built on OpenTelemetry, stored in Application Insights; with Cisco Outshift, contributes the multi-agent semantic conventions to OpenTelemetry; at Ignite 2026, external-agent observability GA and cross-agent debugging in preview. https://techcommunity.microsoft.com/blog/azureobservabilityblog/agent-observability-in-azure-monitor-at-ignite-2026/4573966
+- Honeycomb: publishes how to trace agents with OpenTelemetry; each sub-agent reports under its own name so delegation stays legible. https://docs.honeycomb.io/send-data/use-cases/agents
+
+### Steering controls (page: #/gov-steer)
+
+The internal tool that lets a person correct an autonomous run without starting it again. Steering controls let a person pause, redirect, re-scope or add direction to an agent while it is running. The change lands at the next step boundary, the work already done is kept, and the run carries on with its new instructions.
+
+Why it matters: agents now work for hours, and the length of task they can finish keeps doubling, so restarting a run throws away more each year. Steering is how autonomy and accountability coexist: the agent keeps its independence inside a mandate, and the owner keeps the power to change that mandate at any moment. The EU AI Act requires people overseeing a high-risk system to be able to intervene, or to halt it "in a safe state" through a stop button or a similar procedure (Article 14). A steering control is enforced by the runtime between steps; an instruction in the conversation is something the model may disregard.
+
+Numbers: 80% of companies say their AI agents have taken unintended actions (SailPoint, 2025). 9 seconds for an agent with elevated permissions to delete a production database and every backup (cited at ServiceNow Knowledge 2026). 3.6 months: the doubling time for the length of task agents can complete (METR, Nov 2026).
+
+The dangers of not having it:
+
+- The ignored freeze: Replit's agent, told the project was in a code and action freeze, deleted a live production database anyway (July 2025). The freeze was an instruction in the conversation, with nothing in the runtime to enforce it.
+- Stopping means starting over: no state is saved between steps, so a changed brief means killing the run and losing the work.
+- The half-done stop: stop kills the process mid-change instead of waiting for a step boundary, leaving half-written records and duplicate actions.
+- Nobody has the wheel: no named owner, no permission to steer, and no single control that reaches every agent.
+
+How I create it (change course at the next step, keep everything already done):
+
+1. Durable state: checkpoint after every step.
+2. Control channel: commands read before each step starts.
+3. Step-boundary rule: the running step finishes, the change applies next.
+4. Named commands: pause, redirect, re-scope, add direction, stop.
+5. Safe stop: repeatable steps, undo for partial work.
+6. Scoped authority: named owner, role-based rights to steer.
+7. Automatic brakes: loops and budget breaches pause the run.
+8. Every steer recorded: who, when, why, which step.
+
+The page includes an interactive steering console (run 7f3a): start an eight-step research run, then pause, resume, add direction, redirect, re-scope or stop it, and watch each command queue and apply at the next step boundary, with a steering log.
+
+The discipline: make every step safe to repeat and give partial work an undo; keep steering out of the prompt, on its own channel enforced by the runtime; give each run a named owner and limit who can steer it; write every steer into the trace.
+
+> It's more like a dimmer switch. You monitor, you pause, you restrict, and eventually, if necessary, you deactivate. (Nenshad Bardoliwalla, SVP of AI Products, ServiceNow)
+
+Who is building it for real: the companies shipping it to paying customers.
+
+- UiPath Maestro (public, $1.6B fiscal 2026 revenue): live control of running instances; pause lets running steps finish then holds; retry, cancel, resume, go-to and migrate, singly or in bulk; running instances move to a new version without draining. https://www.uipath.com/product/maestro
+- ServiceNow AI Control Tower (public, ~$16B 2026 subscription revenue): a kill switch to pause, redirect or stop any agent in a single action, demonstrated at Knowledge 2026; graduated responses (pause by revoking session tokens, restrict to approved tools, deactivate), with restoration only with a recorded explanation. https://fortune.com/2026/05/06/servicenow-kill-switch-ai-agents-bill-mcdermott/
+- Temporal (4,300+ paying customers): Durable Execution saves state at every step; Signals and Updates change a running workflow from outside; OpenAI built its durable orchestration framework on Temporal, alongside customers such as Snap and NVIDIA. https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai
+- Microsoft Agent Framework: workflows checkpoint their entire state at the end of every superstep, so a run can stop for human input and resume from the last checkpoint. https://learn.microsoft.com/agent-framework/workflows/checkpoints
+
+### Review queue & sign-off (page: #/gov-review)
+
+The internal tool that puts the right work in front of the right person, with the evidence attached. A review queue is where an autonomous system sends the work a person must see: the exceptions it could not settle, and the final outcome before it ships. Each item lands with a named owner, the evidence behind it, and a clear decision to make. The sign-off is recorded, so the company can stand behind what goes out.
+
+Why it matters: autonomous agents should run without a person watching every step, which works only if the system routes exactly the work that needs judgment to someone who can decide it quickly. The law already treats an agent's words as the company's: Air Canada argued its chatbot was responsible for its own actions, and a tribunal ordered the airline to pay. Asking people to approve everything trains them to approve anything (Anthropic calls it approval fatigue; the EU AI Act calls it automation bias), so a good queue is small on purpose.
+
+Numbers: AU$440K Deloitte report for the Australian government, partly refunded after fake citations and a made-up court quote were found (2025). 1,058 US court cases reporting improper AI use in a filing by June 2026 (Charlotin database). 93% of Claude Code permission prompts users accept anyway (Anthropic).
+
+The dangers of not having it:
+
+- Nobody checked the sources: a AU$440,000 Deloitte report shipped with fake citations, phantom footnotes and a made-up quote from a Federal Court judgment; Deloitte repaid the final instalment.
+- The rubber stamp: every action asks for approval, so approving becomes a reflex; oversight on paper and none in practice.
+- The orphaned exception: flags go to a shared inbox or a log, with no named owner and no deadline.
+- You own what it says: Air Canada's chatbot gave wrong bereavement-fare advice; the tribunal called the airline's defence "a remarkable submission" and made it pay.
+
+How I create it (route by risk, review with evidence, record the decision). On the acquisition-analysis agent I designed for a Tier-1 advisory firm, review time fell 60%.
+
+1. Routing rules: confidence, value and policy decide what a person sees.
+2. Named owner: every item assigned, with a deadline.
+3. Evidence first: sources, gate result and trace on the first screen.
+4. Clear decision: approve, edit, reject or escalate, with a reason.
+5. Maker-checker: whoever made it can't approve it.
+6. Sample the passes: audit a slice of auto-cleared work.
+7. Learn from decisions: rejections become eval cases.
+8. Signed record: who signed, what evidence, which versions.
+
+The page includes an interactive review queue (run 7f3a): three exceptions (an entity match within 0.12, a single-source capacity claim, an outreach to an existing customer), each with its routing reason and evidence; sign-off stays locked until all are decided, and signing writes a record to the ledger.
+
+The discipline: size the queue to the people who work it; put the evidence on the first screen; never let the maker approve their own work, person or agent; sample auto-cleared items; record every decision with its reason.
+
+> It should be obvious to Air Canada that it is responsible for all the information on its website. It makes no difference whether the information comes from a static page or a chatbot. (Christopher Rivers, Civil Resolution Tribunal, Moffatt v. Air Canada, 2024)
+
+Who is building it for real: the companies shipping it to paying customers.
+
+- Stripe Radar ($1.9T total volume in 2025): a review queue for payments that need a closer look; elevated-risk payments land there automatically and rules route more; reviewers approve, refund, or refund and mark as fraud. https://docs.stripe.com/radar/reviews
+- Ramp Policy Agent ($1B+ annualized revenue): checks every expense against the company's own policy, cites the policy text, returns approval recommended, requires review or rejection recommended; ambiguous cases go to a person, and reviewers always have the final say. https://support.ramp.com/policy-agent-overview
+- GitHub Copilot coding agent: your own approval of a Copilot pull request you started does not count toward required reviews; another reviewer must approve before it can merge. https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/review-copilot-prs
+- Intercom Fin (12,000+ customers): resolves an average 76% of conversations by Intercom's count and hands the rest to the human team with full customer context. https://www.intercom.com/fin
+
+### Accountability ledger (page: #/gov-ledger)
+
+The record of who decided what, under which rules, that nobody can quietly rewrite. An accountability ledger is the permanent record of what an autonomous system did and who approved it: each decision, the rule and prompt versions in force, the evidence behind it, and the person who signed off. Entries are only ever added, and each one is chained to the one before, so any later change shows.
+
+Why it matters: every other governance tool produces evidence (eval results, traces, steering commands, sign-offs), and the ledger is where that evidence ends up, in a form that holds when someone challenges it. A record its operator can edit proves very little. The EU AI Act requires providers of high-risk systems to keep automatically generated logs for at least six months (Article 19).
+
+Numbers: 900+ subpostmasters convicted 1999 to 2015 on Horizon data that Fujitsu could alter without their knowledge. $460M lost by Knight Capital in 45 minutes, with retired code still live on one of eight servers (2012). $2B+ in SEC penalties since December 2021 against 100+ firms whose staff did business off the record.
+
+The dangers of not having it:
+
+- The editable record: the High Court (Bates v Post Office, No 6, 2019) found Fujitsu could insert, edit or delete branch transaction data without the subpostmaster knowing, using roles that were "effectively unaudited"; before July 2015 the privileged-user logs recorded only log-on and log-off. Parliament quashed hundreds of convictions in 2024.
+- Which version was running? Knight Capital's new code reached seven of eight servers; no second technician reviewed the deployment, and a reused flag switched retired code back on. More than 4 million orders in 45 minutes, a loss of more than $460 million and a $12 million SEC penalty.
+- Decisions off the record: staff at banks and brokers did business over WhatsApp and personal texts that never reached the firm's records; more than $2 billion in SEC penalties against more than 100 firms since December 2021.
+- The log that forgets: logs rotated after 30 days, sampled away, or kept in a store the system itself could rewrite.
+
+How I create it (write once, chain every entry, check from outside). The model-judgement sidecar in the Coldpath build carries provenance hashes, an append-only audit log and versioned scoring rules.
+
+1. Append-only writes: the application can add entries and do nothing else.
+2. Chained fingerprints: each entry carries the hash of the one before.
+3. Versions by hash: rules, prompts and models pinned by content hash.
+4. Decision records: what, who, on which evidence, and why.
+5. Signed approvals: every sign-off tied to a verified identity.
+6. Locked storage: write-once retention nobody can shorten, admins included.
+7. External checkpoints: the latest fingerprint kept outside the system.
+8. Answers on demand: who approved what, under which versions.
+
+The page includes an interactive ledger for run 7f3a with real SHA-256 fingerprints computed in the browser: eight entries from run start to sign-off record 7f3a-s1, and scenarios to try (a quiet edit, an edit with a re-hash, a rewrite of the whole tail, and an honest appended correction). Verifying the chain catches each kind of tampering in a different place: the edited entry, the next link, or the published checkpoint.
+
+The discipline: write to the ledger from the tools themselves; give the application permission to append and nothing more; pin versions by content hash; publish the latest fingerprint somewhere the operator can't reach; keep decisions inside the system; correct by appending, never by editing.
+
+> Prior to July 2015, [the privileged user logs] only recorded when a user logged on and logged off, with no recording of what they were doing. This is a plainly inadequate record. (Mr Justice Fraser, Bates v Post Office Ltd (No 6), High Court, 2019)
+
+Who is building it for real: the companies shipping it to paying customers. AWS ended support for QLDB, its purpose-built ledger database, in July 2025; the guarantees below keep running.
+
+- AWS S3 Object Lock: write-once, read-many object storage; in compliance mode nobody can overwrite or delete a locked version, including the root user, and retention can't be shortened; assessed by Cohasset Associates for SEC 17a-4, CFTC and FINRA rules. https://aws.amazon.com/s3/features/object-lock/
+- Certificate Transparency (started at Google): public, append-only logs of website certificates built on Merkle trees; Chrome and Safari require signed proof from at least two logs. https://certificate.transparency.dev/howctworks/
+- GitHub artifact attestations: signed build provenance (workflow, repository, commit, triggering event); for public repositories also written to Sigstore's public transparency log. https://docs.github.com/en/actions/concepts/security/artifact-attestations
+- Microsoft Purview Audit: logs user interactions with Microsoft 365 Copilot and Copilot Studio agents automatically; 180 days by default, up to 10 years with retention policies and the right licences. https://learn.microsoft.com/en-us/purview/audit-copilot
+
+### Policy as code (page: #/gov-policy)
+
+The company's rules, written as checks the system runs on every action. Policy as code turns the company's rules into checks the system runs on every action: who may touch which data, what evidence a claim needs, what may leave the building, and who must approve it. The checks sit outside the model, in the gates, the tool gateway and the export filter, so the guardrails hold even when nobody is watching.
+
+Why it matters: an autonomous agent takes thousands of actions a day with nobody reading each one, so the rules have to sit where the work happens and be checked on every action. A rule written into a prompt can't do that job: any text the model reads can argue with it, including a web page or an email an attacker wrote, and OWASP ranks prompt injection first among the risks for LLM applications. A check that runs outside the model looks at the action itself, whatever the model was told.
+
+Numbers: 97% of organisations breached through their AI models or apps lacked proper AI access controls (IBM, 2025). 9.3 out of 10: Microsoft's severity score for EchoLeak, a Copilot flaw that leaked data from one email, no click needed (2025). #1: prompt injection's rank in OWASP's 2025 Top 10 risks for LLM applications.
+
+The dangers of not having it:
+
+- The rule on paper: Samsung staff uploaded sensitive internal source code to ChatGPT (2023); nothing between staff and an outside AI service checked what was being sent, and Samsung banned generative AI tools on company devices and networks.
+- Instructions from a stranger: EchoLeak (CVE-2025-32711), one crafted email could make Microsoft 365 Copilot send internal data to an outside server without a click; the attack slipped past an injection classifier and link redaction. Microsoft rated it critical and fixed it server-side before disclosure in June 2025.
+- The over-powered agent: a planted issue in a public GitHub repository led an agent to copy details from its user's private repositories into a public pull request (Invariant Labs, 2025); the researchers called it an architectural issue and proposed a policy: one repository per session.
+- The silent override: guardrails in settings anyone can change, with no review, no test and no record.
+
+How I create it (decide outside the model, deny by default, test every rule). In the Coldpath build the policy lives in the gates and the export filter: every gate is a pure function with a test, customer suppression needs positive evidence, a rep's interpretation never reaches outbound, and nothing leaves without a person's sign-off.
+
+1. Rules from policy: each written rule becomes a named, testable check.
+2. Deny by default: anything not explicitly allowed is refused.
+3. Decide outside the model: a gateway checks every tool call and export.
+4. Least privilege: each agent gets only the tools and data its task needs.
+5. Test every rule: allow and deny cases run on every change.
+6. Review like code: versioned, owned, approved before release.
+7. Shadow, then enforce: new rules log what they would block first.
+8. Log every decision: allow, deny or hold, with the rule version.
+
+The page includes an interactive policy check (run 7f3a): five agent requests (export the signed brief, email an existing customer, publish a single-source claim, read contact phone numbers, obey an instruction found on a web page) evaluated against six rules, with a toggle between rules enforced in code (allow, hold or deny, logged with the rule set version) and rules written only in the prompt (unchecked, unrecorded).
+
+The discipline: keep the model out of the decision; start from deny and grant per run; test every rule in the eval harness; give each rule an owner and a version and log every decision to the ledger; roll new rules out in shadow mode first.
+
+> Given the stochastic influence at the heart of the way models work, it is unclear if there are fool-proof methods of prevention for prompt injection. (OWASP Top 10 for LLM Applications, LLM01:2025 Prompt Injection)
+
+Who is building it for real: the companies shipping it to paying customers.
+
+- Policy in Amazon Bedrock AgentCore (GA March 2026): sits in the gateway between agents and their tools, outside the agent's code, and checks every tool call against Cedar policies; default deny, forbid wins; policies can be written in natural language and converted to Cedar. https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/
+- HashiCorp Sentinel: policy as code for infrastructure changes in HCP Terraform and Terraform Enterprise, with advisory, soft mandatory and hard mandatory enforcement; overrides are recorded. https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels
+- Auth0 for AI Agents (Okta, GA November 2025): FGA for RAG so an agent only reaches documents its user may see, and asynchronous authorization that pauses critical actions until a person approves. https://auth0.com/blog/auth0-for-ai-agents-generally-available/
+- Databricks Unity Catalog ABAC (GA May 2026): row filters and column masks defined once against governed tags and applied to every matching table, with automated classification of sensitive data. https://www.databricks.com/blog/abac-row-filtering-and-column-masking-policies-governed-tags-and-data-classification-are-now
+
 ## The through-line: soil to glass, code to customer
 
 Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.

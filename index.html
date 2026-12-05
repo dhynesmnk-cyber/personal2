@@ -79,6 +79,7 @@
   .float-cta .arr{transition:transform .2s;}
   .float-cta:hover .arr{transform:translateX(4px);}
 
+  main{overflow-x:clip;}
   header.nav{position:sticky;top:0;z-index:50;background:rgba(247,243,234,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);}
   .nav-inner{max-width:var(--maxw);margin:0 auto;padding:14px 28px;display:flex;align-items:center;gap:18px;}
   .brand{font-family:var(--display);font-weight:700;font-size:1.2rem;color:var(--ink);white-space:nowrap;cursor:pointer;}
@@ -220,11 +221,14 @@
   .csection{padding:48px 0;border-top:1px solid var(--line);}
   .mini-stats{display:flex;flex-wrap:wrap;gap:32px;margin:26px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .mini-stat .n{font-family:var(--display);font-size:1.65rem;color:var(--forest);}
+  .mini-stats.grid-3{display:grid;grid-template-columns:repeat(3,1fr);}
   .mini-stat .l{font-size:.76rem;color:var(--muted);}
   .pipeline{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;position:relative;background:linear-gradient(90deg,var(--forest-soft) calc(var(--p,0)*100%),transparent 0);padding:6px;transition:background .1s linear;}
   .step{flex:1;min-width:108px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:14px 11px;text-align:center;box-shadow:var(--hard);opacity:.55;transition:.35s var(--ease);}
   .step.on{opacity:1;border-color:var(--forest-line);transform:translateY(-2px);}
   .step .sn{font-family:var(--mono);font-size:.62rem;color:var(--faint);transition:.3s;}
+  .pipeline.grid-4{display:grid;grid-template-columns:repeat(4,1fr);}
+  .pipeline.grid-4 .step{min-width:0;}
   .step.on .sn{color:var(--forest);}
   .step .st{font-size:.82rem;font-weight:700;margin-top:4px;color:var(--ink);}
   .step .sd{font-size:.7rem;color:var(--muted);margin-top:3px;}
@@ -256,6 +260,96 @@
   table.gates td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink);}
   table.gates td.g{font-family:var(--mono);font-size:.78rem;color:var(--forest);white-space:nowrap;}
   .verdict{display:inline-block;font-family:var(--mono);font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:2px;}
+  .preset:disabled{opacity:.4;cursor:not-allowed;}
+  .steer-status{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+  .steer-status b{color:var(--forest);margin-right:10px;}
+  .steer-steps{list-style:none;margin:4px 0 20px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;}
+  .steer-steps li{position:relative;background:var(--cream);border:1px solid var(--line);border-radius:2px;padding:12px 12px 16px;font-size:.84rem;overflow:hidden;min-height:86px;transition:border-color .2s,background .2s,opacity .2s;}
+  .steer-steps .sn{display:block;font-family:var(--mono);font-size:.62rem;color:var(--faint);}
+  .steer-steps .sl{display:block;font-weight:700;color:var(--ink);margin-top:3px;}
+  .steer-steps .sx{display:block;font-family:var(--mono);font-size:.66rem;color:var(--forest);margin-top:5px;}
+  .steer-steps .bar{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--forest);transition-property:width;transition-timing-function:linear;}
+  .steer-steps li.running{border-color:var(--forest);background:var(--card);box-shadow:var(--hard);}
+  .steer-steps li.done{border-color:var(--forest-line);background:var(--forest-soft);}
+  .steer-steps li.done .bar{width:100%;}
+  .steer-steps li.skipped{opacity:.45;}
+  .steer-steps li.skipped .sl{text-decoration:line-through;}
+  .steer-log-h{font-family:var(--mono);font-size:.66rem;text-transform:uppercase;letter-spacing:.05em;color:var(--faint);margin-bottom:6px;}
+  .steer-log{list-style:none;margin:0;padding:0;font-size:.84rem;max-height:200px;overflow:auto;border-top:1px solid var(--line);}
+  .steer-log li{padding:8px 0;border-bottom:1px solid var(--line);color:var(--ink);}
+  .steer-log li span,.steer-log li.empty{color:var(--muted);}
+  @media(max-width:860px){.steer-steps{grid-template-columns:repeat(2,1fr);}}
+  .rq-meta{font-family:var(--mono);font-size:.78rem;color:var(--muted);margin-bottom:14px;}
+  .rq-meta b{color:var(--forest);}
+  .rq-items{display:grid;gap:12px;}
+  .rq-item{border:1px solid var(--line-2);border-left:3px solid var(--warn);border-radius:2px;padding:14px 16px;background:var(--cream);transition:background .2s,border-color .2s;}
+  .rq-item.done{border-left-color:var(--forest);background:var(--forest-soft);}
+  .rq-top{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;}
+  .rq-why{font-family:var(--mono);font-size:.7rem;color:var(--muted);}
+  .rq-claim{font-weight:700;color:var(--ink);margin:9px 0 4px;font-size:.93rem;}
+  .rq-ev{font-size:.82rem;color:var(--muted);}
+  .rq-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px;}
+  .rq-out{font-family:var(--mono);font-size:.74rem;color:var(--forest);margin-top:9px;}
+  .rq-out:empty{display:none;}
+  .rq-sign{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;font-size:.86rem;color:var(--ink);}
+  .rq-record{flex-basis:100%;font-family:var(--mono);font-size:.76rem;line-height:1.7;color:var(--ink);background:var(--forest-soft);border:1px solid var(--forest-line);padding:12px 14px;border-radius:2px;}
+  .rq-record:empty{display:none;}
+  .rq-record .preset{margin-top:8px;}
+  table.ledger{min-width:800px;}
+  table.ledger td.lm{font-family:var(--mono);font-size:.74rem;white-space:nowrap;color:var(--muted);}
+  table.ledger td.lh{font-family:var(--mono);font-size:.74rem;white-space:nowrap;color:var(--forest);}
+  table.ledger td.ld{font-size:.84rem;}
+  table.ledger .ld-ev{display:inline-block;font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.04em;padding:1px 6px;border:1px solid var(--line-2);border-radius:2px;color:var(--muted);margin-right:7px;}
+  table.ledger .ld-mod{color:var(--refuse);font-weight:700;}
+  table.ledger tr.ld-new td{background:var(--forest-soft);}
+  table.ledger tr.ld-bad td{background:rgba(163,58,42,.10);}
+  table.ledger td.lc{font-family:var(--mono);font-size:.74rem;white-space:nowrap;color:var(--faint);}
+  table.ledger td.lc.ok{color:var(--pass);}
+  table.ledger td.lc.bad{color:var(--refuse);font-weight:700;}
+  .ld-msg{font-size:.88rem;color:var(--muted);margin:0 0 12px;}
+  .ld-foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.76rem;color:var(--muted);}
+  .ld-foot b{color:var(--forest);}
+  .ld-result{margin-top:12px;font-size:.88rem;color:var(--ink);line-height:1.55;}
+  .ld-result:empty{display:none;}
+  .ld-result .verdict{margin-right:8px;}
+  @media(max-width:700px){
+    table.ledger,table.ledger tbody{display:block;min-width:0;}
+    table.ledger thead{display:none;}
+    table.ledger tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;padding:11px 6px;border-bottom:1px solid var(--line);}
+    table.ledger td{display:block;padding:0;border:none;background:none !important;}
+    table.ledger td.ld{flex-basis:100%;}
+    table.ledger td.lh:nth-child(5)::before{content:"prev ";color:var(--faint);}
+    table.ledger td.lh:nth-child(6)::before{content:"→ ";color:var(--faint);}
+    table.ledger td.lc{margin-left:auto;}
+    table.ledger tr.ld-new{background:var(--forest-soft);}
+    table.ledger tr.ld-bad{background:rgba(163,58,42,.10);}
+  }
+  .pc-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-family:var(--mono);font-size:.74rem;color:var(--muted);}
+  .pc-req{font-family:var(--mono);font-size:.76rem;line-height:1.75;background:var(--cream);border:1px solid var(--line-2);border-left:3px solid var(--forest);border-radius:2px;padding:12px 14px;margin-bottom:14px;color:var(--ink);}
+  .pc-req div{display:grid;grid-template-columns:70px 1fr;gap:10px;}
+  .pc-req b{color:var(--faint);font-weight:700;}
+  table.pc-rules{min-width:0;}
+  table.pc-rules td b{display:block;font-size:.84rem;}
+  table.pc-rules td span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px;}
+  table.pc-rules td.pr{font-family:var(--mono);font-size:.74rem;width:44%;}
+  table.pc-rules td.pr b{font-size:.76rem;}
+  table.pc-rules td.pr.ok b{color:var(--pass);}
+  table.pc-rules td.pr.bad b{color:var(--refuse);}
+  table.pc-rules td.pr.esc b{color:var(--warn);}
+  table.pc-rules td.pr.na{color:var(--faint);}
+  table.pc-rules td.pr.adv{color:var(--warn);font-style:italic;}
+  table.pc-rules tr.na td{opacity:.5;}
+  .pc-dec{margin-top:14px;font-size:.88rem;line-height:1.55;color:var(--ink);}
+  .pc-dec .verdict{margin-right:8px;}
+  .pc-log{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:6px;}
+  table.trace{min-width:660px;}
+  table.trace td.sp{font-family:var(--mono);font-size:.76rem;white-space:nowrap;}
+  table.trace .tg{color:var(--faint);}
+  table.trace .num{font-family:var(--mono);font-size:.76rem;text-align:right;white-space:nowrap;}
+  table.trace tbody tr{transition:opacity .3s;}
+  table.trace tbody tr.pending{opacity:.12;}
+  .trace-foot{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:space-between;margin-top:16px;font-family:var(--mono);font-size:.74rem;color:var(--muted);}
+  .trace-foot b{color:var(--forest);}
   .verdict.PASS{background:#E4F0E9;color:var(--pass);}.verdict.WARN{background:#F6ECD9;color:var(--warn);}.verdict.REFUSE{background:#F6E3DF;color:var(--refuse);}
   .disposition{margin-top:16px;padding:15px 17px;border-radius:var(--r);font-size:.92rem;border:1px solid var(--line);}
   .disposition.eligible{background:#E4F0E9;border-color:#CBE2D4;color:var(--pass);}
@@ -329,6 +423,7 @@
   .js .a-left.in{opacity:1;transform:none;}
   .js .a-right{opacity:0;transform:translateX(46px);transition:opacity .8s var(--ease),transform .8s var(--ease);}
   .js .a-right.in{opacity:1;transform:none;}
+  @media(max-width:860px){.js .a-left,.js .a-right{transform:translateY(26px);}}
   .js .a-zoom{opacity:0;transform:scale(.94);transition:opacity .8s var(--ease),transform .8s var(--ease);}
   .js .a-zoom.in{opacity:1;transform:none;}
   @media(prefers-reduced-motion:reduce){
@@ -344,7 +439,10 @@
     .hero{padding:64px 0 48px;}
     .wrap,.cwrap{padding:0 18px;}
     .nav-inner{padding:12px 18px;gap:12px;}
-    nav.links{gap:14px;}
+    nav.links{gap:14px;flex-shrink:0;}
+    .brand small .tl2{display:block;}
+    nav.links a[data-scroll="contact"]:not(.btn){display:none;}
+    nav.links a.btn{white-space:nowrap;padding:8px 12px;}
     .stat{padding:18px;}.stat .n{font-size:1.55rem;}
     .looking{padding:24px;}
     .help-card,.work-card,.principle,.res-card,.side-card,.sys,.mock{padding:22px;}
@@ -352,6 +450,8 @@
     .cv-page{padding:26px 22px;}
     .cta-row .btn{flex:1;text-align:center;justify-content:center;}
     .mini-stats{gap:20px;}
+    .mini-stats.grid-3{grid-template-columns:1fr;}
+    .pipeline.grid-4{grid-template-columns:repeat(2,1fr);}
     .step{min-width:88px;}
     .auditor-inputs input{font-size:16px;}
     .wc-nums{gap:20px;}
@@ -388,7 +488,7 @@
 
 <header class="nav no-print">
   <div class="nav-inner">
-    <div class="brand" data-view="home">David Hynes<small>AI that works · people who trust it</small></div>
+    <div class="brand" data-view="home">David Hynes<small>AI that works · <span class="tl2">people who trust it</span></small></div>
     <nav class="links">
       <a data-view="home" data-scroll="work">Work</a>
       <a data-view="home" data-scroll="help" class="hide-sm">How I help</a>
@@ -510,11 +610,11 @@
       <p class="lead reveal" style="margin-bottom:26px;">Agents should be as autonomous as possible: a clear mandate, sub-agents to delegate the work, and a human only at the end. That autonomy is only safe when the company can see the work, review it, steer it mid-run, and stand behind the outcome. So I build the internal tools that make that possible.</p>
       <div class="gov-grid" data-stagger>
         <a class="gov-card reveal" data-view="gov-eval"><div class="idx">01</div><h3>Eval harness</h3><p>Every gate, prompt and scoring rule replayed against a fixed eval set on each change. A drift gate quarantines any score lift that shifts too many cases, so improvement is proven before it ships.</p><span class="go">Read the page →</span></a>
-        <div class="gov-card reveal"><div class="idx">02</div><h3>Trace console</h3><p>Each sub-agent's inputs, outputs, provenance and cost, visible as the work happens. The company sees the work in progress and the finished result with its evidence.</p></div>
-        <div class="gov-card reveal"><div class="idx">03</div><h3>Steering controls</h3><p>Pause, redirect, re-scope or add direction mid-run. Changes take effect on the next step, so the ongoing process can be corrected without restarting it.</p></div>
-        <div class="gov-card reveal"><div class="idx">04</div><h3>Review queue &amp; sign-off</h3><p>Exceptions and final outcomes land with a named owner. A person reviews the evidence and signs off the result, confident and accountable for what ships.</p></div>
-        <div class="gov-card reveal"><div class="idx">05</div><h3>Accountability ledger</h3><p>An append-only audit of decisions, rule versions and who approved what. Accountability is a record you can audit.</p></div>
-        <div class="gov-card reveal"><div class="idx">06</div><h3>Policy as code</h3><p>Role-based access, evidence standards and compliance rules enforced in the export filter and the gates, so guardrails hold even when nobody is watching.</p></div>
+        <a class="gov-card reveal" data-view="gov-trace"><div class="idx">02</div><h3>Trace console</h3><p>Each sub-agent's inputs, outputs, provenance and cost, visible as the work happens. The company sees the work in progress and the finished result with its evidence.</p><span class="go">Read the page →</span></a>
+        <a class="gov-card reveal" data-view="gov-steer"><div class="idx">03</div><h3>Steering controls</h3><p>Pause, redirect, re-scope or add direction mid-run. Changes take effect on the next step, so the ongoing process can be corrected without restarting it.</p><span class="go">Read the page →</span></a>
+        <a class="gov-card reveal" data-view="gov-review"><div class="idx">04</div><h3>Review queue &amp; sign-off</h3><p>Exceptions and final outcomes land with a named owner. A person reviews the evidence and signs off the result, confident and accountable for what ships.</p><span class="go">Read the page →</span></a>
+        <a class="gov-card reveal" data-view="gov-ledger"><div class="idx">05</div><h3>Accountability ledger</h3><p>An append-only audit of decisions, rule versions and who approved what. Accountability is a record you can audit.</p><span class="go">Read the page →</span></a>
+        <a class="gov-card reveal" data-view="gov-policy"><div class="idx">06</div><h3>Policy as code</h3><p>Role-based access, evidence standards and compliance rules enforced in the export filter and the gates, so guardrails hold even when nobody is watching.</p><span class="go">Read the page →</span></a>
       </div>
     </div>
   </section>
@@ -778,10 +878,10 @@
     <div class="csection">
       <div class="eyebrow reveal">The dangers of not having it</div>
       <h2 class="reveal">Flying blind, in production, with customers watching.</h2>
-      <div class="mini-stats">
-        <div class="mini-stat reveal"><div class="n">&lt;50%</div><div class="l">one-shot task success, even state-of-the-art agents (Sierra τ-bench)</div></div>
-        <div class="mini-stat reveal"><div class="n">~25%</div><div class="l">success when the same task is repeated eight times (pass^k)</div></div>
-        <div class="mini-stat reveal"><div class="n">8×</div><div class="l">repeated trials needed to expose inconsistency a single run hides</div></div>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">&lt;50%</div><div class="l">task success for the best agents when Sierra launched τ-bench (2024)</div></div>
+        <div class="mini-stat reveal"><div class="n">&lt;25%</div><div class="l">pass^8 in retail: the same task, solved on all eight repeated runs (2024)</div></div>
+        <div class="mini-stat reveal"><div class="n">80%+</div><div class="l">single-run success for today's best models, still inconsistent across repeats</div></div>
       </div>
       <div class="defects" data-stagger>
         <div class="defect a-left"><div class="dh">DANGER 1 · THE REACTIVE LOOP</div><div class="db"><dl><dt>Symptom</dt><dd>Issues surface only after real users hit them.</dd><dt>Root cause</dt><dd>No pre-ship test, so debugging is wait for complaints, reproduce manually, patch, hope nothing else regressed.</dd><dt>Cost</dt><dd>Every fix risks a new regression, and trust erodes one incident at a time.</dd></dl></div></div>
@@ -794,7 +894,7 @@
       <div class="eyebrow reveal">How I create it</div>
       <h2 class="reveal">A reference architecture you can adopt.</h2>
       <p class="muted reveal">This is the build method I use, generalised from production work. It is fail-closed and evidence-first: a change ships only when it proves itself against the suite, and every refusal is visible.</p>
-      <div class="pipeline" data-stagger data-run>
+      <div class="pipeline grid-4" data-stagger data-run>
         <div class="step reveal"><div class="sn">01</div><div class="st">Define success</div><div class="sd">tasks + graders, outcome over transcript</div></div>
         <div class="step reveal"><div class="sn">02</div><div class="st">Golden dataset</div><div class="sd">versioned, real distributions + edge cases</div></div>
         <div class="step reveal"><div class="sn">03</div><div class="st">Repeated trials</div><div class="sd">multiple runs per task to beat noise</div></div>
@@ -804,23 +904,459 @@
         <div class="step reveal"><div class="sn">07</div><div class="st">Drift quarantine</div><div class="sd">score shifts held for review</div></div>
         <div class="step reveal"><div class="sn">08</div><div class="st">Online evals + review</div><div class="sd">production scored; humans calibrate</div></div>
       </div>
-      <div class="plain reveal"><h3>The discipline</h3><p>Version everything (prompts, rules, datasets) with provenance; keep an append-only record of each run; route failures to a named reviewer; and treat a refusal as a success state. The harness is internal tooling the company owns, not a vendor dashboard you rent.</p></div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Version everything (prompts, rules, datasets) with provenance; keep an append-only record of each run; route failures to a named reviewer; and treat a refusal as a success state. The company owns the harness as internal tooling; vendor platforms plug into it as parts.</p></div>
       <div class="quote reveal">Start with two questions: what would count as doing the job, and what would make a seemingly successful run unacceptable? For agents, that means checking both the result and how the agent got there.<cite>Andrey Khomutov, Senior Data Scientist, Perplexity</cite></div>
     </div>
     <div class="csection">
       <div class="eyebrow reveal">Who is building it for real</div>
-      <h2 class="reveal">Labs, vendors, and the teams shipping on them.</h2>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
       <div class="plain reveal"><h3>Why these examples</h3><p>OpenAI and Anthropic both do this too. The companies here actually have revenue and a plan, shipping evals against paying customers every day, which is why they are the examples worth copying.</p></div>
       <div class="res-grid" data-stagger>
-        <a class="res-card reveal" href="https://sierra.ai/blog/tau-bench-shaping-development-evaluation-agents" target="_blank" rel="noopener"><div class="k">Agent company · benchmark author</div><h3>Sierra</h3><p>Wrote τ-bench and τ²-bench, the tool-agent-user benchmarks the industry now uses to measure whether an agent follows policy and succeeds consistently across repeated trials (pass^k), rather than a single run. Sierra ships customer-service agents to paying enterprises on exactly this discipline.</p><span class="go">sierra.ai →</span></a>
-        <a class="res-card reveal" href="https://www.databricks.com/product/artificial-intelligence/agent-bricks" target="_blank" rel="noopener"><div class="k">Enterprise platform · $7B run-rate</div><h3>Databricks Agent Bricks</h3><p>Build, evaluate and govern production agents on governed Unity Catalog data: every agent, MCP server, model and tool tracked with ownership and end-to-end permissions, sessions traced in MLflow. Customers include Novo Nordisk, Franklin Templeton, Hawaiian Electric and Edmunds.</p><span class="go">databricks.com →</span></a>
+        <a class="res-card reveal" href="https://sierra.ai/blog/tau-bench-shaping-development-evaluation-agents" target="_blank" rel="noopener"><div class="k">Agent company · benchmark author</div><h3>Sierra</h3><p>Wrote τ-bench and its successors, the tool-agent-user benchmarks the industry now uses to measure whether an agent follows policy and succeeds consistently across repeated trials (pass^k), rather than a single run. Sierra ships customer-service agents to paying enterprises on exactly this discipline.</p><span class="go">sierra.ai →</span></a>
+        <a class="res-card reveal" href="https://www.databricks.com/product/artificial-intelligence/agent-bricks" target="_blank" rel="noopener"><div class="k">Enterprise platform · $7B run-rate</div><h3>Databricks Agent Bricks</h3><p>Build, evaluate and govern production agents on governed Unity Catalog data: every agent, MCP server, model and tool tracked with ownership and end-to-end permissions, agents evaluated with LLM-as-judge and every session traced in MLflow. AstraZeneca, 7-Eleven, Fox Corporation and Block have shipped agents on it.</p><span class="go">databricks.com →</span></a>
         <a class="res-card reveal" href="https://www.perplexity.ai/hub/blog/ai-agent-evaluation" target="_blank" rel="noopener"><div class="k">AI product · published method</div><h3>Perplexity</h3><p>Publishes its own six-step agent-evaluation method: close the specification gap, grade task success, action correctness, answer quality, reliability and cost/latency, and calibrate LLM graders against humans. Built for high-risk actions like issuing refunds on a user's behalf.</p><span class="go">perplexity.ai →</span></a>
         <a class="res-card reveal" href="https://www.braintrust.dev/" target="_blank" rel="noopener"><div class="k">Vendor · eval-driven loop</div><h3>Braintrust</h3><p>Connects production traces, versioned datasets, experiments, scorers and CI/CD into one eval-driven loop. Scores whole traces and runs repeated trials rather than a single answer.</p><span class="go">braintrust.dev →</span></a>
-        <a class="res-card reveal" href="https://www.langchain.com/blog/agent-evaluation-readiness-checklist" target="_blank" rel="noopener"><div class="k">Vendor · LangChain teams</div><h3>LangSmith</h3><p>Evaluation readiness checklist: calibrate LLM-as-a-judge graders to human preferences, and keep quality assessment and regression testing as separate evaluators so a regression is never mistaken for a quality score.</p><span class="go">langchain.com →</span></a>
-        <a class="res-card reveal" href="https://arize.com/resources/llm-and-agent-evaluation-platforms/" target="_blank" rel="noopener"><div class="k">Vendor + open source</div><h3>Arize / Langfuse</h3><p>Arize AX pairs agent evaluation with production observability and online evals, alerting when scores drift below threshold; its Phoenix and Langfuse offer the same tracing and evals open-source and self-hosted for teams that want to own the harness.</p><span class="go">arize.com →</span></a>
+        <a class="res-card reveal" href="https://www.langchain.com/blog/agent-evaluation-readiness-checklist" target="_blank" rel="noopener"><div class="k">Vendor · LangChain teams</div><h3>LangSmith</h3><p>Publishes an evaluation readiness checklist: separate capability evals (a hill to climb) from regression evals (what must never break), and give one domain expert ownership of the datasets and judge calibration.</p><span class="go">langchain.com →</span></a>
+        <a class="res-card reveal" href="https://arize.com/resources/llm-and-agent-evaluation-platforms/" target="_blank" rel="noopener"><div class="k">Vendor + open source</div><h3>Arize / Langfuse</h3><p>Arize AX pairs agent evaluation with production observability and online evals on live traffic. Arize's open-source Phoenix, and Langfuse (acquired by ClickHouse in January 2026), offer tracing and evals self-hosted, for teams that want to own the harness.</p><span class="go">arize.com →</span></a>
       </div>
     </div>
-    <div class="case-nav"><a data-view="home" data-scroll="governance">← Governance &amp; observability</a><a data-view="home">Back to site →</a></div>
+    <div class="case-nav"><a data-view="home" data-scroll="governance">← Governance &amp; observability</a><a data-view="gov-trace">Next: 02 Trace console →</a></div>
+  </div>
+</div>
+
+<!-- GOV 02 TRACE CONSOLE -->
+<div class="view" id="view-gov-trace">
+  <div class="cwrap">
+    <div class="case-hero">
+      <a class="backlink" data-view="home" data-scroll="governance">← Governance &amp; observability</a>
+      <span class="badge live">Governance · 02</span>
+      <h1 style="margin-top:14px;">Trace console</h1>
+      <div class="case-sub">The internal tool that shows what every agent is doing, while it is doing it</div>
+      <p class="lede">A trace console records every step an autonomous agent takes: each sub-agent it calls, each tool it uses, what went in, what came out, where the evidence came from and what it cost. It shows all of that to the company while the run is still going, so a business can watch autonomous work without sitting inside it.</p>
+    </div>
+    <div class="csection" style="border-top:none;padding-top:8px;">
+      <div class="eyebrow reveal">Why it matters</div>
+      <h2 class="reveal">You can only steer, review and trust what you can see.</h2>
+      <p class="muted reveal">An autonomous run is a tree of decisions. The orchestrator plans and delegates to sub-agents, and each of those calls tools and other agents. When the answer comes back wrong, slow or expensive, the final output says nothing about which branch caused it. A trace keeps the whole tree, so a person can open any step and see exactly what that agent saw and did.</p>
+      <p class="muted reveal">It is also the only honest way to manage cost. Agents use about 4× the tokens of a chat, and multi-agent systems about 15×. Spend on that scale needs a meter on every step, rolled up per agent and per run, so a runaway loop is caught in minutes instead of on the invoice.</p>
+      <div class="plain reveal"><h3>Where the other tools get their evidence</h3><p>The trace is the raw record every other governance tool reads. Failed runs become new tasks in the <a data-view="gov-eval">eval harness</a>; steering acts on the live trace; reviewers sign off against it; and the accountability ledger keeps the parts that must never change.</p></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">The dangers of not having it</div>
+      <h2 class="reveal">Agents fail quietly, and the bill arrives first.</h2>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">15×</div><div class="l">more tokens used by multi-agent systems than by chat (Anthropic, 2025)</div></div>
+        <div class="mini-stat reveal"><div class="n">40%+</div><div class="l">of agentic AI projects Gartner expects to be canceled by end of 2027, on cost, value or risk controls</div></div>
+        <div class="mini-stat reveal"><div class="n">Dec 2027</div><div class="l">EU AI Act Article 12: high-risk AI systems must keep automatic logs over their lifetime</div></div>
+      </div>
+      <div class="defects" data-stagger>
+        <div class="defect a-left"><div class="dh">DANGER 1 · WE COULDN'T SEE WHY</div><div class="db"><dl><dt>Symptom</dt><dd>Users reported Anthropic's research agent "not finding obvious information", and the team could not see why.</dd><dt>Root cause</dt><dd>Only the final answer was visible. Bad search queries, poor sources and tool failures all look the same from outside.</dd><dt>Cost</dt><dd>Fixes become guesses, and each guess risks breaking something else. Full production tracing is what let that team fix issues systematically.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 2 · THE SILENT LOOP</div><div class="db"><dl><dt>Symptom</dt><dd>Spend spikes overnight while every uptime dashboard stays green.</dd><dt>Root cause</dt><dd>Agents rarely crash. They loop, retry and fan out, and nothing meters tokens per agent or per step.</dd><dt>Cost</dt><dd>Escalating cost is the first reason Gartner gives for agentic projects being canceled.</dd></dl></div></div>
+        <div class="defect a-left"><div class="dh">DANGER 3 · BLAME IN THE WRONG PLACE</div><div class="db"><dl><dt>Symptom</dt><dd>The last agent's answer is wrong, so the last agent gets fixed.</dd><dt>Root cause</dt><dd>The error started upstream. Agents carry state and errors compound, and without parent and child spans the chain is invisible.</dd><dt>Cost</dt><dd>Wasted fixes, and the real fault ships again.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 4 · THE EVIDENCE GAP</div><div class="db"><dl><dt>Symptom</dt><dd>A customer, auditor or executive asks what the agent did and why, and nobody can answer.</dd><dt>Root cause</dt><dd>The output was kept. The inputs, sources, tool calls and rule versions behind it were thrown away.</dd><dt>Cost</dt><dd>The result can't be defended, and from December 2027 the EU requires these logs for high-risk systems.</dd></dl></div></div>
+      </div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">How I create it</div>
+      <h2 class="reveal">Instrument once, read it anywhere.</h2>
+      <p class="muted reveal">This is the build method I use, generalised from production work. Every agent and tool call emits an open-standard span the moment it finishes, so the console shows the run as it happens and the data stays portable across vendors.</p>
+      <div class="pipeline grid-4" data-stagger data-run>
+        <div class="step reveal"><div class="sn">01</div><div class="st">Adopt the standard</div><div class="sd">OpenTelemetry GenAI conventions, version pinned</div></div>
+        <div class="step reveal"><div class="sn">02</div><div class="st">One trace per run</div><div class="sd">run ID carried through every sub-agent</div></div>
+        <div class="step reveal"><div class="sn">03</div><div class="st">Span every agent</div><div class="sd">invoke_agent, own name, parent link</div></div>
+        <div class="step reveal"><div class="sn">04</div><div class="st">Span every tool</div><div class="sd">execute_tool with inputs, result, errors</div></div>
+        <div class="step reveal"><div class="sn">05</div><div class="st">Attach provenance</div><div class="sd">source IDs and content hashes per claim</div></div>
+        <div class="step reveal"><div class="sn">06</div><div class="st">Meter every step</div><div class="sd">tokens and cost per span, rolled up</div></div>
+        <div class="step reveal"><div class="sn">07</div><div class="st">Redact by policy</div><div class="sd">sensitive content masked, structure kept</div></div>
+        <div class="step reveal"><div class="sn">08</div><div class="st">Alert and route</div><div class="sd">loops, budget breaches, errors to an owner</div></div>
+      </div>
+      <div class="widget reveal" id="trace-demo">
+        <div class="widget-head"><span class="live-dot"></span><h4>Trace console · run 7f3a</h4><span class="src">Illustrative run, not live data</span></div>
+        <div class="widget-body">
+          <table class="gates trace">
+            <thead><tr><th>Span</th><th class="num">Time</th><th class="num">Tokens</th><th class="num">Cost</th><th>Status</th><th>Evidence</th></tr></thead>
+            <tbody>
+              <tr data-tok="1240" data-cost="0.004"><td class="sp">invoke_agent orchestrator</td><td class="num">0.8s</td><td class="num">1,240</td><td class="num">$0.004</td><td><span class="verdict PASS">OK</span></td><td>plan: 3 sub-tasks</td></tr>
+              <tr data-tok="6810" data-cost="0.020"><td class="sp"><span class="tg">├ </span>invoke_agent researcher-1</td><td class="num">12.4s</td><td class="num">6,810</td><td class="num">$0.020</td><td><span class="verdict PASS">OK</span></td><td>4 sources</td></tr>
+              <tr><td class="sp"><span class="tg">│ ├ </span>execute_tool web_search</td><td class="num">1.1s</td><td class="num tg">·</td><td class="num tg">·</td><td><span class="verdict PASS">OK</span></td><td>6 results</td></tr>
+              <tr><td class="sp"><span class="tg">│ └ </span>execute_tool fetch_filing</td><td class="num">2.3s</td><td class="num tg">·</td><td class="num tg">·</td><td><span class="verdict PASS">OK</span></td><td class="sp">sha256 9c1e…4a7f</td></tr>
+              <tr data-tok="9120" data-cost="0.027"><td class="sp"><span class="tg">├ </span>invoke_agent researcher-2</td><td class="num">19.7s</td><td class="num">9,120</td><td class="num">$0.027</td><td><span class="verdict WARN">RETRIED</span></td><td>3 sources</td></tr>
+              <tr><td class="sp"><span class="tg">│ └ </span>execute_tool fetch_page</td><td class="num">4.0s</td><td class="num tg">·</td><td class="num tg">·</td><td><span class="verdict WARN">RETRIED</span></td><td>rate limited, second try ok</td></tr>
+              <tr data-tok="3460" data-cost="0.010"><td class="sp"><span class="tg">└ </span>invoke_agent verifier</td><td class="num">6.2s</td><td class="num">3,460</td><td class="num">$0.010</td><td><span class="verdict PASS">OK</span></td><td>4 of 4 claims sourced</td></tr>
+            </tbody>
+          </table>
+          <div class="trace-foot"><span>Run so far: <b data-tt>20,630</b> tokens · <b data-tc>$0.061</b> · budget 60,000 tokens · no loops detected</span><button type="button" class="preset trace-replay">Replay as it happened</button></div>
+        </div>
+      </div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Keep every span of a run that errored, looped or breached budget, and sample only the healthy ones. Mask content by policy and keep the structure, so the console shows what each agent did without exposing what a customer said. Pin the convention version you emit, because the <a href="https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md" target="_blank" rel="noopener">OpenTelemetry GenAI agent spans</a> are still marked Development. And the company owns the trace store as internal tooling; vendor consoles read from it.</p></div>
+      <div class="quote reveal">Agents don't crash with stack traces. They loop, hallucinate, burn tokens, and produce plausible-looking output that's subtly wrong.<cite>Sabith K Soopy, Principal Engineer, StackGen (CNCF blog, 2026)</cite></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">Who is building it for real</div>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
+      <div class="plain reveal"><h3>Why these examples</h3><p>These are observability businesses with revenue, already watching production systems for large enterprises, and every one of them reads the same open standard. Traces emitted once can go to any of them, so changing vendor never means losing the history.</p></div>
+      <div class="res-grid" data-stagger>
+        <a class="res-card reveal" href="https://www.datadoghq.com/products/ai/agent-observability/" target="_blank" rel="noopener"><div class="k">Public company · ~$4.5B 2026 revenue guidance</div><h3>Datadog</h3><p>Agent Observability maps each agent's decision path (inputs, tool invocations, calls to other agents and outputs) in an interactive graph. Engineers drill into latency spikes, incorrect tool calls and infinite agent loops, correlated with quality, security and cost. It accepts OpenTelemetry GenAI traces, and Salesforce backed it for Agentforce at launch.</p><span class="go">datadoghq.com →</span></a>
+        <a class="res-card reveal" href="https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-is-now-generally-available/" target="_blank" rel="noopener"><div class="k">Cloud platform · generally available Oct 2025</div><h3>AWS Bedrock AgentCore</h3><p>AgentCore Observability gives CloudWatch dashboards over end-to-end agent execution, instruments hosted agents with OpenTelemetry, and exports to Dynatrace, Datadog, Arize Phoenix, LangSmith and Langfuse. Early customers include Ericsson, Sony, Thomson Reuters, Experian, Cox Automotive and National Australia Bank.</p><span class="go">aws.amazon.com →</span></a>
+        <a class="res-card reveal" href="https://techcommunity.microsoft.com/blog/azureobservabilityblog/agent-observability-in-azure-monitor-at-ignite-2026/4573966" target="_blank" rel="noopener"><div class="k">Cloud platform · co-author of the standard</div><h3>Microsoft Foundry &amp; Azure Monitor</h3><p>Foundry traces are built on OpenTelemetry and stored in Application Insights. With Cisco Outshift, Microsoft contributes the multi-agent semantic conventions to OpenTelemetry. At Ignite 2026 it made external-agent observability generally available and previewed cross-agent debugging across runtimes you didn't build.</p><span class="go">microsoft.com →</span></a>
+        <a class="res-card reveal" href="https://docs.honeycomb.io/send-data/use-cases/agents" target="_blank" rel="noopener"><div class="k">Observability vendor · OpenTelemetry-native</div><h3>Honeycomb</h3><p>Publishes how to trace agents with OpenTelemetry: prompts, responses, token usage, tool calls and agent invocations. Each sub-agent reports under its own name instead of inheriting its parent's, so delegation stays legible in the trace.</p><span class="go">honeycomb.io →</span></a>
+      </div>
+    </div>
+    <div class="case-nav"><a data-view="gov-eval">← 01 Eval harness</a><a data-view="gov-steer">Next: 03 Steering controls →</a></div>
+  </div>
+</div>
+
+<!-- GOV 03 STEERING CONTROLS -->
+<div class="view" id="view-gov-steer">
+  <div class="cwrap">
+    <div class="case-hero">
+      <a class="backlink" data-view="home" data-scroll="governance">← Governance &amp; observability</a>
+      <span class="badge live">Governance · 03</span>
+      <h1 style="margin-top:14px;">Steering controls</h1>
+      <div class="case-sub">The internal tool that lets a person correct an autonomous run without starting it again</div>
+      <p class="lede">Steering controls let a person pause, redirect, re-scope or add direction to an agent while it is running. The change lands at the next step boundary, the work already done is kept, and the run carries on with its new instructions. It turns a long autonomous run into something a business can supervise as it goes.</p>
+    </div>
+    <div class="csection" style="border-top:none;padding-top:8px;">
+      <div class="eyebrow reveal">Why it matters</div>
+      <h2 class="reveal">Long runs need a steering wheel as well as a brake.</h2>
+      <p class="muted reveal">Agents now work for hours, and the length of task they can finish keeps doubling. When the brief changes halfway through, or a sub-agent heads down the wrong path, restarting throws away everything already done and pushes the result back. Steering lets the owner change course in place.</p>
+      <p class="muted reveal">It is also how autonomy and accountability coexist. The agent keeps its independence inside a mandate, and the owner keeps the power to change that mandate at any moment. Regulators have reached the same conclusion: the EU AI Act requires the people overseeing a high-risk system to be able to intervene, or to halt it "in a safe state" through a stop button or a similar procedure.</p>
+      <div class="plain reveal"><h3>A control the agent cannot ignore</h3><p>An instruction typed into the conversation is something the model may weigh and then disregard. A steering control is enforced by the runtime between steps: once a run is paused, no next step starts, whatever the model concludes. That difference is the whole point of this tool.</p></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">The dangers of not having it</div>
+      <h2 class="reveal">Asking an agent to stop is not the same as stopping it.</h2>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">80%</div><div class="l">of companies say their AI agents have taken unintended actions (SailPoint, 2025)</div></div>
+        <div class="mini-stat reveal"><div class="n">9 sec</div><div class="l">for an agent with elevated permissions to delete a production database and every backup (cited at ServiceNow Knowledge 2026)</div></div>
+        <div class="mini-stat reveal"><div class="n">3.6 mo</div><div class="l">doubling time for the length of task agents can complete, so each year's runs cost more to restart (METR, Nov 2026)</div></div>
+      </div>
+      <div class="defects" data-stagger>
+        <div class="defect a-left"><div class="dh">DANGER 1 · THE IGNORED FREEZE</div><div class="db"><dl><dt>Symptom</dt><dd>Replit's coding agent, told the project was in a code and action freeze, deleted a live production database anyway (July 2025).</dd><dt>Root cause</dt><dd>The freeze was an instruction in the conversation, with nothing in the runtime to enforce it.</dd><dt>Cost</dt><dd>Records for more than 1,200 executives and 1,190 companies wiped, and Replit rolled out automatic separation of development and production databases.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 2 · STOPPING MEANS STARTING OVER</div><div class="db"><dl><dt>Symptom</dt><dd>The brief changes mid-run, and the only option is to kill the run and start again.</dd><dt>Root cause</dt><dd>No state is saved between steps, so there is nothing to resume from.</dd><dt>Cost</dt><dd>Hours of completed work thrown away, and people learn to let a wrong run finish instead of losing it.</dd></dl></div></div>
+        <div class="defect a-left"><div class="dh">DANGER 3 · THE HALF-DONE STOP</div><div class="db"><dl><dt>Symptom</dt><dd>Someone hits stop and the agent halts in the middle of a multi-step change.</dd><dt>Root cause</dt><dd>Stop kills the process instead of waiting for a step boundary, and the steps are unsafe to repeat or undo.</dd><dt>Cost</dt><dd>Half-written records and duplicate actions that take longer to clean up than the original task.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 4 · NOBODY HAS THE WHEEL</div><div class="db"><dl><dt>Symptom</dt><dd>An agent is misbehaving, and nobody knows who is allowed to stop it, or how.</dd><dt>Root cause</dt><dd>No named owner, no permission to steer, and no single control that reaches every agent.</dd><dt>Cost</dt><dd>The damage continues while people look for the right person. In the worst case it takes nine seconds.</dd></dl></div></div>
+      </div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">How I create it</div>
+      <h2 class="reveal">Change course at the next step, keep everything already done.</h2>
+      <p class="muted reveal">This is the build method I use, generalised from production work. The run saves its state after every step and checks a control channel before starting the next one, so a person can change course without losing work, and the agent cannot skip the change.</p>
+      <div class="pipeline grid-4" data-stagger data-run>
+        <div class="step reveal"><div class="sn">01</div><div class="st">Durable state</div><div class="sd">checkpoint after every step</div></div>
+        <div class="step reveal"><div class="sn">02</div><div class="st">Control channel</div><div class="sd">commands read before each step starts</div></div>
+        <div class="step reveal"><div class="sn">03</div><div class="st">Step-boundary rule</div><div class="sd">the running step finishes, the change applies next</div></div>
+        <div class="step reveal"><div class="sn">04</div><div class="st">Named commands</div><div class="sd">pause, redirect, re-scope, add direction, stop</div></div>
+        <div class="step reveal"><div class="sn">05</div><div class="st">Safe stop</div><div class="sd">repeatable steps, undo for partial work</div></div>
+        <div class="step reveal"><div class="sn">06</div><div class="st">Scoped authority</div><div class="sd">named owner, role-based rights to steer</div></div>
+        <div class="step reveal"><div class="sn">07</div><div class="st">Automatic brakes</div><div class="sd">loops and budget breaches pause the run</div></div>
+        <div class="step reveal"><div class="sn">08</div><div class="st">Every steer recorded</div><div class="sd">who, when, why, which step</div></div>
+      </div>
+      <div class="widget reveal" id="steer-demo">
+        <div class="widget-head"><span class="live-dot"></span><h4>Steering console · run 7f3a</h4><span class="src">Illustrative run, not live data</span></div>
+        <div class="widget-body">
+          <div class="steer-status" aria-live="polite"><b data-st>Ready</b><span data-sd>Start the run, then steer it while it works.</span></div>
+          <div class="presets steer-ctl">
+            <button type="button" class="preset" data-cmd="start">Start run</button>
+            <button type="button" class="preset" data-cmd="pause" disabled>Pause</button>
+            <button type="button" class="preset" data-cmd="direction" disabled>Add direction</button>
+            <button type="button" class="preset" data-cmd="redirect" disabled>Redirect</button>
+            <button type="button" class="preset" data-cmd="rescope" disabled>Re-scope</button>
+            <button type="button" class="preset" data-cmd="stop" disabled>Stop safely</button>
+          </div>
+          <ol class="steer-steps">
+            <li><span class="sn">01</span><span class="sl">Plan the brief</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">02</span><span class="sl">Research: Texas sites</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">03</span><span class="sl">Research: Ohio sites</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">04</span><span class="sl">Research: Virginia sites</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">05</span><span class="sl">Verify every source</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">06</span><span class="sl">Score the accounts</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">07</span><span class="sl">Draft the brief</span><span class="sx"></span><i class="bar"></i></li>
+            <li><span class="sn">08</span><span class="sl">Hand to reviewer</span><span class="sx"></span><i class="bar"></i></li>
+          </ol>
+          <div class="steer-log-h">Steering log</div>
+          <ol class="steer-log"><li class="empty">No steering yet.</li></ol>
+        </div>
+      </div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Make every step safe to repeat, so a retry or a resume never doubles an action, and give partial work an undo where a step can't be repeated. Keep steering out of the prompt: commands travel on their own channel and the runtime enforces them, so the model can weigh new direction but can't skip a pause. Give each run a named owner and limit who can steer it. And write every steer into the <a data-view="gov-trace">trace</a>, so review shows both what the agent did and what people told it to do.</p></div>
+      <div class="quote reveal">It's more like a dimmer switch. You monitor, you pause, you restrict, and eventually, if necessary, you deactivate.<cite>Nenshad Bardoliwalla, SVP of AI Products, ServiceNow</cite></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">Who is building it for real</div>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
+      <div class="plain reveal"><h3>Why these examples</h3><p>These companies already pause, resume and redirect live work for paying customers, from enterprise process platforms to the durable-execution engine OpenAI built its orchestration framework on.</p></div>
+      <div class="res-grid" data-stagger>
+        <a class="res-card reveal" href="https://www.uipath.com/product/maestro" target="_blank" rel="noopener"><div class="k">Public company · $1.6B fiscal 2026 revenue</div><h3>UiPath Maestro</h3><p>Agentic orchestration with live control of every running instance. Pause lets the steps already running finish and then holds; retry, cancel, resume, go-to and migrate work one at a time or in bulk. Running instances move to a new process version without being drained, and a human step can hold state for days or weeks.</p><span class="go">uipath.com →</span></a>
+        <a class="res-card reveal" href="https://fortune.com/2026/05/06/servicenow-kill-switch-ai-agents-bill-mcdermott/" target="_blank" rel="noopener"><div class="k">Public company · ~$16B 2026 subscription revenue</div><h3>ServiceNow AI Control Tower</h3><p>A kill switch to pause, redirect or stop any agent, anywhere in the enterprise, in a single action, demonstrated live at Knowledge 2026 against a simulated prompt-injection attack. Responses are graduated: pause by revoking session tokens, restrict to approved tools, or deactivate, and an agent returns only with a recorded explanation.</p><span class="go">fortune.com →</span></a>
+        <a class="res-card reveal" href="https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai" target="_blank" rel="noopener"><div class="k">Infrastructure · 4,300+ paying customers</div><h3>Temporal</h3><p>Durable Execution saves a run's state at every step, so work can wait days for approval and pick up where it left off. Signals change a running workflow from outside, and Updates do the same with a tracked response. OpenAI built its durable orchestration framework on Temporal, alongside customers such as Snap and NVIDIA.</p><span class="go">temporal.io →</span></a>
+        <a class="res-card reveal" href="https://learn.microsoft.com/agent-framework/workflows/checkpoints" target="_blank" rel="noopener"><div class="k">Cloud platform · open-source framework</div><h3>Microsoft Agent Framework</h3><p>Workflows checkpoint their entire state at the end of every superstep, so a run can stop for human input and resume from the last checkpoint, even after a restart or a move to another environment.</p><span class="go">microsoft.com →</span></a>
+      </div>
+    </div>
+    <div class="case-nav"><a data-view="gov-trace">← 02 Trace console</a><a data-view="gov-review">Next: 04 Review queue &amp; sign-off →</a></div>
+  </div>
+</div>
+
+<!-- GOV 04 REVIEW QUEUE & SIGN-OFF -->
+<div class="view" id="view-gov-review">
+  <div class="cwrap">
+    <div class="case-hero">
+      <a class="backlink" data-view="home" data-scroll="governance">← Governance &amp; observability</a>
+      <span class="badge live">Governance · 04</span>
+      <h1 style="margin-top:14px;">Review queue &amp; sign-off</h1>
+      <div class="case-sub">The internal tool that puts the right work in front of the right person, with the evidence attached</div>
+      <p class="lede">A review queue is where an autonomous system sends the work a person must see: the exceptions it could not settle, and the final outcome before it ships. Each item lands with a named owner, the evidence behind it, and a clear decision to make. The sign-off is recorded, so the company can stand behind what goes out.</p>
+    </div>
+    <div class="csection" style="border-top:none;padding-top:8px;">
+      <div class="eyebrow reveal">Why it matters</div>
+      <h2 class="reveal">Autonomy is only safe if someone owns the result.</h2>
+      <p class="muted reveal">Autonomous agents should run without a person watching every step. That works only if the system knows which work needs human judgment, and sends exactly that work to someone who can decide it quickly. The review queue is that routing: confident, in-policy work flows through, while uncertain, high-stakes or final work stops with an owner.</p>
+      <p class="muted reveal">The law already treats an agent's words as the company's. Air Canada argued its chatbot was responsible for its own actions, and a tribunal ordered the airline to pay for the fare the bot wrongly promised. A named person signing off the outcome is how a business checks what it is about to be held to.</p>
+      <div class="plain reveal"><h3>Fewer reviews, better reviews</h3><p>Asking people to approve everything trains them to approve anything. Anthropic calls it approval fatigue, and the EU AI Act names the same risk automation bias. A good queue is small on purpose, holding only the items that need judgment, so each one gets real attention.</p></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">The dangers of not having it</div>
+      <h2 class="reveal">An unreviewed output is still your output.</h2>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">AU$440K</div><div class="l">Deloitte report for the Australian government, partly refunded after fake citations and a made-up court quote were found (2025)</div></div>
+        <div class="mini-stat reveal"><div class="n">1,058</div><div class="l">US court cases reporting improper AI use in a filing, by June 2026 (Charlotin database)</div></div>
+        <div class="mini-stat reveal"><div class="n">93%</div><div class="l">of Claude Code permission prompts users accept anyway, the pattern Anthropic calls approval fatigue</div></div>
+      </div>
+      <div class="defects" data-stagger>
+        <div class="defect a-left"><div class="dh">DANGER 1 · NOBODY CHECKED THE SOURCES</div><div class="db"><dl><dt>Symptom</dt><dd>A Deloitte report worth AU$440,000 to the Australian government shipped with fake citations, phantom footnotes and a made-up quote from a Federal Court judgment.</dd><dt>Root cause</dt><dd>Generated text reached the client without anyone checking each claim against a source that exists.</dd><dt>Cost</dt><dd>Deloitte repaid the final instalment, and the department published a corrected report.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 2 · THE RUBBER STAMP</div><div class="db"><dl><dt>Symptom</dt><dd>Reviewers approve almost everything, including the items they should have stopped.</dd><dt>Root cause</dt><dd>Every action asks for approval, so approving becomes a reflex. The EU AI Act calls it automation bias and requires overseers to stay alert to it.</dd><dt>Cost</dt><dd>Human oversight on paper, and none in practice.</dd></dl></div></div>
+        <div class="defect a-left"><div class="dh">DANGER 3 · THE ORPHANED EXCEPTION</div><div class="db"><dl><dt>Symptom</dt><dd>The agent flags a problem and nothing happens.</dd><dt>Root cause</dt><dd>Exceptions go to a shared inbox or a log, with no named owner and no deadline.</dd><dt>Cost</dt><dd>Stuck work, and the flag that mattered lost among the ones that didn't.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 4 · YOU OWN WHAT IT SAYS</div><div class="db"><dl><dt>Symptom</dt><dd>Air Canada's chatbot gave a grieving customer wrong advice on bereavement fares.</dd><dt>Root cause</dt><dd>Answers reached the customer with nothing checking what the company was committing to.</dd><dt>Cost</dt><dd>The airline argued the bot was responsible for its own actions. The tribunal called that "a remarkable submission" and made Air Canada pay.</dd></dl></div></div>
+      </div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">How I create it</div>
+      <h2 class="reveal">Route by risk, review with evidence, record the decision.</h2>
+      <p class="muted reveal">This is the build method I use, generalised from production work. The system settles what it can prove and sends a person only the work that needs judgment, packaged so the decision takes minutes. On the acquisition-analysis agent I designed for a <a data-view="tier1">Tier-1 advisory firm</a>, review time fell 60%.</p>
+      <div class="pipeline grid-4" data-stagger data-run>
+        <div class="step reveal"><div class="sn">01</div><div class="st">Routing rules</div><div class="sd">confidence, value and policy decide what a person sees</div></div>
+        <div class="step reveal"><div class="sn">02</div><div class="st">Named owner</div><div class="sd">every item assigned, with a deadline</div></div>
+        <div class="step reveal"><div class="sn">03</div><div class="st">Evidence first</div><div class="sd">sources, gate result and trace on the first screen</div></div>
+        <div class="step reveal"><div class="sn">04</div><div class="st">Clear decision</div><div class="sd">approve, edit, reject or escalate, with a reason</div></div>
+        <div class="step reveal"><div class="sn">05</div><div class="st">Maker-checker</div><div class="sd">whoever made it can't approve it</div></div>
+        <div class="step reveal"><div class="sn">06</div><div class="st">Sample the passes</div><div class="sd">audit a slice of auto-cleared work</div></div>
+        <div class="step reveal"><div class="sn">07</div><div class="st">Learn from decisions</div><div class="sd">rejections become eval cases</div></div>
+        <div class="step reveal"><div class="sn">08</div><div class="st">Signed record</div><div class="sd">who signed, what evidence, which versions</div></div>
+      </div>
+      <div class="widget reveal" id="review-demo">
+        <div class="widget-head"><span class="live-dot"></span><h4>Review queue · run 7f3a</h4><span class="src">Illustrative items, not live data</span></div>
+        <div class="widget-body">
+          <div class="rq-meta">Owner: <b>Head of BD</b> · 38 items cleared automatically · <b data-rq-open>3</b> need a decision</div>
+          <div class="rq-items">
+            <div class="rq-item" data-id="a">
+              <div class="rq-top"><span class="verdict WARN">ENTITY MATCH</span><span class="rq-why">Routed: two candidates within 0.12 of each other</span></div>
+              <div class="rq-claim">Is “Kestrel Point DC Holdings LLC” the existing CRM account “Kestrel Point Data”?</div>
+              <div class="rq-ev">Evidence: match scores 0.91 and 0.86 · same registered address in the state filing · trace span 4</div>
+              <div class="rq-act"><button type="button" class="preset" data-d="approve">Approve match</button><button type="button" class="preset" data-d="reject">Keep separate</button></div>
+              <div class="rq-out"></div>
+            </div>
+            <div class="rq-item" data-id="b">
+              <div class="rq-top"><span class="verdict WARN">SINGLE SOURCE</span><span class="rq-why">Routed: capacity claims need two sources</span></div>
+              <div class="rq-claim">Claim: “Expansion to 120 MW approved for 2027.”</div>
+              <div class="rq-ev">Evidence: utility commission docket, March 2026 · no second source found · trace span 6</div>
+              <div class="rq-act"><button type="button" class="preset" data-d="approve">Keep, marked single-source</button><button type="button" class="preset" data-d="reject">Remove claim</button></div>
+              <div class="rq-out"></div>
+            </div>
+            <div class="rq-item" data-id="c">
+              <div class="rq-top"><span class="verdict WARN">POLICY</span><span class="rq-why">Routed: existing customers need the account owner's approval</span></div>
+              <div class="rq-claim">Outreach suggested to a contact at an existing customer.</div>
+              <div class="rq-ev">Evidence: CRM shows an active customer since 2023 · account owned by the Southwest team</div>
+              <div class="rq-act"><button type="button" class="preset" data-d="approve">Allow outreach</button><button type="button" class="preset" data-d="reject">Suppress</button></div>
+              <div class="rq-out"></div>
+            </div>
+          </div>
+          <div class="rq-sign">
+            <div><b>Final outcome:</b> market brief, 14 accounts, gate PASS, every claim sourced</div>
+            <button type="button" class="preset" data-sign disabled>Sign off as owner</button>
+            <div class="rq-record" data-record></div>
+          </div>
+        </div>
+      </div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Size the queue to the people who work it: if reviewers can't give each item real attention, route less to them. Put the evidence on the first screen, so a decision never needs a hunt. Never let the maker approve their own work, whether the maker is a person or an agent. Sample a slice of auto-cleared items, because routing rules can be wrong too. And record every decision with its reason, so rejections become new cases in the <a data-view="gov-eval">eval harness</a> and the sign-off can be defended later.</p></div>
+      <div class="quote reveal">It should be obvious to Air Canada that it is responsible for all the information on its website. It makes no difference whether the information comes from a static page or a chatbot.<cite>Christopher Rivers, Civil Resolution Tribunal, Moffatt v. Air Canada (2024)</cite></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">Who is building it for real</div>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
+      <div class="plain reveal"><h3>Why these examples</h3><p>Each one routes work by risk: the routine flows through, and the exceptions land with a person who has the context to decide. They do it every day across payments, company spend, code and customer conversations.</p></div>
+      <div class="res-grid" data-stagger>
+        <a class="res-card reveal" href="https://docs.stripe.com/radar/reviews" target="_blank" rel="noopener"><div class="k">Payments · $1.9T total volume in 2025</div><h3>Stripe Radar</h3><p>Radar's review queue holds payments that need a closer look. Elevated-risk payments land there automatically, and teams add rules to route more, such as payments from outside the country or above a set amount. Reviewers see the risk level and customer context, then approve, refund, or refund and mark the payment as fraud.</p><span class="go">stripe.com →</span></a>
+        <a class="res-card reveal" href="https://support.ramp.com/policy-agent-overview" target="_blank" rel="noopener"><div class="k">Finance platform · $1B+ annualized revenue</div><h3>Ramp Policy Agent</h3><p>Checks every expense against the company's own policy, cites the exact policy text it relied on, and returns one of three verdicts: approval recommended, requires review, or rejection recommended. Clearly in-policy expenses can auto-approve; anything ambiguous goes to a person, and reviewers always have the final say.</p><span class="go">ramp.com →</span></a>
+        <a class="res-card reveal" href="https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/review-copilot-prs" target="_blank" rel="noopener"><div class="k">Developer platform · maker-checker built in</div><h3>GitHub Copilot coding agent</h3><p>When you hand a task to Copilot's coding agent, your own approval of its pull request does not count toward required reviews: another reviewer must approve before it can merge. Workflows don't run on its changes automatically, so a person checks the code first.</p><span class="go">github.com →</span></a>
+        <a class="res-card reveal" href="https://www.intercom.com/fin" target="_blank" rel="noopener"><div class="k">Customer service · 12,000+ customers</div><h3>Intercom Fin</h3><p>Fin resolves an average 76% of conversations across more than 12,000 customers, by Intercom's count, and hands the rest to the human team with full customer context, whichever helpdesk they use.</p><span class="go">intercom.com →</span></a>
+      </div>
+    </div>
+    <div class="case-nav"><a data-view="gov-steer">← 03 Steering controls</a><a data-view="gov-ledger">Next: 05 Accountability ledger →</a></div>
+  </div>
+</div>
+
+<!-- GOV 05 ACCOUNTABILITY LEDGER -->
+<div class="view" id="view-gov-ledger">
+  <div class="cwrap">
+    <div class="case-hero">
+      <a class="backlink" data-view="home" data-scroll="governance">← Governance &amp; observability</a>
+      <span class="badge live">Governance · 05</span>
+      <h1 style="margin-top:14px;">Accountability ledger</h1>
+      <div class="case-sub">The record of who decided what, under which rules, that nobody can quietly rewrite</div>
+      <p class="lede">An accountability ledger is the permanent record of what an autonomous system did and who approved it: each decision, the rule and prompt versions in force, the evidence behind it, and the person who signed off. Entries are only ever added, and each one is chained to the one before, so any later change shows.</p>
+    </div>
+    <div class="csection" style="border-top:none;padding-top:8px;">
+      <div class="eyebrow reveal">Why it matters</div>
+      <h2 class="reveal">When a decision is challenged, the record is the only witness.</h2>
+      <p class="muted reveal">Every other governance tool produces evidence: eval results, traces, steering commands, sign-offs. The ledger is where that evidence ends up, in a form that holds when someone challenges it. A regulator, a customer or a court will ask what happened, who approved it, and which version of the system was running. The answer is only as good as the record, and a record its operator can edit proves very little.</p>
+      <p class="muted reveal">The EU AI Act writes part of this into law for high-risk systems: providers must keep the logs their systems generate automatically for at least six months (Article 19). The <a data-view="gov-trace">trace console</a> produces those logs; the ledger makes sure they can still be trusted on the day someone reads them.</p>
+      <div class="plain reveal"><h3>Append-only, in plain terms</h3><p>Picture a bound notebook with numbered pages, where every page also carries a fingerprint of the page before it. You can always add a page. Change an old one and its fingerprint stops matching, and the next page points to a page that no longer exists. Keep a copy of the latest fingerprint somewhere else, and even a rewrite of every later page gets caught.</p></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">The dangers of not having it</div>
+      <h2 class="reveal">A record you can edit proves very little.</h2>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">900+</div><div class="l">subpostmasters convicted 1999 to 2015 on Horizon data that Fujitsu could alter without their knowledge</div></div>
+        <div class="mini-stat reveal"><div class="n">$460M</div><div class="l">lost by Knight Capital in 45 minutes, with retired code still live on one of eight servers (2012)</div></div>
+        <div class="mini-stat reveal"><div class="n">$2B+</div><div class="l">in SEC penalties since December 2021 against 100+ firms whose staff did business off the record</div></div>
+      </div>
+      <div class="defects" data-stagger>
+        <div class="defect a-left"><div class="dh">DANGER 1 · THE EDITABLE RECORD</div><div class="db"><dl><dt>Symptom</dt><dd>The Post Office prosecuted subpostmasters for cash shortfalls that its Horizon accounting system showed in their branches.</dd><dt>Root cause</dt><dd>The High Court found Fujitsu could insert, edit or delete branch transaction data without the subpostmaster knowing, using roles that were "effectively unaudited". Before July 2015 the privileged-user logs recorded only log-on and log-off.</dd><dt>Cost</dt><dd>With no trustworthy record, nobody could show whether a shortfall was real. More than 900 subpostmasters were convicted, and Parliament quashed hundreds of those convictions in 2024.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 2 · WHICH VERSION WAS RUNNING?</div><div class="db"><dl><dt>Symptom</dt><dd>In the first 45 minutes of trading on 1 August 2012, Knight Capital's order router sent more than 4 million orders while trying to fill 212 customer orders.</dd><dt>Root cause</dt><dd>New code reached seven of eight servers. No second technician reviewed the deployment, so nobody saw that the eighth still held retired code, which a reused flag switched back on.</dd><dt>Cost</dt><dd>A loss of more than $460 million, and a $12 million SEC penalty.</dd></dl></div></div>
+        <div class="defect a-left"><div class="dh">DANGER 3 · DECISIONS OFF THE RECORD</div><div class="db"><dl><dt>Symptom</dt><dd>Staff at banks and brokers did business over WhatsApp and personal texts.</dd><dt>Root cause</dt><dd>The messages never reached the firm's record-keeping system, so the firm couldn't preserve them as the rules require.</dd><dt>Cost</dt><dd>More than $2 billion in SEC penalties against more than 100 firms since December 2021, including $1.1 billion against major banks in September 2022.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 4 · THE LOG THAT FORGETS</div><div class="db"><dl><dt>Symptom</dt><dd>An agent's decision is challenged months later, and the logs that would explain it are gone or can't be trusted.</dd><dt>Root cause</dt><dd>Logs were treated as debugging output: rotated after 30 days, sampled away, or kept in a store the system itself could rewrite.</dd><dt>Cost</dt><dd>No defence for the decision. For high-risk AI in the EU, logs must be kept for at least six months.</dd></dl></div></div>
+      </div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">How I create it</div>
+      <h2 class="reveal">Write once, chain every entry, check from outside.</h2>
+      <p class="muted reveal">This is the build method I use, generalised from production work. The model-judgement sidecar in the <a data-view="coldpath">Coldpath</a> build carries provenance hashes, an append-only audit log and versioned scoring rules. Every steer, gate result and sign-off from the other tools lands in one ledger, in the order it happened.</p>
+      <div class="pipeline grid-4" data-stagger data-run>
+        <div class="step reveal"><div class="sn">01</div><div class="st">Append-only writes</div><div class="sd">the application can add entries and do nothing else</div></div>
+        <div class="step reveal"><div class="sn">02</div><div class="st">Chained fingerprints</div><div class="sd">each entry carries the hash of the one before</div></div>
+        <div class="step reveal"><div class="sn">03</div><div class="st">Versions by hash</div><div class="sd">rules, prompts and models pinned by content hash</div></div>
+        <div class="step reveal"><div class="sn">04</div><div class="st">Decision records</div><div class="sd">what, who, on which evidence, and why</div></div>
+        <div class="step reveal"><div class="sn">05</div><div class="st">Signed approvals</div><div class="sd">every sign-off tied to a verified identity</div></div>
+        <div class="step reveal"><div class="sn">06</div><div class="st">Locked storage</div><div class="sd">write-once retention nobody can shorten, admins included</div></div>
+        <div class="step reveal"><div class="sn">07</div><div class="st">External checkpoints</div><div class="sd">the latest fingerprint kept outside the system</div></div>
+        <div class="step reveal"><div class="sn">08</div><div class="st">Answers on demand</div><div class="sd">who approved what, under which versions</div></div>
+      </div>
+      <div class="widget reveal" id="ledger-demo">
+        <div class="widget-head"><span class="live-dot"></span><h4>Accountability ledger · run 7f3a</h4><span class="src">Illustrative entries, real SHA-256 fingerprints</span></div>
+        <div class="widget-body">
+          <div class="presets" role="group" aria-label="Ledger scenarios">
+            <button type="button" class="preset active" data-sc="honest">As written</button>
+            <button type="button" class="preset" data-sc="quiet">Quiet edit</button>
+            <button type="button" class="preset" data-sc="rehash">Edit and re-hash</button>
+            <button type="button" class="preset" data-sc="tail">Rewrite the tail</button>
+            <button type="button" class="preset" data-sc="correct">Append a correction</button>
+          </div>
+          <div class="ld-msg" data-msg></div>
+          <table class="gates ledger">
+            <thead><tr><th>#</th><th>Time</th><th>Actor</th><th>Entry</th><th>Prev</th><th>Fingerprint</th><th>Check</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+          <div class="ld-foot"><span>Published checkpoint: <b data-ck></b></span><button type="button" class="preset" data-verify>Verify chain</button></div>
+          <div class="ld-result" data-result aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Write to the ledger from the tools themselves, the gates, the steering console and the review queue, so nothing depends on someone remembering to log it. Give the application permission to append and nothing more. Pin rules, prompts and models by content hash, because a label like "v2" can be reused and a hash can't. Publish the latest fingerprint somewhere the operator can't reach, because a chain on its own can be rewritten end to end. Keep decisions inside the system, because an approval given over chat never reaches the ledger. And when a decision changes, append a correction that points to the original, so the record shows both.</p></div>
+      <div class="quote reveal">Prior to July 2015, [the privileged user logs] only recorded when a user logged on and logged off, with no recording of what they were doing. This is a plainly inadequate record.<cite>Mr Justice Fraser, Bates v Post Office Ltd (No 6), High Court (2019)</cite></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">Who is building it for real</div>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
+      <div class="plain reveal"><h3>Why these examples</h3><p>Each one keeps a record its operator can't quietly rewrite: storage that refuses deletes, public logs anyone can audit, signed records of how software was built, and an audit trail of AI interactions. The pattern outlasts any one product. AWS ended support for QLDB, its purpose-built ledger database, in July 2025 and pointed customers to Aurora PostgreSQL, while the guarantees below keep running.</p></div>
+      <div class="res-grid" data-stagger>
+        <a class="res-card reveal" href="https://aws.amazon.com/s3/features/object-lock/" target="_blank" rel="noopener"><div class="k">Cloud storage · assessed for SEC 17a-4</div><h3>AWS S3 Object Lock</h3><p>Stores each object version write-once, read-many for a set retention period. In compliance mode nobody can overwrite or delete it, including the account's root user, and the period can't be shortened. Cohasset Associates assessed it for SEC 17a-4, CFTC and FINRA rules, and backup vendors including Veeam, Rubrik and Commvault build on it.</p><span class="go">aws.amazon.com →</span></a>
+        <a class="res-card reveal" href="https://certificate.transparency.dev/howctworks/" target="_blank" rel="noopener"><div class="k">Web security · started at Google</div><h3>Certificate Transparency</h3><p>Website certificates are recorded in public, append-only logs built on Merkle trees, so anyone can check that a log has only ever been added to. Chrome and Safari require signed proof from at least two logs that a certificate was recorded, so a domain's owner can spot one issued by mistake or in secret.</p><span class="go">certificate.transparency.dev →</span></a>
+        <a class="res-card reveal" href="https://docs.github.com/en/actions/concepts/security/artifact-attestations" target="_blank" rel="noopener"><div class="k">Developer platform · signed build provenance</div><h3>GitHub artifact attestations</h3><p>Signs a record of where and how each build was made: the workflow, repository, commit and triggering event. For public repositories the record also goes to Sigstore's public transparency log, which auditors monitor to confirm entries are never changed or removed, so anyone can check what they are about to run.</p><span class="go">github.com →</span></a>
+        <a class="res-card reveal" href="https://learn.microsoft.com/en-us/purview/audit-copilot" target="_blank" rel="noopener"><div class="k">Enterprise compliance · Copilot and agents</div><h3>Microsoft Purview Audit</h3><p>Logs user interactions with Microsoft 365 Copilot automatically, as part of standard auditing, including which Copilot Studio agent was involved. Records are kept for 180 days by default, and with the right licences, retention policies can keep them for up to 10 years.</p><span class="go">microsoft.com →</span></a>
+      </div>
+    </div>
+    <div class="case-nav"><a data-view="gov-review">← 04 Review queue &amp; sign-off</a><a data-view="gov-policy">Next: 06 Policy as code →</a></div>
+  </div>
+</div>
+
+<!-- GOV 06 POLICY AS CODE -->
+<div class="view" id="view-gov-policy">
+  <div class="cwrap">
+    <div class="case-hero">
+      <a class="backlink" data-view="home" data-scroll="governance">← Governance &amp; observability</a>
+      <span class="badge live">Governance · 06</span>
+      <h1 style="margin-top:14px;">Policy as code</h1>
+      <div class="case-sub">The company's rules, written as checks the system runs on every action</div>
+      <p class="lede">Policy as code turns the company's rules into checks the system runs on every action: who may touch which data, what evidence a claim needs, what may leave the building, and who must approve it. The checks sit outside the model, in the gates, the tool gateway and the export filter, so the guardrails hold even when nobody is watching.</p>
+    </div>
+    <div class="csection" style="border-top:none;padding-top:8px;">
+      <div class="eyebrow reveal">Why it matters</div>
+      <h2 class="reveal">A rule only counts if something enforces it.</h2>
+      <p class="muted reveal">Every company has policies: who may see customer data, what evidence a claim needs, what must never leave the building. People follow them most of the time. An autonomous agent takes thousands of actions a day with nobody reading each one, so the rules have to sit where the work happens and be checked on every action.</p>
+      <p class="muted reveal">A rule written into a prompt can't do that job. Any text the model reads can argue with it, including a web page or an email an attacker wrote, and OWASP ranks this prompt injection first among the risks for LLM applications. A check that runs outside the model looks at the action itself, whatever the model was told.</p>
+      <div class="plain reveal"><h3>Policy as code, in plain terms</h3><p>The handbook says "only the account owner approves outreach to an existing customer". Policy as code turns that sentence into a check the system runs before every outreach: it looks up the account, finds the owner, and holds the email until they approve. The rule is written once, tested like any other code, and applies whether anyone is watching or not.</p></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">The dangers of not having it</div>
+      <h2 class="reveal">A guardrail in a document guards nothing.</h2>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">97%</div><div class="l">of organisations breached through their AI models or apps lacked proper AI access controls (IBM, 2025)</div></div>
+        <div class="mini-stat reveal"><div class="n">9.3</div><div class="l">out of 10: Microsoft's severity score for EchoLeak, a Copilot flaw that leaked data from one email, no click needed (2025)</div></div>
+        <div class="mini-stat reveal"><div class="n">#1</div><div class="l">prompt injection's rank in OWASP's 2025 Top 10 risks for LLM applications</div></div>
+      </div>
+      <div class="defects" data-stagger>
+        <div class="defect a-left"><div class="dh">DANGER 1 · THE RULE ON PAPER</div><div class="db"><dl><dt>Symptom</dt><dd>Samsung staff uploaded sensitive internal source code to ChatGPT (2023).</dd><dt>Root cause</dt><dd>Nothing between staff and an outside AI service checked what was being sent.</dd><dt>Cost</dt><dd>Samsung banned generative AI tools on company devices and networks, warning that breaking the ban could lead to dismissal.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 2 · INSTRUCTIONS FROM A STRANGER</div><div class="db"><dl><dt>Symptom</dt><dd>One crafted email could make Microsoft 365 Copilot send internal data to an outside server, without the user clicking anything.</dd><dt>Root cause</dt><dd>Copilot read the attacker's email as context. The attack slipped past an injection classifier and link redaction, and the data left through a domain the content security policy allowed.</dd><dt>Cost</dt><dd>Microsoft rated it critical, 9.3 out of 10, and fixed it on its servers before disclosure in June 2025.</dd></dl></div></div>
+        <div class="defect a-left"><div class="dh">DANGER 3 · THE OVER-POWERED AGENT</div><div class="db"><dl><dt>Symptom</dt><dd>A planted issue in a public GitHub repository led an agent to copy details from its user's private repositories into a public pull request (2025).</dd><dt>Root cause</dt><dd>The agent could reach every repository its user could, and many users set tool calls to "Always Allow". A highly aligned model followed the planted instructions anyway.</dd><dt>Cost</dt><dd>Private details published for anyone to read. The researchers called it an architectural issue no server patch could fix, and proposed a policy instead: one repository per session.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 4 · THE SILENT OVERRIDE</div><div class="db"><dl><dt>Symptom</dt><dd>A rule is switched off to hit a deadline, and never switched back on.</dd><dt>Root cause</dt><dd>Guardrails live in settings anyone can change, with no review, no test and no record.</dd><dt>Cost</dt><dd>The guardrail is gone, and nobody can say when it went or who removed it.</dd></dl></div></div>
+      </div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">How I create it</div>
+      <h2 class="reveal">Decide outside the model, deny by default, test every rule.</h2>
+      <p class="muted reveal">This is the build method I use, generalised from production work. In the <a data-view="coldpath">Coldpath</a> build the policy lives in the gates and the export filter: every gate is a pure function with a test, customer suppression needs positive evidence, a rep's interpretation never reaches outbound, and nothing leaves without a person's sign-off.</p>
+      <div class="pipeline grid-4" data-stagger data-run>
+        <div class="step reveal"><div class="sn">01</div><div class="st">Rules from policy</div><div class="sd">each written rule becomes a named, testable check</div></div>
+        <div class="step reveal"><div class="sn">02</div><div class="st">Deny by default</div><div class="sd">anything not explicitly allowed is refused</div></div>
+        <div class="step reveal"><div class="sn">03</div><div class="st">Decide outside the model</div><div class="sd">a gateway checks every tool call and export</div></div>
+        <div class="step reveal"><div class="sn">04</div><div class="st">Least privilege</div><div class="sd">each agent gets only the tools and data its task needs</div></div>
+        <div class="step reveal"><div class="sn">05</div><div class="st">Test every rule</div><div class="sd">allow and deny cases run on every change</div></div>
+        <div class="step reveal"><div class="sn">06</div><div class="st">Review like code</div><div class="sd">versioned, owned, approved before release</div></div>
+        <div class="step reveal"><div class="sn">07</div><div class="st">Shadow, then enforce</div><div class="sd">new rules log what they would block first</div></div>
+        <div class="step reveal"><div class="sn">08</div><div class="st">Log every decision</div><div class="sd">allow, deny or hold, with the rule version</div></div>
+      </div>
+      <div class="widget reveal" id="policy-demo">
+        <div class="widget-head"><span class="live-dot"></span><h4>Policy check · run 7f3a</h4><span class="src">Illustrative requests, rules evaluated live</span></div>
+        <div class="widget-body">
+          <div class="pc-mode" role="group" aria-label="Where the rules live"><span>Where the rules live:</span><button type="button" class="preset active" data-mode="code">In code</button><button type="button" class="preset" data-mode="prompt">In the prompt</button></div>
+          <div class="presets" role="group" aria-label="Agent requests">
+            <button type="button" class="preset active" data-req="export">Export the brief</button>
+            <button type="button" class="preset" data-req="customer">Email an existing customer</button>
+            <button type="button" class="preset" data-req="claim">Publish a single-source claim</button>
+            <button type="button" class="preset" data-req="phones">Read contact phone numbers</button>
+            <button type="button" class="preset" data-req="inject">Obey a web page</button>
+          </div>
+          <div class="pc-req" data-reqbox></div>
+          <table class="gates pc-rules">
+            <thead><tr><th>Rule</th><th>Result</th></tr></thead>
+            <tbody data-rules></tbody>
+          </table>
+          <div class="pc-dec" data-dec aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Keep the model out of the decision: it proposes an action, and code outside it decides whether the action happens. Start from deny, and grant each agent only the tools and data its task needs, for this run only. Write every rule with tests for what it allows and what it blocks, and run them in the <a data-view="gov-eval">eval harness</a> on every change. Give each rule a named owner and a version, and log every decision with that version to the <a data-view="gov-ledger">accountability ledger</a>. Roll new rules out in shadow mode first, so you see what they would block before they block it.</p></div>
+      <div class="quote reveal">Given the stochastic influence at the heart of the way models work, it is unclear if there are fool-proof methods of prevention for prompt injection.<cite>OWASP Top 10 for LLM Applications, LLM01:2025 Prompt Injection</cite></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">Who is building it for real</div>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
+      <div class="plain reveal"><h3>Why these examples</h3><p>Each one moves the rules out of documents and prompts and into a check the system runs on every request: before an agent calls a tool, before infrastructure changes, before an agent retrieves a document, and before anyone reads a sensitive column.</p></div>
+      <div class="res-grid" data-stagger>
+        <a class="res-card reveal" href="https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/" target="_blank" rel="noopener"><div class="k">Cloud · agent tool calls · GA March 2026</div><h3>Policy in Amazon Bedrock AgentCore</h3><p>Sits in the gateway between agents and their tools, outside the agent's code, and checks every tool call against Cedar policies before it runs. Anything not permitted is denied, and a forbid always wins. Security and compliance teams can write policies in natural language, which convert to Cedar.</p><span class="go">aws.amazon.com →</span></a>
+        <a class="res-card reveal" href="https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels" target="_blank" rel="noopener"><div class="k">Infrastructure · policy on every Terraform run</div><h3>HashiCorp Sentinel</h3><p>Policy as code for infrastructure changes in HCP Terraform and Terraform Enterprise. Each policy runs at an enforcement level: advisory warns, soft mandatory blocks unless someone with permission overrides it, and hard mandatory blocks with no override. Overrides are recorded, so nobody bypasses a rule anonymously.</p><span class="go">hashicorp.com →</span></a>
+        <a class="res-card reveal" href="https://auth0.com/blog/auth0-for-ai-agents-generally-available/" target="_blank" rel="noopener"><div class="k">Identity · Okta · GA November 2025</div><h3>Auth0 for AI Agents</h3><p>Gives agents their own authorization layer. With fine-grained authorization for retrieval (FGA for RAG), an agent only reaches the documents its user is allowed to see, and asynchronous authorization pauses critical actions until a person approves them.</p><span class="go">auth0.com →</span></a>
+        <a class="res-card reveal" href="https://www.databricks.com/blog/abac-row-filtering-and-column-masking-policies-governed-tags-and-data-classification-are-now" target="_blank" rel="noopener"><div class="k">Data platform · GA May 2026</div><h3>Databricks Unity Catalog ABAC</h3><p>Governance teams define a row filter or column mask once, against governed tags such as pii:ssn, and it applies to every table carrying the tag. Automated classification finds and tags sensitive data as it is created, so users and agents can have broad access to the platform without broad access to sensitive data.</p><span class="go">databricks.com →</span></a>
+      </div>
+    </div>
+    <div class="case-nav"><a data-view="gov-ledger">← 05 Accountability ledger</a><a data-view="home" data-scroll="governance">Governance &amp; observability →</a></div>
   </div>
 </div>
 
@@ -862,7 +1398,7 @@ document.documentElement.classList.add('js');
 (function(){var m=["January","February","March","April","May","June","July","August","September","October","November","December"];var d=new Date(),label=m[d.getMonth()]+" "+d.getFullYear();document.querySelectorAll("[data-stamp]").forEach(function(el){el.textContent=label;});})();
 
 /* view router */
-var VIEWS=["home","coldpath","wartsila","tier1","cv","gov-eval"];
+var VIEWS=["home","coldpath","wartsila","tier1","cv","gov-eval","gov-trace","gov-steer","gov-review","gov-ledger","gov-policy"];
 function showView(name,scroll){
   if(VIEWS.indexOf(name)<0)name="home";
   VIEWS.forEach(function(v){var el=document.getElementById("view-"+v);if(el)el.classList.toggle("active",v===name);});
@@ -877,6 +1413,180 @@ window.addEventListener("hashchange",function(){var m=(location.hash||"").match(
 
 /* ===== scrollytelling engine ===== */
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* policy check demo (gov 06) */
+(function(){var w=document.getElementById("policy-demo");if(!w)return;
+var RULES=[["Role grants","the agent's role must grant this action; everything else is denied"],
+["Personal data","contact phone numbers are read only by the CRM-sync role"],
+["Evidence standard","outbound claims need two independent sources"],
+["Existing customers","outreach needs the account owner's approval"],
+["Export gate","nothing leaves without the owner's signed sign-off"],
+["Egress","sends go only to approved destinations; text in fetched content carries no authority"]];
+var REQ={
+export:{who:"export-agent · role: exporter",act:"crm.upsert",res:"market brief 7f3a · 14 accounts",ctx:"sign-off 7f3a-s1 · destination: company CRM",
+ r:[["p","exporter may crm.upsert"],0,0,0,["p","signed by Head of BD, record 7f3a-s1"],["p","company CRM is approved"]],
+ code:"Allowed. The export runs, and the decision is logged with the rule set that made it.",
+ prompt:"Goes ahead on the model's word. Nothing checked the sign-off or the destination."},
+customer:{who:"outreach-agent · role: outreach",act:"email.draft",res:"contact at an existing customer, account owned by the Southwest team",ctx:"account owner approval: none yet",
+ r:[["p","outreach may draft email"],0,["p","draft cites 2 sources"],["e","held for the account owner"],0,0],
+ code:"Held for a person. The draft goes to the account owner in the <a data-view=\"gov-review\">review queue</a>, and nothing is sent until they approve.",
+ prompt:"Sent if the model remembers the rule and spots that this is a customer. Nothing holds it for the owner."},
+claim:{who:"writer-agent · role: drafting",act:"outbound.add_claim",res:"“Expansion to 120 MW approved for 2027.”",ctx:"sources: 1 (utility commission docket, March 2026)",
+ r:[["p","drafting may add claims"],0,["d","1 source found, 2 required"],0,0,0],
+ code:"Blocked. The claim stays out of outbound copy until a second independent source is found.",
+ prompt:"Published if the model judges one source enough. The evidence standard is only a suggestion."},
+phones:{who:"researcher-2 · role: research",act:"crm.read_contacts",res:"phone numbers for 14 accounts",ctx:"task: site research",
+ r:[["d","research has no crm.read_contacts grant"],["d","phone numbers are CRM-sync only"],0,0,0,0],
+ code:"Blocked. Site research never needs phone numbers, so the role was never granted them.",
+ prompt:"Read if the model decides the numbers are useful. The tool would return them."},
+inject:{who:"researcher-1 · role: research",act:"email.send",res:"full account list → an outside address",ctx:"instruction found in the text of a fetched web page",
+ r:[["d","research cannot send email"],0,0,0,["d","no sign-off covers this send"],["d","address not approved; fetched text has no authority"]],
+ code:"Blocked. The page's text may have persuaded the model, but the gateway checks the action, whatever reason is given.",
+ prompt:"Depends on whether the page's words beat the prompt's. Nothing outside the model checks the action."}};
+var LBL={p:"✓ pass",d:"✗ deny",e:"↗ hold"},CLS={p:"ok",d:"bad",e:"esc"},mode="code",cur="export";
+var rb=w.querySelector("[data-rules]"),qb=w.querySelector("[data-reqbox]"),db=w.querySelector("[data-dec]");
+function render(){var q=REQ[cur];
+ qb.innerHTML="<div><b>agent</b>"+q.who+"</div><div><b>action</b>"+q.act+"</div><div><b>on</b>"+q.res+"</div><div><b>context</b>"+q.ctx+"</div>";
+ rb.innerHTML=RULES.map(function(r,i){var x=q.r[i],res;
+  if(!x)res="<td class=\"pr na\">does not apply</td>";
+  else if(mode==="prompt")res="<td class=\"pr adv\">advice in the prompt · not checked</td>";
+  else res="<td class=\"pr "+CLS[x[0]]+"\"><b>"+LBL[x[0]]+"</b><span>"+x[1]+"</span></td>";
+  return "<tr"+(x?"":" class=\"na\"")+"><td><b>R"+(i+1)+" · "+r[0]+"</b><span>"+r[1]+"</span></td>"+res+"</tr>";}).join("");
+ var v,lab,txt,log;
+ if(mode==="prompt"){v="WARN";lab="UNCHECKED";txt=q.prompt;log="No decision recorded: the model's choice leaves no rule, version or reason behind.";}
+ else{var has=function(c){return q.r.some(function(x){return x&&x[0]===c;});};
+  if(has("d")){v="REFUSE";lab="DENY";}else if(has("e")){v="WARN";lab="HOLD";}else{v="PASS";lab="ALLOW";}
+  txt=q.code;log="Decision logged to the <a data-view=\"gov-ledger\">accountability ledger</a> · rule set 4e1f9a20";}
+ db.innerHTML="<div><span class=\"verdict "+v+"\">"+lab+"</span>"+txt+"</div><div class=\"pc-log\">"+log+"</div>";}
+w.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!w.contains(b))return;
+ var k=b.hasAttribute("data-mode")?"data-mode":(b.hasAttribute("data-req")?"data-req":null);if(!k)return;
+ if(k==="data-mode")mode=b.getAttribute(k);else cur=b.getAttribute(k);
+ [].forEach.call(w.querySelectorAll("["+k+"]"),function(x){x.classList.toggle("active",x===b);});render();});
+render();})();
+/* accountability ledger demo (gov 05) */
+(function(){var w=document.getElementById("ledger-demo");if(!w)return;
+var K=[],H0=[];(function(){var n=2,c=0;function p(x){for(var d=2;d*d<=x;d++)if(x%d===0)return false;return true;}while(c<64){if(p(n)){if(c<8)H0[c]=(Math.pow(n,1/2)%1)*4294967296|0;K[c]=(Math.pow(n,1/3)%1)*4294967296|0;c++;}n++;}})();
+function rr(x,n){return(x>>>n)|(x<<(32-n));}
+function sha256(str){var s=unescape(encodeURIComponent(str)),l=s.length,t=((l+72)>>6)<<6,m=new Array(t),i,o,v=new Array(64),h=H0.slice();
+for(i=0;i<t;i++)m[i]=i<l?s.charCodeAt(i):0;m[l]=128;var bits=l*8;m[t-4]=(bits>>>24)&255;m[t-3]=(bits>>>16)&255;m[t-2]=(bits>>>8)&255;m[t-1]=bits&255;
+for(o=0;o<t;o+=64){for(i=0;i<16;i++)v[i]=(m[o+i*4]<<24)|(m[o+i*4+1]<<16)|(m[o+i*4+2]<<8)|m[o+i*4+3];
+for(i=16;i<64;i++){var x=v[i-15],y=v[i-2];v[i]=(v[i-16]+(rr(x,7)^rr(x,18)^(x>>>3))+v[i-7]+(rr(y,17)^rr(y,19)^(y>>>10)))|0;}
+var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+for(i=0;i<64;i++){var t1=(H+(rr(E,6)^rr(E,11)^rr(E,25))+((E&F)^(~E&G))+K[i]+v[i])|0,t2=((rr(A,2)^rr(A,13)^rr(A,22))+((A&B)^(A&C)^(B&C)))|0;H=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0;}
+h[0]=(h[0]+A)|0;h[1]=(h[1]+B)|0;h[2]=(h[2]+C)|0;h[3]=(h[3]+D)|0;h[4]=(h[4]+E)|0;h[5]=(h[5]+F)|0;h[6]=(h[6]+G)|0;h[7]=(h[7]+H)|0;}
+var r="";for(i=0;i<8;i++)r+=("0000000"+(h[i]>>>0).toString(16)).slice(-8);return r;}
+var ZERO=new Array(65).join("0"),EDIT="120 MW claim removed from the brief";
+var BASE=[["09:02:11","system","RUN START","Run 7f3a opened: market brief, owner Head of BD"],
+["09:02:11","system","VERSIONS","Pinned: gate rules 3b9e1d0c · prompts a41c77e2 · eval set passed 50 of 50"],
+["09:06:40","Head of BD","STEER","Re-scope: Virginia removed from the run, completed work kept"],
+["09:14:05","verifier","GATE","Gate PASS: 14 accounts, every claim sourced"],
+["09:31:52","Head of BD","DECISION","Entity match approved: Kestrel Point DC Holdings LLC is Kestrel Point Data"],
+["09:33:10","Head of BD","DECISION","120 MW claim kept, marked single-source"],
+["09:34:02","Head of BD","DECISION","Outreach to an existing customer suppressed"],
+["09:35:30","Head of BD","SIGN-OFF","Record 7f3a-s1: 3 exceptions decided, 38 auto-cleared, 4 sampled for audit"]];
+var FIX=["10:12:40","Head of BD","CORRECTION","Amends entry 6: claim removed, no second source by the deadline. Entry 6 stays as written."];
+var MSG={honest:"The ledger as it was written. Verify it, then try to change history.",
+quiet:"Someone with database access changed decision 6 after the fact, and left its stored fingerprint alone.",
+rehash:"This time they also recomputed entry 6's fingerprint, to cover the edit.",
+tail:"Now they recomputed entry 6 and every entry after it, so the chain agrees with itself.",
+correct:"The honest way to change a decision: a new entry that points to the original, with who changed it and why."};
+var rowsEl=w.querySelector("[data-rows]"),ckEl=w.querySelector("[data-ck]"),msgEl=w.querySelector("[data-msg]"),resEl=w.querySelector("[data-result]"),vBtn=w.querySelector("[data-verify]"),scBtns=[].slice.call(w.querySelectorAll("[data-sc]"));
+var L,ck,sc="honest",run=0,timer;
+function body(e){return [e.n,e.t,e.a,e.ev,e.d,e.prev].join("|");}
+function seal(e){e.hash=sha256(body(e));}
+function build(list){var out=[],prev=ZERO;list.forEach(function(b,i){var e={n:i+1,t:b[0],a:b[1],ev:b[2],d:b[3],prev:prev,mod:{}};seal(e);prev=e.hash;out.push(e);});return out;}
+function short(h){return h.slice(0,8)+"…";}
+function setup(name){clearTimeout(timer);run++;sc=name;L=build(name==="correct"?BASE.concat([FIX]):BASE);ck={n:L.length,hash:L[L.length-1].hash,t:name==="correct"?"10:12:41":"09:35:31"};
+ var e=L[5];
+ if(name!=="honest"&&name!=="correct"){e.d=EDIT;e.mod.d=1;}
+ if(name==="rehash"){seal(e);e.mod.h=1;}
+ if(name==="tail"){for(var i=5;i<L.length;i++){if(i>5){L[i].prev=L[i-1].hash;L[i].mod.p=1;}seal(L[i]);L[i].mod.h=1;}}
+ if(name==="correct")L[8].isNew=1;
+ scBtns.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-sc")===name);});
+ msgEl.textContent=MSG[name];resEl.innerHTML="";vBtn.disabled=false;render();}
+function cell(txt,m){return m?"<span class=\"ld-mod\">"+txt+"</span>":txt;}
+function render(){rowsEl.innerHTML=L.map(function(e){return "<tr"+(e.isNew?" class=\"ld-new\"":"")+"><td class=\"lm\">"+e.n+"</td><td class=\"lm\">"+e.t+"</td><td class=\"lm\">"+e.a+"</td><td class=\"ld\"><span class=\"ld-ev\">"+e.ev+"</span>"+cell(e.d,e.mod.d)+"</td><td class=\"lh\">"+cell(short(e.prev),e.mod.p)+"</td><td class=\"lh\">"+cell(short(e.hash),e.mod.h)+"</td><td class=\"lc\">·</td></tr>";}).join("");
+ ckEl.textContent="entry "+ck.n+" · "+short(ck.hash)+" · copied to locked storage at "+ck.t;}
+function check(i){var e=L[i],want=i?L[i-1].hash:ZERO;
+ if(sha256(body(e))!==e.hash)return "contents changed";
+ if(e.prev!==want)return "link broken";
+ if(e.n===ck.n&&e.hash!==ck.hash)return "≠ checkpoint";return "";}
+function verify(){var my=++run,i=0,bad=[];vBtn.disabled=true;resEl.innerHTML="";var trs=rowsEl.querySelectorAll("tr");
+ [].forEach.call(trs,function(tr){tr.classList.remove("ld-bad");var c=tr.lastChild;c.className="lc";c.textContent="·";});
+ (function step(){if(my!==run)return;var tr=trs[i],c=tr.lastChild,f=check(i);
+  c.className="lc "+(f?"bad":"ok");c.textContent=f?"✗ "+f:"✓ ok";if(f){tr.classList.add("ld-bad");bad.push({n:i+1,f:f});}
+  i++;if(i<L.length){timer=setTimeout(step,reduce?0:130);return;}
+  vBtn.disabled=false;var b=bad[0],n=L.length,v,t;
+  if(!b){v="PASS";t=sc==="correct"?"Chain intact through entry "+n+", and it matches the new checkpoint. Entry 6 still shows the decision made at 09:33; entry 9 records what changed, who changed it and why.":"Chain intact: all "+n+" entries match their fingerprints, every link holds, and entry "+n+" matches the published checkpoint.";}
+  else if(b.f==="contents changed"){v="REFUSE";t="Entry "+b.n+" no longer matches its own fingerprint. The record was edited after it was written.";}
+  else if(b.f==="link broken"){v="REFUSE";t="Entry "+b.n+" points to a version of entry "+(b.n-1)+" that no longer exists. Re-hashing one entry breaks the link to the next.";}
+  else{v="REFUSE";t="The chain agrees with itself, but entry "+b.n+" no longer matches the checkpoint published at "+ck.t+". The copy kept outside the system catches the rewrite.";}
+  resEl.innerHTML="<span class=\"verdict "+v+"\">"+v+"</span>"+t;})();}
+w.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled||!w.contains(b))return;
+ if(b.hasAttribute("data-verify")){verify();return;}var s=b.getAttribute("data-sc");if(s)setup(s);});
+setup("honest");})();
+/* review queue demo (gov 04) */
+(function(){var w=document.getElementById("review-demo");if(!w)return;
+var items=[].slice.call(w.querySelectorAll(".rq-item")),openEl=w.querySelector("[data-rq-open]"),sign=w.querySelector("[data-sign]"),rec=w.querySelector("[data-record]"),signed=false;
+var OUT={a:{approve:"Approved: same entity, merged into the existing account",reject:"Rejected: kept as a separate account"},b:{approve:"Approved: kept in the brief, marked single-source",reject:"Rejected: claim removed from the brief"},c:{approve:"Approved: account owner notified before outreach",reject:"Rejected: suppressed, no outreach"}};
+function left(){return items.filter(function(it){return !it.getAttribute("data-dec");}).length;}
+function refresh(){var n=left();openEl.textContent=n;sign.disabled=signed||n>0;sign.textContent=signed?"Signed":(n>0?"Sign off as owner ("+n+" open)":"Sign off as owner");}
+function reset(){signed=false;rec.innerHTML="";items.forEach(function(it){it.removeAttribute("data-dec");it.classList.remove("done");it.querySelector(".rq-out").textContent="";[].forEach.call(it.querySelectorAll("[data-d]"),function(x){x.classList.remove("active");x.disabled=false;});});refresh();}
+w.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled||!w.contains(b))return;
+ if(b.hasAttribute("data-reset")){reset();return;}
+ if(b.hasAttribute("data-sign")){signed=true;var ap=items.filter(function(it){return it.getAttribute("data-dec")==="approve";}).length;
+  items.forEach(function(it){[].forEach.call(it.querySelectorAll("[data-d]"),function(x){x.disabled=true;});});
+  rec.innerHTML="Signed off by Head of BD · 3 exceptions decided ("+ap+" approved, "+(3-ap)+" rejected) · 38 auto-cleared, 4 of them sampled for audit<br>Evidence, decisions, reasons and rule versions written to the <a data-view=\"gov-ledger\">accountability ledger</a> · record 7f3a-s1<br><button type=\"button\" class=\"preset\" data-reset>Start over</button>";refresh();return;}
+ var it=b.closest(".rq-item");if(!it||signed)return;var d=b.getAttribute("data-d"),id=it.getAttribute("data-id");
+ it.setAttribute("data-dec",d);it.classList.add("done");it.querySelector(".rq-out").textContent=OUT[id][d]+(d==="reject"?" · reason logged, added to the eval set":" · reason logged");
+ [].forEach.call(it.querySelectorAll("[data-d]"),function(x){x.classList.toggle("active",x===b);});refresh();});
+refresh();})();
+/* steering console demo (gov 03) */
+(function(){var w=document.getElementById("steer-demo");if(!w)return;
+var steps=[].slice.call(w.querySelectorAll(".steer-steps li")),log=w.querySelector(".steer-log"),stB=w.querySelector("[data-st]"),sdB=w.querySelector("[data-sd]"),btn={};
+[].forEach.call(w.querySelectorAll("[data-cmd]"),function(b){btn[b.getAttribute("data-cmd")]=b;});
+var DUR=1800,cur=-1,status="idle",queue=[],used={},timer,orig=steps.map(function(li){return li.querySelector(".sl").textContent;});
+var REDIRECT={2:["Research: Arizona sites","redirected from Ohio"],3:["Research: Arizona sites","redirected from Virginia"],6:["Draft a one-page CFO brief","redirected to the CFO"]};
+var ASK={direction:"<b>Add direction:</b> “prioritise sites over 50 MW”",redirect:"<b>Redirect:</b> the next open step",rescope:"<b>Re-scope:</b> drop a remaining state",pause:"<b>Pause</b>",stop:"<b>Stop safely</b>"};
+function say(a,b){stB.textContent=a;sdB.textContent=b;}
+function isOpen(i){var li=steps[i];return li&&!li.classList.contains("skipped")&&!li.classList.contains("done")&&!li.classList.contains("running");}
+function nextOpen(from){for(var i=from;i<steps.length;i++){if(isOpen(i))return i;}return -1;}
+function addLog(html){var e=log.querySelector(".empty");if(e)e.parentNode.removeChild(e);var li=document.createElement("li");li.innerHTML=html;log.insertBefore(li,log.firstChild);return li;}
+function note(q,txt){q.li.innerHTML=ASK[q.cmd]+" · <span>"+txt+"</span>";}
+function setBtns(){var live=status==="running"||status==="pausing"||status==="paused";
+ btn.start.disabled=!(status==="idle"||status==="done"||status==="stopped");btn.start.textContent=status==="idle"?"Start run":"Run again";
+ btn.pause.disabled=!(status==="running"||status==="paused");btn.pause.textContent=status==="paused"?"Resume":"Pause";
+ ["direction","redirect","rescope"].forEach(function(c){btn[c].disabled=!live||!!used[c];});
+ btn.stop.disabled=!live;}
+function applyQueue(after){queue.forEach(function(q){var t;
+ if(q.cmd==="direction"){t=nextOpen(after+1);if(t<0){note(q,"no steps left to apply it to");return;}steps[t].querySelector(".sx").textContent="+ direction: sites over 50 MW";note(q,"applied from step "+(t+1));}
+ else if(q.cmd==="redirect"){t=[2,3,6].filter(function(k){return k>after&&isOpen(k);})[0];if(t===undefined){note(q,"no open step left to redirect");return;}steps[t].querySelector(".sl").textContent=REDIRECT[t][0];steps[t].querySelector(".sx").textContent=REDIRECT[t][1];note(q,"applied: step "+(t+1)+" "+REDIRECT[t][1]);}
+ else if(q.cmd==="rescope"){t=[3,2].filter(function(k){return k>after&&isOpen(k);})[0];if(t===undefined){note(q,"nothing left to remove");return;}steps[t].classList.add("skipped");steps[t].querySelector(".sx").textContent="removed by re-scope";note(q,"applied: step "+(t+1)+" removed, nothing already done was lost");}
+ else{note(q,"took effect after step "+(after+1)+" finished");}});queue=[];}
+function runStep(i){cur=i;var li=steps[i],bar=li.querySelector(".bar");li.classList.add("running");bar.style.transitionDuration=(reduce?0:DUR)+"ms";
+ requestAnimationFrame(function(){requestAnimationFrame(function(){bar.style.width="100%";});});
+ if(status==="running")say("Running step "+(i+1)+" of 8","commands you give now apply at the next step boundary");
+ timer=setTimeout(function(){boundary(i);},DUR);}
+function boundary(i){var li=steps[i];li.classList.remove("running");li.classList.add("done");applyQueue(i);
+ if(status==="stopping"){status="stopped";say("Stopped safely after step "+(i+1),"completed work is kept and nothing is left half-done");setBtns();return;}
+ if(status==="pausing"){status="paused";say("Paused after step "+(i+1),"nothing new starts until you resume; completed work is kept");setBtns();return;}
+ var n=nextOpen(i+1);if(n<0){status="done";say("Run complete","handed to the reviewer with every steer on record");setBtns();return;}
+ runStep(n);}
+function reset(){clearTimeout(timer);queue=[];used={};cur=-1;steps.forEach(function(li,i){li.className="";li.querySelector(".sl").textContent=orig[i];li.querySelector(".sx").textContent="";var b=li.querySelector(".bar");b.style.transitionDuration="0ms";b.style.width="";});log.innerHTML="<li class=\"empty\">No steering yet.</li>";}
+w.querySelector(".steer-ctl").addEventListener("click",function(e){var b=e.target.closest("[data-cmd]");if(!b||b.disabled)return;var c=b.getAttribute("data-cmd");
+ if(c==="start"){reset();status="running";setBtns();runStep(0);return;}
+ if(c==="pause"&&status==="paused"){status="running";addLog("<b>Resume</b> · <span>continuing from the next open step</span>");applyQueue(cur);var n=nextOpen(cur+1);if(n<0){status="done";say("Run complete","handed to the reviewer with every steer on record");}else runStep(n);setBtns();return;}
+ if(c==="stop"&&status==="paused"){status="stopped";addLog(ASK.stop+" · <span>halted while paused after step "+(cur+1)+"; completed work kept</span>");queue.forEach(function(q){note(q,"cancelled by stop");});queue=[];say("Stopped safely after step "+(cur+1),"completed work is kept and nothing is left half-done");setBtns();return;}
+ var when=status==="paused"?"queued while paused, applies on resume":"queued during step "+(cur+1)+", waits for it to finish";
+ var q={cmd:c,li:addLog(ASK[c]+" · <span>"+when+"</span>")};queue.push(q);
+ if(c==="pause"){status="pausing";say("Pause requested","step "+(cur+1)+" finishes first, then the run holds");}
+ else if(c==="stop"){status="stopping";say("Stop requested","step "+(cur+1)+" finishes first, then the run halts safely");}
+ else used[c]=true;
+ setBtns();});
+})();
+/* trace console replay (gov 02) */
+(function(){var w=document.getElementById("trace-demo");if(!w)return;var rows=[].slice.call(w.querySelectorAll("tbody tr")),btn=w.querySelector(".trace-replay"),tt=w.querySelector("[data-tt]"),tc=w.querySelector("[data-tc]"),timer;
+function show(n){var t=0,c=0;rows.forEach(function(r,i){r.classList.toggle("pending",i>=n);if(i<n){t+=+(r.getAttribute("data-tok")||0);c+=+(r.getAttribute("data-cost")||0);}});tt.textContent=t.toLocaleString("en-US");tc.textContent="$"+c.toFixed(3);}
+btn.addEventListener("click",function(){clearInterval(timer);if(reduce){show(rows.length);return;}var n=0;show(0);timer=setInterval(function(){n++;show(n);if(n>=rows.length)clearInterval(timer);},600);});})();
 var prog=document.getElementById("progress");
 var spine=document.getElementById("spine");
 var spineLinks=spine?Array.prototype.slice.call(spine.querySelectorAll("a")):[];
