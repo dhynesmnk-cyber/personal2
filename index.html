@@ -323,6 +323,24 @@
     table.ledger tr.ld-new{background:var(--forest-soft);}
     table.ledger tr.ld-bad{background:rgba(163,58,42,.10);}
   }
+  .pc-mode{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;font-family:var(--mono);font-size:.74rem;color:var(--muted);}
+  .pc-req{font-family:var(--mono);font-size:.76rem;line-height:1.75;background:var(--cream);border:1px solid var(--line-2);border-left:3px solid var(--forest);border-radius:2px;padding:12px 14px;margin-bottom:14px;color:var(--ink);}
+  .pc-req div{display:grid;grid-template-columns:70px 1fr;gap:10px;}
+  .pc-req b{color:var(--faint);font-weight:700;}
+  table.pc-rules{min-width:0;}
+  table.pc-rules td b{display:block;font-size:.84rem;}
+  table.pc-rules td span{display:block;font-size:.78rem;color:var(--muted);margin-top:2px;}
+  table.pc-rules td.pr{font-family:var(--mono);font-size:.74rem;width:44%;}
+  table.pc-rules td.pr b{font-size:.76rem;}
+  table.pc-rules td.pr.ok b{color:var(--pass);}
+  table.pc-rules td.pr.bad b{color:var(--refuse);}
+  table.pc-rules td.pr.esc b{color:var(--warn);}
+  table.pc-rules td.pr.na{color:var(--faint);}
+  table.pc-rules td.pr.adv{color:var(--warn);font-style:italic;}
+  table.pc-rules tr.na td{opacity:.5;}
+  .pc-dec{margin-top:14px;font-size:.88rem;line-height:1.55;color:var(--ink);}
+  .pc-dec .verdict{margin-right:8px;}
+  .pc-log{font-family:var(--mono);font-size:.74rem;color:var(--muted);margin-top:6px;}
   table.trace{min-width:660px;}
   table.trace td.sp{font-family:var(--mono);font-size:.76rem;white-space:nowrap;}
   table.trace .tg{color:var(--faint);}
@@ -591,7 +609,7 @@
         <a class="gov-card reveal" data-view="gov-steer"><div class="idx">03</div><h3>Steering controls</h3><p>Pause, redirect, re-scope or add direction mid-run. Changes take effect on the next step, so the ongoing process can be corrected without restarting it.</p><span class="go">Read the page →</span></a>
         <a class="gov-card reveal" data-view="gov-review"><div class="idx">04</div><h3>Review queue &amp; sign-off</h3><p>Exceptions and final outcomes land with a named owner. A person reviews the evidence and signs off the result, confident and accountable for what ships.</p><span class="go">Read the page →</span></a>
         <a class="gov-card reveal" data-view="gov-ledger"><div class="idx">05</div><h3>Accountability ledger</h3><p>An append-only audit of decisions, rule versions and who approved what. Accountability is a record you can audit.</p><span class="go">Read the page →</span></a>
-        <div class="gov-card reveal"><div class="idx">06</div><h3>Policy as code</h3><p>Role-based access, evidence standards and compliance rules enforced in the export filter and the gates, so guardrails hold even when nobody is watching.</p></div>
+        <a class="gov-card reveal" data-view="gov-policy"><div class="idx">06</div><h3>Policy as code</h3><p>Role-based access, evidence standards and compliance rules enforced in the export filter and the gates, so guardrails hold even when nobody is watching.</p><span class="go">Read the page →</span></a>
       </div>
     </div>
   </section>
@@ -1250,7 +1268,90 @@
         <a class="res-card reveal" href="https://learn.microsoft.com/en-us/purview/audit-copilot" target="_blank" rel="noopener"><div class="k">Enterprise compliance · Copilot and agents</div><h3>Microsoft Purview Audit</h3><p>Logs user interactions with Microsoft 365 Copilot automatically, as part of standard auditing, including which Copilot Studio agent was involved. Records are kept for 180 days by default, and with the right licences, retention policies can keep them for up to 10 years.</p><span class="go">microsoft.com →</span></a>
       </div>
     </div>
-    <div class="case-nav"><a data-view="gov-review">← 04 Review queue &amp; sign-off</a><a data-view="home" data-scroll="governance">Governance &amp; observability →</a></div>
+    <div class="case-nav"><a data-view="gov-review">← 04 Review queue &amp; sign-off</a><a data-view="gov-policy">Next: 06 Policy as code →</a></div>
+  </div>
+</div>
+
+<!-- GOV 06 POLICY AS CODE -->
+<div class="view" id="view-gov-policy">
+  <div class="cwrap">
+    <div class="case-hero">
+      <a class="backlink" data-view="home" data-scroll="governance">← Governance &amp; observability</a>
+      <span class="badge live">Governance · 06</span>
+      <h1 style="margin-top:14px;">Policy as code</h1>
+      <div class="case-sub">The company's rules, written as checks the system runs on every action</div>
+      <p class="lede">Policy as code turns the company's rules into checks the system runs on every action: who may touch which data, what evidence a claim needs, what may leave the building, and who must approve it. The checks sit outside the model, in the gates, the tool gateway and the export filter, so the guardrails hold even when nobody is watching.</p>
+    </div>
+    <div class="csection" style="border-top:none;padding-top:8px;">
+      <div class="eyebrow reveal">Why it matters</div>
+      <h2 class="reveal">A rule only counts if something enforces it.</h2>
+      <p class="muted reveal">Every company has policies: who may see customer data, what evidence a claim needs, what must never leave the building. People follow them most of the time. An autonomous agent takes thousands of actions a day with nobody reading each one, so the rules have to sit where the work happens and be checked on every action.</p>
+      <p class="muted reveal">A rule written into a prompt can't do that job. Any text the model reads can argue with it, including a web page or an email an attacker wrote, and OWASP ranks this prompt injection first among the risks for LLM applications. A check that runs outside the model looks at the action itself, whatever the model was told.</p>
+      <div class="plain reveal"><h3>Policy as code, in plain terms</h3><p>The handbook says "only the account owner approves outreach to an existing customer". Policy as code turns that sentence into a check the system runs before every outreach: it looks up the account, finds the owner, and holds the email until they approve. The rule is written once, tested like any other code, and applies whether anyone is watching or not.</p></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">The dangers of not having it</div>
+      <h2 class="reveal">A guardrail in a document guards nothing.</h2>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">97%</div><div class="l">of organisations breached through their AI models or apps lacked proper AI access controls (IBM, 2025)</div></div>
+        <div class="mini-stat reveal"><div class="n">9.3</div><div class="l">out of 10: Microsoft's severity score for EchoLeak, a Copilot flaw that leaked data from one email, no click needed (2025)</div></div>
+        <div class="mini-stat reveal"><div class="n">#1</div><div class="l">prompt injection's rank in OWASP's 2025 Top 10 risks for LLM applications</div></div>
+      </div>
+      <div class="defects" data-stagger>
+        <div class="defect a-left"><div class="dh">DANGER 1 · THE RULE ON PAPER</div><div class="db"><dl><dt>Symptom</dt><dd>Samsung staff uploaded sensitive internal source code to ChatGPT (2023).</dd><dt>Root cause</dt><dd>Nothing between staff and an outside AI service checked what was being sent.</dd><dt>Cost</dt><dd>Samsung banned generative AI tools on company devices and networks, warning that breaking the ban could lead to dismissal.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 2 · INSTRUCTIONS FROM A STRANGER</div><div class="db"><dl><dt>Symptom</dt><dd>One crafted email could make Microsoft 365 Copilot send internal data to an outside server, without the user clicking anything.</dd><dt>Root cause</dt><dd>Copilot read the attacker's email as context. The attack slipped past an injection classifier and link redaction, and the data left through a domain the content security policy allowed.</dd><dt>Cost</dt><dd>Microsoft rated it critical, 9.3 out of 10, and fixed it on its servers before disclosure in June 2025.</dd></dl></div></div>
+        <div class="defect a-left"><div class="dh">DANGER 3 · THE OVER-POWERED AGENT</div><div class="db"><dl><dt>Symptom</dt><dd>A planted issue in a public GitHub repository led an agent to copy details from its user's private repositories into a public pull request (2025).</dd><dt>Root cause</dt><dd>The agent could reach every repository its user could, and many users set tool calls to "Always Allow". A highly aligned model followed the planted instructions anyway.</dd><dt>Cost</dt><dd>Private details published for anyone to read. The researchers called it an architectural issue no server patch could fix, and proposed a policy instead: one repository per session.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 4 · THE SILENT OVERRIDE</div><div class="db"><dl><dt>Symptom</dt><dd>A rule is switched off to hit a deadline, and never switched back on.</dd><dt>Root cause</dt><dd>Guardrails live in settings anyone can change, with no review, no test and no record.</dd><dt>Cost</dt><dd>The guardrail is gone, and nobody can say when it went or who removed it.</dd></dl></div></div>
+      </div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">How I create it</div>
+      <h2 class="reveal">Decide outside the model, deny by default, test every rule.</h2>
+      <p class="muted reveal">This is the build method I use, generalised from production work. In the <a data-view="coldpath">Coldpath</a> build the policy lives in the gates and the export filter: every gate is a pure function with a test, customer suppression needs positive evidence, a rep's interpretation never reaches outbound, and nothing leaves without a person's sign-off.</p>
+      <div class="pipeline grid-4" data-stagger data-run>
+        <div class="step reveal"><div class="sn">01</div><div class="st">Rules from policy</div><div class="sd">each written rule becomes a named, testable check</div></div>
+        <div class="step reveal"><div class="sn">02</div><div class="st">Deny by default</div><div class="sd">anything not explicitly allowed is refused</div></div>
+        <div class="step reveal"><div class="sn">03</div><div class="st">Decide outside the model</div><div class="sd">a gateway checks every tool call and export</div></div>
+        <div class="step reveal"><div class="sn">04</div><div class="st">Least privilege</div><div class="sd">each agent gets only the tools and data its task needs</div></div>
+        <div class="step reveal"><div class="sn">05</div><div class="st">Test every rule</div><div class="sd">allow and deny cases run on every change</div></div>
+        <div class="step reveal"><div class="sn">06</div><div class="st">Review like code</div><div class="sd">versioned, owned, approved before release</div></div>
+        <div class="step reveal"><div class="sn">07</div><div class="st">Shadow, then enforce</div><div class="sd">new rules log what they would block first</div></div>
+        <div class="step reveal"><div class="sn">08</div><div class="st">Log every decision</div><div class="sd">allow, deny or hold, with the rule version</div></div>
+      </div>
+      <div class="widget reveal" id="policy-demo">
+        <div class="widget-head"><span class="live-dot"></span><h4>Policy check · run 7f3a</h4><span class="src">Illustrative requests, rules evaluated live</span></div>
+        <div class="widget-body">
+          <div class="pc-mode" role="group" aria-label="Where the rules live"><span>Where the rules live:</span><button type="button" class="preset active" data-mode="code">In code</button><button type="button" class="preset" data-mode="prompt">In the prompt</button></div>
+          <div class="presets" role="group" aria-label="Agent requests">
+            <button type="button" class="preset active" data-req="export">Export the brief</button>
+            <button type="button" class="preset" data-req="customer">Email an existing customer</button>
+            <button type="button" class="preset" data-req="claim">Publish a single-source claim</button>
+            <button type="button" class="preset" data-req="phones">Read contact phone numbers</button>
+            <button type="button" class="preset" data-req="inject">Obey a web page</button>
+          </div>
+          <div class="pc-req" data-reqbox></div>
+          <table class="gates pc-rules">
+            <thead><tr><th>Rule</th><th>Result</th></tr></thead>
+            <tbody data-rules></tbody>
+          </table>
+          <div class="pc-dec" data-dec aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Keep the model out of the decision: it proposes an action, and code outside it decides whether the action happens. Start from deny, and grant each agent only the tools and data its task needs, for this run only. Write every rule with tests for what it allows and what it blocks, and run them in the <a data-view="gov-eval">eval harness</a> on every change. Give each rule a named owner and a version, and log every decision with that version to the <a data-view="gov-ledger">accountability ledger</a>. Roll new rules out in shadow mode first, so you see what they would block before they block it.</p></div>
+      <div class="quote reveal">Given the stochastic influence at the heart of the way models work, it is unclear if there are fool-proof methods of prevention for prompt injection.<cite>OWASP Top 10 for LLM Applications, LLM01:2025 Prompt Injection</cite></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">Who is building it for real</div>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
+      <div class="plain reveal"><h3>Why these examples</h3><p>Each one moves the rules out of documents and prompts and into a check the system runs on every request: before an agent calls a tool, before infrastructure changes, before an agent retrieves a document, and before anyone reads a sensitive column.</p></div>
+      <div class="res-grid" data-stagger>
+        <a class="res-card reveal" href="https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/" target="_blank" rel="noopener"><div class="k">Cloud · agent tool calls · GA March 2026</div><h3>Policy in Amazon Bedrock AgentCore</h3><p>Sits in the gateway between agents and their tools, outside the agent's code, and checks every tool call against Cedar policies before it runs. Anything not permitted is denied, and a forbid always wins. Security and compliance teams can write policies in natural language, which convert to Cedar.</p><span class="go">aws.amazon.com →</span></a>
+        <a class="res-card reveal" href="https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels" target="_blank" rel="noopener"><div class="k">Infrastructure · policy on every Terraform run</div><h3>HashiCorp Sentinel</h3><p>Policy as code for infrastructure changes in HCP Terraform and Terraform Enterprise. Each policy runs at an enforcement level: advisory warns, soft mandatory blocks unless someone with permission overrides it, and hard mandatory blocks with no override. Overrides are recorded, so nobody bypasses a rule anonymously.</p><span class="go">hashicorp.com →</span></a>
+        <a class="res-card reveal" href="https://auth0.com/blog/auth0-for-ai-agents-generally-available/" target="_blank" rel="noopener"><div class="k">Identity · Okta · GA November 2025</div><h3>Auth0 for AI Agents</h3><p>Gives agents their own authorization layer. With fine-grained authorization for retrieval (FGA for RAG), an agent only reaches the documents its user is allowed to see, and asynchronous authorization pauses critical actions until a person approves them.</p><span class="go">auth0.com →</span></a>
+        <a class="res-card reveal" href="https://www.databricks.com/blog/abac-row-filtering-and-column-masking-policies-governed-tags-and-data-classification-are-now" target="_blank" rel="noopener"><div class="k">Data platform · GA May 2026</div><h3>Databricks Unity Catalog ABAC</h3><p>Governance teams define a row filter or column mask once, against governed tags such as pii:ssn, and it applies to every table carrying the tag. Automated classification finds and tags sensitive data as it is created, so users and agents can have broad access to the platform without broad access to sensitive data.</p><span class="go">databricks.com →</span></a>
+      </div>
+    </div>
+    <div class="case-nav"><a data-view="gov-ledger">← 05 Accountability ledger</a><a data-view="home" data-scroll="governance">Governance &amp; observability →</a></div>
   </div>
 </div>
 
@@ -1292,7 +1393,7 @@ document.documentElement.classList.add('js');
 (function(){var m=["January","February","March","April","May","June","July","August","September","October","November","December"];var d=new Date(),label=m[d.getMonth()]+" "+d.getFullYear();document.querySelectorAll("[data-stamp]").forEach(function(el){el.textContent=label;});})();
 
 /* view router */
-var VIEWS=["home","coldpath","wartsila","tier1","cv","gov-eval","gov-trace","gov-steer","gov-review","gov-ledger"];
+var VIEWS=["home","coldpath","wartsila","tier1","cv","gov-eval","gov-trace","gov-steer","gov-review","gov-ledger","gov-policy"];
 function showView(name,scroll){
   if(VIEWS.indexOf(name)<0)name="home";
   VIEWS.forEach(function(v){var el=document.getElementById("view-"+v);if(el)el.classList.toggle("active",v===name);});
@@ -1307,6 +1408,55 @@ window.addEventListener("hashchange",function(){var m=(location.hash||"").match(
 
 /* ===== scrollytelling engine ===== */
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* policy check demo (gov 06) */
+(function(){var w=document.getElementById("policy-demo");if(!w)return;
+var RULES=[["Role grants","the agent's role must grant this action; everything else is denied"],
+["Personal data","contact phone numbers are read only by the CRM-sync role"],
+["Evidence standard","outbound claims need two independent sources"],
+["Existing customers","outreach needs the account owner's approval"],
+["Export gate","nothing leaves without the owner's signed sign-off"],
+["Egress","sends go only to approved destinations; text in fetched content carries no authority"]];
+var REQ={
+export:{who:"export-agent · role: exporter",act:"crm.upsert",res:"market brief 7f3a · 14 accounts",ctx:"sign-off 7f3a-s1 · destination: company CRM",
+ r:[["p","exporter may crm.upsert"],0,0,0,["p","signed by Head of BD, record 7f3a-s1"],["p","company CRM is approved"]],
+ code:"Allowed. The export runs, and the decision is logged with the rule set that made it.",
+ prompt:"Goes ahead on the model's word. Nothing checked the sign-off or the destination."},
+customer:{who:"outreach-agent · role: outreach",act:"email.draft",res:"contact at an existing customer, account owned by the Southwest team",ctx:"account owner approval: none yet",
+ r:[["p","outreach may draft email"],0,["p","draft cites 2 sources"],["e","held for the account owner"],0,0],
+ code:"Held for a person. The draft goes to the account owner in the <a data-view=\"gov-review\">review queue</a>, and nothing is sent until they approve.",
+ prompt:"Sent if the model remembers the rule and spots that this is a customer. Nothing holds it for the owner."},
+claim:{who:"writer-agent · role: drafting",act:"outbound.add_claim",res:"“Expansion to 120 MW approved for 2027.”",ctx:"sources: 1 (utility commission docket, March 2026)",
+ r:[["p","drafting may add claims"],0,["d","1 source found, 2 required"],0,0,0],
+ code:"Blocked. The claim stays out of outbound copy until a second independent source is found.",
+ prompt:"Published if the model judges one source enough. The evidence standard is only a suggestion."},
+phones:{who:"researcher-2 · role: research",act:"crm.read_contacts",res:"phone numbers for 14 accounts",ctx:"task: site research",
+ r:[["d","research has no crm.read_contacts grant"],["d","phone numbers are CRM-sync only"],0,0,0,0],
+ code:"Blocked. Site research never needs phone numbers, so the role was never granted them.",
+ prompt:"Read if the model decides the numbers are useful. The tool would return them."},
+inject:{who:"researcher-1 · role: research",act:"email.send",res:"full account list → an outside address",ctx:"instruction found in the text of a fetched web page",
+ r:[["d","research cannot send email"],0,0,0,["d","no sign-off covers this send"],["d","address not approved; fetched text has no authority"]],
+ code:"Blocked. The page's text may have persuaded the model, but the gateway checks the action, whatever reason is given.",
+ prompt:"Depends on whether the page's words beat the prompt's. Nothing outside the model checks the action."}};
+var LBL={p:"✓ pass",d:"✗ deny",e:"↗ hold"},CLS={p:"ok",d:"bad",e:"esc"},mode="code",cur="export";
+var rb=w.querySelector("[data-rules]"),qb=w.querySelector("[data-reqbox]"),db=w.querySelector("[data-dec]");
+function render(){var q=REQ[cur];
+ qb.innerHTML="<div><b>agent</b>"+q.who+"</div><div><b>action</b>"+q.act+"</div><div><b>on</b>"+q.res+"</div><div><b>context</b>"+q.ctx+"</div>";
+ rb.innerHTML=RULES.map(function(r,i){var x=q.r[i],res;
+  if(!x)res="<td class=\"pr na\">does not apply</td>";
+  else if(mode==="prompt")res="<td class=\"pr adv\">advice in the prompt · not checked</td>";
+  else res="<td class=\"pr "+CLS[x[0]]+"\"><b>"+LBL[x[0]]+"</b><span>"+x[1]+"</span></td>";
+  return "<tr"+(x?"":" class=\"na\"")+"><td><b>R"+(i+1)+" · "+r[0]+"</b><span>"+r[1]+"</span></td>"+res+"</tr>";}).join("");
+ var v,lab,txt,log;
+ if(mode==="prompt"){v="WARN";lab="UNCHECKED";txt=q.prompt;log="No decision recorded: the model's choice leaves no rule, version or reason behind.";}
+ else{var has=function(c){return q.r.some(function(x){return x&&x[0]===c;});};
+  if(has("d")){v="REFUSE";lab="DENY";}else if(has("e")){v="WARN";lab="HOLD";}else{v="PASS";lab="ALLOW";}
+  txt=q.code;log="Decision logged to the <a data-view=\"gov-ledger\">accountability ledger</a> · rule set 4e1f9a20";}
+ db.innerHTML="<div><span class=\"verdict "+v+"\">"+lab+"</span>"+txt+"</div><div class=\"pc-log\">"+log+"</div>";}
+w.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||!w.contains(b))return;
+ var k=b.hasAttribute("data-mode")?"data-mode":(b.hasAttribute("data-req")?"data-req":null);if(!k)return;
+ if(k==="data-mode")mode=b.getAttribute(k);else cur=b.getAttribute(k);
+ [].forEach.call(w.querySelectorAll("["+k+"]"),function(x){x.classList.toggle("active",x===b);});render();});
+render();})();
 /* accountability ledger demo (gov 05) */
 (function(){var w=document.getElementById("ledger-demo");if(!w)return;
 var K=[],H0=[];(function(){var n=2,c=0;function p(x){for(var d=2;d*d<=x;d++)if(x%d===0)return false;return true;}while(c<64){if(p(n)){if(c<8)H0[c]=(Math.pow(n,1/2)%1)*4294967296|0;K[c]=(Math.pow(n,1/3)%1)*4294967296|0;c++;}n++;}})();

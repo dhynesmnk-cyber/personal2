@@ -319,6 +319,45 @@ Who is building it for real: the companies shipping it to paying customers. AWS 
 - GitHub artifact attestations: signed build provenance (workflow, repository, commit, triggering event); for public repositories also written to Sigstore's public transparency log. https://docs.github.com/en/actions/concepts/security/artifact-attestations
 - Microsoft Purview Audit: logs user interactions with Microsoft 365 Copilot and Copilot Studio agents automatically; 180 days by default, up to 10 years with retention policies and the right licences. https://learn.microsoft.com/en-us/purview/audit-copilot
 
+### Policy as code (page: #/gov-policy)
+
+The company's rules, written as checks the system runs on every action. Policy as code turns the company's rules into checks the system runs on every action: who may touch which data, what evidence a claim needs, what may leave the building, and who must approve it. The checks sit outside the model, in the gates, the tool gateway and the export filter, so the guardrails hold even when nobody is watching.
+
+Why it matters: an autonomous agent takes thousands of actions a day with nobody reading each one, so the rules have to sit where the work happens and be checked on every action. A rule written into a prompt can't do that job: any text the model reads can argue with it, including a web page or an email an attacker wrote, and OWASP ranks prompt injection first among the risks for LLM applications. A check that runs outside the model looks at the action itself, whatever the model was told.
+
+Numbers: 97% of organisations breached through their AI models or apps lacked proper AI access controls (IBM, 2025). 9.3 out of 10: Microsoft's severity score for EchoLeak, a Copilot flaw that leaked data from one email, no click needed (2025). #1: prompt injection's rank in OWASP's 2025 Top 10 risks for LLM applications.
+
+The dangers of not having it:
+
+- The rule on paper: Samsung staff uploaded sensitive internal source code to ChatGPT (2023); nothing between staff and an outside AI service checked what was being sent, and Samsung banned generative AI tools on company devices and networks.
+- Instructions from a stranger: EchoLeak (CVE-2025-32711), one crafted email could make Microsoft 365 Copilot send internal data to an outside server without a click; the attack slipped past an injection classifier and link redaction. Microsoft rated it critical and fixed it server-side before disclosure in June 2025.
+- The over-powered agent: a planted issue in a public GitHub repository led an agent to copy details from its user's private repositories into a public pull request (Invariant Labs, 2025); the researchers called it an architectural issue and proposed a policy: one repository per session.
+- The silent override: guardrails in settings anyone can change, with no review, no test and no record.
+
+How I create it (decide outside the model, deny by default, test every rule). In the Coldpath build the policy lives in the gates and the export filter: every gate is a pure function with a test, customer suppression needs positive evidence, a rep's interpretation never reaches outbound, and nothing leaves without a person's sign-off.
+
+1. Rules from policy: each written rule becomes a named, testable check.
+2. Deny by default: anything not explicitly allowed is refused.
+3. Decide outside the model: a gateway checks every tool call and export.
+4. Least privilege: each agent gets only the tools and data its task needs.
+5. Test every rule: allow and deny cases run on every change.
+6. Review like code: versioned, owned, approved before release.
+7. Shadow, then enforce: new rules log what they would block first.
+8. Log every decision: allow, deny or hold, with the rule version.
+
+The page includes an interactive policy check (run 7f3a): five agent requests (export the signed brief, email an existing customer, publish a single-source claim, read contact phone numbers, obey an instruction found on a web page) evaluated against six rules, with a toggle between rules enforced in code (allow, hold or deny, logged with the rule set version) and rules written only in the prompt (unchecked, unrecorded).
+
+The discipline: keep the model out of the decision; start from deny and grant per run; test every rule in the eval harness; give each rule an owner and a version and log every decision to the ledger; roll new rules out in shadow mode first.
+
+> Given the stochastic influence at the heart of the way models work, it is unclear if there are fool-proof methods of prevention for prompt injection. (OWASP Top 10 for LLM Applications, LLM01:2025 Prompt Injection)
+
+Who is building it for real: the companies shipping it to paying customers.
+
+- Policy in Amazon Bedrock AgentCore (GA March 2026): sits in the gateway between agents and their tools, outside the agent's code, and checks every tool call against Cedar policies; default deny, forbid wins; policies can be written in natural language and converted to Cedar. https://aws.amazon.com/about-aws/whats-new/2026/03/policy-amazon-bedrock-agentcore-generally-available/
+- HashiCorp Sentinel: policy as code for infrastructure changes in HCP Terraform and Terraform Enterprise, with advisory, soft mandatory and hard mandatory enforcement; overrides are recorded. https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels
+- Auth0 for AI Agents (Okta, GA November 2025): FGA for RAG so an agent only reaches documents its user may see, and asynchronous authorization that pauses critical actions until a person approves. https://auth0.com/blog/auth0-for-ai-agents-generally-available/
+- Databricks Unity Catalog ABAC (GA May 2026): row filters and column masks defined once against governed tags and applied to every matching table, with automated classification of sensitive data. https://www.databricks.com/blog/abac-row-filtering-and-column-masking-policies-governed-tags-and-data-classification-are-now
+
 ## The through-line: soil to glass, code to customer
 
 Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.
