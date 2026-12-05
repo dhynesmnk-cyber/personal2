@@ -163,6 +163,45 @@ Who is building it for real: the companies shipping it to paying customers.
 - LangSmith: evaluation readiness checklist; separate capability evals from regression evals, with one domain expert owning datasets and judge calibration. https://www.langchain.com/blog/agent-evaluation-readiness-checklist
 - Arize / Langfuse: Arize AX pairs evaluation with production observability and online evals; Arize's open-source Phoenix, and Langfuse (acquired by ClickHouse in January 2026), offer tracing and evals self-hosted. https://arize.com/resources/llm-and-agent-evaluation-platforms/
 
+### Trace console (page: #/gov-trace)
+
+The internal tool that shows what every agent is doing, while it is doing it. A trace console records every step an autonomous agent takes: each sub-agent it calls, each tool it uses, what went in, what came out, where the evidence came from and what it cost. It shows all of that to the company while the run is still going.
+
+Why it matters: an autonomous run is a tree of decisions. When the answer comes back wrong, slow or expensive, the final output says nothing about which branch caused it; a trace keeps the whole tree. It is also the only honest way to manage cost: agents use about 4x the tokens of a chat, and multi-agent systems about 15x (Anthropic), so every step needs a meter. The trace is the raw record every other governance tool reads: failed runs become eval tasks, steering acts on the live trace, reviewers sign off against it, and the ledger keeps what must never change.
+
+Numbers: 15x more tokens for multi-agent systems than chat (Anthropic, 2025). Gartner expects 40%+ of agentic AI projects to be canceled by end of 2027, on cost, value or risk controls. EU AI Act Article 12 requires high-risk AI systems to keep automatic logs over their lifetime, from 2 December 2027 for stand-alone (Annex III) systems.
+
+The dangers of not having it:
+
+- We couldn't see why: users reported Anthropic's research agent "not finding obvious information" and the team could not see why, until full production tracing let them fix issues systematically.
+- The silent loop: agents rarely crash; they loop, retry and fan out while uptime dashboards stay green, and nothing meters tokens per agent or per step.
+- Blame in the wrong place: the error started upstream, but without parent and child spans the last agent gets fixed and the real fault ships again.
+- The evidence gap: the output was kept, but the inputs, sources, tool calls and rule versions behind it were thrown away, so the result can't be defended.
+
+How I create it (instrument once, read it anywhere):
+
+1. Adopt the standard: OpenTelemetry GenAI conventions, version pinned.
+2. One trace per run: run ID carried through every sub-agent.
+3. Span every agent: invoke_agent, own name, parent link.
+4. Span every tool: execute_tool with inputs, result, errors.
+5. Attach provenance: source IDs and content hashes per claim.
+6. Meter every step: tokens and cost per span, rolled up.
+7. Redact by policy: sensitive content masked, structure kept.
+8. Alert and route: loops, budget breaches, errors to an owner.
+
+The page includes an illustrative trace (run 7f3a: orchestrator, two researchers, verifier, with tool calls, tokens, cost, retries and content hashes) that can be replayed step by step.
+
+The discipline: keep every span of a run that errored, looped or breached budget, and sample only the healthy ones; mask content by policy and keep the structure; pin the convention version you emit, because the OpenTelemetry GenAI agent spans are still marked Development; the company owns the trace store, and vendor consoles read from it.
+
+> Agents don't crash with stack traces. They loop, hallucinate, burn tokens, and produce plausible-looking output that's subtly wrong. (Sabith K Soopy, Principal Engineer, StackGen, CNCF blog, 2026)
+
+Who is building it for real: the companies shipping it to paying customers, all reading the same open standard.
+
+- Datadog (public, ~$4.5B 2026 revenue guidance): Agent Observability maps each agent's decision path in an interactive graph; drill into latency spikes, incorrect tool calls and infinite loops, correlated with quality, security and cost. Accepts OpenTelemetry GenAI traces. https://www.datadoghq.com/products/ai/agent-observability/
+- AWS Bedrock AgentCore (GA Oct 2025): CloudWatch dashboards over end-to-end agent execution, OpenTelemetry instrumentation, export to Dynatrace, Datadog, Arize Phoenix, LangSmith and Langfuse. Early customers include Ericsson, Sony, Thomson Reuters, Experian, Cox Automotive and National Australia Bank. https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-is-now-generally-available/
+- Microsoft Foundry & Azure Monitor: traces built on OpenTelemetry, stored in Application Insights; with Cisco Outshift, contributes the multi-agent semantic conventions to OpenTelemetry; at Ignite 2026, external-agent observability GA and cross-agent debugging in preview. https://techcommunity.microsoft.com/blog/azureobservabilityblog/agent-observability-in-azure-monitor-at-ignite-2026/4573966
+- Honeycomb: publishes how to trace agents with OpenTelemetry; each sub-agent reports under its own name so delegation stays legible. https://docs.honeycomb.io/send-data/use-cases/agents
+
 ## The through-line: soil to glass, code to customer
 
 Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.
