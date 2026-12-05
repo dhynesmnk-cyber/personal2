@@ -220,11 +220,14 @@
   .csection{padding:48px 0;border-top:1px solid var(--line);}
   .mini-stats{display:flex;flex-wrap:wrap;gap:32px;margin:26px 0;padding:24px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
   .mini-stat .n{font-family:var(--display);font-size:1.65rem;color:var(--forest);}
+  .mini-stats.grid-3{display:grid;grid-template-columns:repeat(3,1fr);}
   .mini-stat .l{font-size:.76rem;color:var(--muted);}
   .pipeline{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0;position:relative;background:linear-gradient(90deg,var(--forest-soft) calc(var(--p,0)*100%),transparent 0);padding:6px;transition:background .1s linear;}
   .step{flex:1;min-width:108px;background:var(--card);border:1px solid var(--line-2);border-radius:var(--r);padding:14px 11px;text-align:center;box-shadow:var(--hard);opacity:.55;transition:.35s var(--ease);}
   .step.on{opacity:1;border-color:var(--forest-line);transform:translateY(-2px);}
   .step .sn{font-family:var(--mono);font-size:.62rem;color:var(--faint);transition:.3s;}
+  .pipeline.grid-4{display:grid;grid-template-columns:repeat(4,1fr);}
+  .pipeline.grid-4 .step{min-width:0;}
   .step.on .sn{color:var(--forest);}
   .step .st{font-size:.82rem;font-weight:700;margin-top:4px;color:var(--ink);}
   .step .sd{font-size:.7rem;color:var(--muted);margin-top:3px;}
@@ -352,6 +355,8 @@
     .cv-page{padding:26px 22px;}
     .cta-row .btn{flex:1;text-align:center;justify-content:center;}
     .mini-stats{gap:20px;}
+    .mini-stats.grid-3{grid-template-columns:1fr;}
+    .pipeline.grid-4{grid-template-columns:repeat(2,1fr);}
     .step{min-width:88px;}
     .auditor-inputs input{font-size:16px;}
     .wc-nums{gap:20px;}
@@ -778,10 +783,10 @@
     <div class="csection">
       <div class="eyebrow reveal">The dangers of not having it</div>
       <h2 class="reveal">Flying blind, in production, with customers watching.</h2>
-      <div class="mini-stats">
-        <div class="mini-stat reveal"><div class="n">&lt;50%</div><div class="l">one-shot task success, even state-of-the-art agents (Sierra τ-bench)</div></div>
-        <div class="mini-stat reveal"><div class="n">~25%</div><div class="l">success when the same task is repeated eight times (pass^k)</div></div>
-        <div class="mini-stat reveal"><div class="n">8×</div><div class="l">repeated trials needed to expose inconsistency a single run hides</div></div>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">&lt;50%</div><div class="l">task success for the best agents when Sierra launched τ-bench (2024)</div></div>
+        <div class="mini-stat reveal"><div class="n">&lt;25%</div><div class="l">pass^8 in retail: the same task, solved on all eight repeated runs (2024)</div></div>
+        <div class="mini-stat reveal"><div class="n">80%+</div><div class="l">single-run success for today's best models, still inconsistent across repeats</div></div>
       </div>
       <div class="defects" data-stagger>
         <div class="defect a-left"><div class="dh">DANGER 1 · THE REACTIVE LOOP</div><div class="db"><dl><dt>Symptom</dt><dd>Issues surface only after real users hit them.</dd><dt>Root cause</dt><dd>No pre-ship test, so debugging is wait for complaints, reproduce manually, patch, hope nothing else regressed.</dd><dt>Cost</dt><dd>Every fix risks a new regression, and trust erodes one incident at a time.</dd></dl></div></div>
@@ -794,7 +799,7 @@
       <div class="eyebrow reveal">How I create it</div>
       <h2 class="reveal">A reference architecture you can adopt.</h2>
       <p class="muted reveal">This is the build method I use, generalised from production work. It is fail-closed and evidence-first: a change ships only when it proves itself against the suite, and every refusal is visible.</p>
-      <div class="pipeline" data-stagger data-run>
+      <div class="pipeline grid-4" data-stagger data-run>
         <div class="step reveal"><div class="sn">01</div><div class="st">Define success</div><div class="sd">tasks + graders, outcome over transcript</div></div>
         <div class="step reveal"><div class="sn">02</div><div class="st">Golden dataset</div><div class="sd">versioned, real distributions + edge cases</div></div>
         <div class="step reveal"><div class="sn">03</div><div class="st">Repeated trials</div><div class="sd">multiple runs per task to beat noise</div></div>
@@ -804,20 +809,20 @@
         <div class="step reveal"><div class="sn">07</div><div class="st">Drift quarantine</div><div class="sd">score shifts held for review</div></div>
         <div class="step reveal"><div class="sn">08</div><div class="st">Online evals + review</div><div class="sd">production scored; humans calibrate</div></div>
       </div>
-      <div class="plain reveal"><h3>The discipline</h3><p>Version everything (prompts, rules, datasets) with provenance; keep an append-only record of each run; route failures to a named reviewer; and treat a refusal as a success state. The harness is internal tooling the company owns, not a vendor dashboard you rent.</p></div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Version everything (prompts, rules, datasets) with provenance; keep an append-only record of each run; route failures to a named reviewer; and treat a refusal as a success state. The company owns the harness as internal tooling; vendor platforms plug into it as parts.</p></div>
       <div class="quote reveal">Start with two questions: what would count as doing the job, and what would make a seemingly successful run unacceptable? For agents, that means checking both the result and how the agent got there.<cite>Andrey Khomutov, Senior Data Scientist, Perplexity</cite></div>
     </div>
     <div class="csection">
       <div class="eyebrow reveal">Who is building it for real</div>
-      <h2 class="reveal">Labs, vendors, and the teams shipping on them.</h2>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
       <div class="plain reveal"><h3>Why these examples</h3><p>OpenAI and Anthropic both do this too. The companies here actually have revenue and a plan, shipping evals against paying customers every day, which is why they are the examples worth copying.</p></div>
       <div class="res-grid" data-stagger>
-        <a class="res-card reveal" href="https://sierra.ai/blog/tau-bench-shaping-development-evaluation-agents" target="_blank" rel="noopener"><div class="k">Agent company · benchmark author</div><h3>Sierra</h3><p>Wrote τ-bench and τ²-bench, the tool-agent-user benchmarks the industry now uses to measure whether an agent follows policy and succeeds consistently across repeated trials (pass^k), rather than a single run. Sierra ships customer-service agents to paying enterprises on exactly this discipline.</p><span class="go">sierra.ai →</span></a>
-        <a class="res-card reveal" href="https://www.databricks.com/product/artificial-intelligence/agent-bricks" target="_blank" rel="noopener"><div class="k">Enterprise platform · $7B run-rate</div><h3>Databricks Agent Bricks</h3><p>Build, evaluate and govern production agents on governed Unity Catalog data: every agent, MCP server, model and tool tracked with ownership and end-to-end permissions, sessions traced in MLflow. Customers include Novo Nordisk, Franklin Templeton, Hawaiian Electric and Edmunds.</p><span class="go">databricks.com →</span></a>
+        <a class="res-card reveal" href="https://sierra.ai/blog/tau-bench-shaping-development-evaluation-agents" target="_blank" rel="noopener"><div class="k">Agent company · benchmark author</div><h3>Sierra</h3><p>Wrote τ-bench and its successors, the tool-agent-user benchmarks the industry now uses to measure whether an agent follows policy and succeeds consistently across repeated trials (pass^k), rather than a single run. Sierra ships customer-service agents to paying enterprises on exactly this discipline.</p><span class="go">sierra.ai →</span></a>
+        <a class="res-card reveal" href="https://www.databricks.com/product/artificial-intelligence/agent-bricks" target="_blank" rel="noopener"><div class="k">Enterprise platform · $7B run-rate</div><h3>Databricks Agent Bricks</h3><p>Build, evaluate and govern production agents on governed Unity Catalog data: every agent, MCP server, model and tool tracked with ownership and end-to-end permissions, agents evaluated with LLM-as-judge and every session traced in MLflow. AstraZeneca, 7-Eleven, Fox Corporation and Block have shipped agents on it.</p><span class="go">databricks.com →</span></a>
         <a class="res-card reveal" href="https://www.perplexity.ai/hub/blog/ai-agent-evaluation" target="_blank" rel="noopener"><div class="k">AI product · published method</div><h3>Perplexity</h3><p>Publishes its own six-step agent-evaluation method: close the specification gap, grade task success, action correctness, answer quality, reliability and cost/latency, and calibrate LLM graders against humans. Built for high-risk actions like issuing refunds on a user's behalf.</p><span class="go">perplexity.ai →</span></a>
         <a class="res-card reveal" href="https://www.braintrust.dev/" target="_blank" rel="noopener"><div class="k">Vendor · eval-driven loop</div><h3>Braintrust</h3><p>Connects production traces, versioned datasets, experiments, scorers and CI/CD into one eval-driven loop. Scores whole traces and runs repeated trials rather than a single answer.</p><span class="go">braintrust.dev →</span></a>
-        <a class="res-card reveal" href="https://www.langchain.com/blog/agent-evaluation-readiness-checklist" target="_blank" rel="noopener"><div class="k">Vendor · LangChain teams</div><h3>LangSmith</h3><p>Evaluation readiness checklist: calibrate LLM-as-a-judge graders to human preferences, and keep quality assessment and regression testing as separate evaluators so a regression is never mistaken for a quality score.</p><span class="go">langchain.com →</span></a>
-        <a class="res-card reveal" href="https://arize.com/resources/llm-and-agent-evaluation-platforms/" target="_blank" rel="noopener"><div class="k">Vendor + open source</div><h3>Arize / Langfuse</h3><p>Arize AX pairs agent evaluation with production observability and online evals, alerting when scores drift below threshold; its Phoenix and Langfuse offer the same tracing and evals open-source and self-hosted for teams that want to own the harness.</p><span class="go">arize.com →</span></a>
+        <a class="res-card reveal" href="https://www.langchain.com/blog/agent-evaluation-readiness-checklist" target="_blank" rel="noopener"><div class="k">Vendor · LangChain teams</div><h3>LangSmith</h3><p>Publishes an evaluation readiness checklist: separate capability evals (a hill to climb) from regression evals (what must never break), and give one domain expert ownership of the datasets and judge calibration.</p><span class="go">langchain.com →</span></a>
+        <a class="res-card reveal" href="https://arize.com/resources/llm-and-agent-evaluation-platforms/" target="_blank" rel="noopener"><div class="k">Vendor + open source</div><h3>Arize / Langfuse</h3><p>Arize AX pairs agent evaluation with production observability and online evals on live traffic. Arize's open-source Phoenix, and Langfuse (acquired by ClickHouse in January 2026), offer tracing and evals self-hosted, for teams that want to own the harness.</p><span class="go">arize.com →</span></a>
       </div>
     </div>
     <div class="case-nav"><a data-view="home" data-scroll="governance">← Governance &amp; observability</a><a data-view="home">Back to site →</a></div>

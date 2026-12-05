@@ -124,6 +124,45 @@ Agents should be as autonomous as possible: a clear mandate, sub-agents to deleg
 - Accountability ledger: an append-only audit of decisions, rule versions and who approved what.
 - Policy as code: role-based access, evidence standards and compliance rules enforced in the export filter and the gates.
 
+### Eval harness (page: #/gov-eval)
+
+The internal tool that proves an autonomous agent still does what you meant. An eval harness runs your agent against a fixed set of tasks, grades what it actually did, and decides whether a change is allowed to ship. Without it, every prompt edit, model upgrade or new tool is a gamble taken in production.
+
+Why it matters: an autonomous agent delegates to sub-agents and acts across many turns, so a small change can ripple into behaviour nobody intended. The harness turns "it feels worse" into a number you can act on, encodes what success means in code, and lets you trial a new model against your own distribution in hours. Every production failure becomes a new task in the suite, so quality ratchets up instead of drifting.
+
+The dangers of not having it:
+
+- The reactive loop: issues surface only after real users hit them; every fix risks a new regression.
+- Regression vs noise: model output varies run to run; without repeated trials over a fixed suite you cannot tell a real decline from randomness.
+- Silent drift on change: a model upgrade or prompt tweak shifts the cases you did not write, usually through a tool call nobody checked.
+- Grading words, not outcomes: the agent says "your flight is booked" while nothing was booked. A harness that grades the transcript certifies failure.
+
+Reliability numbers (Sierra τ-bench): under 50% task success for the best agents at launch in 2024, and under 25% pass^8 in retail (the same task solved on all eight repeated runs). Today's best models pass 80%+ in a single run on the retail domain, and are still inconsistent across repeats.
+
+How I create it (reference architecture, fail-closed and evidence-first):
+
+1. Define success: tasks and graders, outcome over transcript.
+2. Golden dataset: versioned, real distributions plus edge cases.
+3. Repeated trials: multiple runs per task to beat noise.
+4. Deterministic first: exact checks before any model judge.
+5. Calibrated judges: product rubrics plus human calibration.
+6. CI regression gate: every change replayed; a fail blocks the ship.
+7. Drift quarantine: score shifts held for review.
+8. Online evals and review: production scored; humans calibrate.
+
+The discipline: version everything (prompts, rules, datasets) with provenance; keep an append-only record of each run; route failures to a named reviewer; and treat a refusal as a success state. The company owns the harness as internal tooling; vendor platforms plug into it as parts.
+
+> Start with two questions: what would count as doing the job, and what would make a seemingly successful run unacceptable? For agents, that means checking both the result and how the agent got there. (Andrey Khomutov, Senior Data Scientist, Perplexity)
+
+Who is building it for real: the companies shipping it to paying customers.
+
+- Sierra: wrote τ-bench and its successors, the tool-agent-user benchmarks that measure policy-following and consistency across repeated trials (pass^k). https://sierra.ai/blog/tau-bench-shaping-development-evaluation-agents
+- Databricks Agent Bricks ($7B revenue run-rate): build, evaluate and govern production agents on governed Unity Catalog data; LLM-as-judge evals; every session traced in MLflow. AstraZeneca, 7-Eleven, Fox Corporation and Block have shipped agents on it. https://www.databricks.com/product/artificial-intelligence/agent-bricks
+- Perplexity: publishes a six-step agent-evaluation method (success criteria, real-task test sets, repeatable environments, graders, regression checks, production monitoring), built for high-risk actions like issuing refunds. https://www.perplexity.ai/hub/blog/ai-agent-evaluation
+- Braintrust: connects production traces, datasets, experiments, scorers and CI/CD into one eval-driven loop. https://www.braintrust.dev/
+- LangSmith: evaluation readiness checklist; separate capability evals from regression evals, with one domain expert owning datasets and judge calibration. https://www.langchain.com/blog/agent-evaluation-readiness-checklist
+- Arize / Langfuse: Arize AX pairs evaluation with production observability and online evals; Arize's open-source Phoenix, and Langfuse (acquired by ClickHouse in January 2026), offer tracing and evals self-hosted. https://arize.com/resources/llm-and-agent-evaluation-platforms/
+
 ## The through-line: soil to glass, code to customer
 
 Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.
