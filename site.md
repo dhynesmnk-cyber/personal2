@@ -241,6 +241,45 @@ Who is building it for real: the companies shipping it to paying customers.
 - Temporal (4,300+ paying customers): Durable Execution saves state at every step; Signals and Updates change a running workflow from outside; OpenAI built its durable orchestration framework on Temporal, alongside customers such as Snap and NVIDIA. https://temporal.io/blog/temporal-raises-usd550m-series-e-at-usd12-55b-valuation-ai
 - Microsoft Agent Framework: workflows checkpoint their entire state at the end of every superstep, so a run can stop for human input and resume from the last checkpoint. https://learn.microsoft.com/agent-framework/workflows/checkpoints
 
+### Review queue & sign-off (page: #/gov-review)
+
+The internal tool that puts the right work in front of the right person, with the evidence attached. A review queue is where an autonomous system sends the work a person must see: the exceptions it could not settle, and the final outcome before it ships. Each item lands with a named owner, the evidence behind it, and a clear decision to make. The sign-off is recorded, so the company can stand behind what goes out.
+
+Why it matters: autonomous agents should run without a person watching every step, which works only if the system routes exactly the work that needs judgment to someone who can decide it quickly. The law already treats an agent's words as the company's: Air Canada argued its chatbot was responsible for its own actions, and a tribunal ordered the airline to pay. Asking people to approve everything trains them to approve anything (Anthropic calls it approval fatigue; the EU AI Act calls it automation bias), so a good queue is small on purpose.
+
+Numbers: AU$440K Deloitte report for the Australian government, partly refunded after fake citations and a made-up court quote were found (2025). 1,058 US court cases reporting improper AI use in a filing by June 2026 (Charlotin database). 93% of Claude Code permission prompts users accept anyway (Anthropic).
+
+The dangers of not having it:
+
+- Nobody checked the sources: a AU$440,000 Deloitte report shipped with fake citations, phantom footnotes and a made-up quote from a Federal Court judgment; Deloitte repaid the final instalment.
+- The rubber stamp: every action asks for approval, so approving becomes a reflex; oversight on paper and none in practice.
+- The orphaned exception: flags go to a shared inbox or a log, with no named owner and no deadline.
+- You own what it says: Air Canada's chatbot gave wrong bereavement-fare advice; the tribunal called the airline's defence "a remarkable submission" and made it pay.
+
+How I create it (route by risk, review with evidence, record the decision). On the acquisition-analysis agent I designed for a Tier-1 advisory firm, review time fell 60%.
+
+1. Routing rules: confidence, value and policy decide what a person sees.
+2. Named owner: every item assigned, with a deadline.
+3. Evidence first: sources, gate result and trace on the first screen.
+4. Clear decision: approve, edit, reject or escalate, with a reason.
+5. Maker-checker: whoever made it can't approve it.
+6. Sample the passes: audit a slice of auto-cleared work.
+7. Learn from decisions: rejections become eval cases.
+8. Signed record: who signed, what evidence, which versions.
+
+The page includes an interactive review queue (run 7f3a): three exceptions (an entity match within 0.12, a single-source capacity claim, an outreach to an existing customer), each with its routing reason and evidence; sign-off stays locked until all are decided, and signing writes a record to the ledger.
+
+The discipline: size the queue to the people who work it; put the evidence on the first screen; never let the maker approve their own work, person or agent; sample auto-cleared items; record every decision with its reason.
+
+> It should be obvious to Air Canada that it is responsible for all the information on its website. It makes no difference whether the information comes from a static page or a chatbot. (Christopher Rivers, Civil Resolution Tribunal, Moffatt v. Air Canada, 2024)
+
+Who is building it for real: the companies shipping it to paying customers.
+
+- Stripe Radar ($1.9T total volume in 2025): a review queue for payments that need a closer look; elevated-risk payments land there automatically and rules route more; reviewers approve, refund, or refund and mark as fraud. https://docs.stripe.com/radar/reviews
+- Ramp Policy Agent ($1B+ annualized revenue): checks every expense against the company's own policy, cites the policy text, returns approval recommended, requires review or rejection recommended; ambiguous cases go to a person, and reviewers always have the final say. https://support.ramp.com/policy-agent-overview
+- GitHub Copilot coding agent: your own approval of a Copilot pull request you started does not count toward required reviews; another reviewer must approve before it can merge. https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/review-copilot-prs
+- Intercom Fin (12,000+ customers): resolves an average 76% of conversations by Intercom's count and hands the rest to the human team with full customer context. https://www.intercom.com/fin
+
 ## The through-line: soil to glass, code to customer
 
 Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.
