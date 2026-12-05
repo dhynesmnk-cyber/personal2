@@ -294,6 +294,35 @@
   .rq-record{flex-basis:100%;font-family:var(--mono);font-size:.76rem;line-height:1.7;color:var(--ink);background:var(--forest-soft);border:1px solid var(--forest-line);padding:12px 14px;border-radius:2px;}
   .rq-record:empty{display:none;}
   .rq-record .preset{margin-top:8px;}
+  table.ledger{min-width:800px;}
+  table.ledger td.lm{font-family:var(--mono);font-size:.74rem;white-space:nowrap;color:var(--muted);}
+  table.ledger td.lh{font-family:var(--mono);font-size:.74rem;white-space:nowrap;color:var(--forest);}
+  table.ledger td.ld{font-size:.84rem;}
+  table.ledger .ld-ev{display:inline-block;font-family:var(--mono);font-size:.6rem;font-weight:700;letter-spacing:.04em;padding:1px 6px;border:1px solid var(--line-2);border-radius:2px;color:var(--muted);margin-right:7px;}
+  table.ledger .ld-mod{color:var(--refuse);font-weight:700;}
+  table.ledger tr.ld-new td{background:var(--forest-soft);}
+  table.ledger tr.ld-bad td{background:rgba(163,58,42,.10);}
+  table.ledger td.lc{font-family:var(--mono);font-size:.74rem;white-space:nowrap;color:var(--faint);}
+  table.ledger td.lc.ok{color:var(--pass);}
+  table.ledger td.lc.bad{color:var(--refuse);font-weight:700;}
+  .ld-msg{font-size:.88rem;color:var(--muted);margin:0 0 12px;}
+  .ld-foot{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-family:var(--mono);font-size:.76rem;color:var(--muted);}
+  .ld-foot b{color:var(--forest);}
+  .ld-result{margin-top:12px;font-size:.88rem;color:var(--ink);line-height:1.55;}
+  .ld-result:empty{display:none;}
+  .ld-result .verdict{margin-right:8px;}
+  @media(max-width:700px){
+    table.ledger,table.ledger tbody{display:block;min-width:0;}
+    table.ledger thead{display:none;}
+    table.ledger tr{display:flex;flex-wrap:wrap;align-items:baseline;gap:5px 10px;padding:11px 6px;border-bottom:1px solid var(--line);}
+    table.ledger td{display:block;padding:0;border:none;background:none !important;}
+    table.ledger td.ld{flex-basis:100%;}
+    table.ledger td.lh:nth-child(5)::before{content:"prev ";color:var(--faint);}
+    table.ledger td.lh:nth-child(6)::before{content:"→ ";color:var(--faint);}
+    table.ledger td.lc{margin-left:auto;}
+    table.ledger tr.ld-new{background:var(--forest-soft);}
+    table.ledger tr.ld-bad{background:rgba(163,58,42,.10);}
+  }
   table.trace{min-width:660px;}
   table.trace td.sp{font-family:var(--mono);font-size:.76rem;white-space:nowrap;}
   table.trace .tg{color:var(--faint);}
@@ -561,7 +590,7 @@
         <a class="gov-card reveal" data-view="gov-trace"><div class="idx">02</div><h3>Trace console</h3><p>Each sub-agent's inputs, outputs, provenance and cost, visible as the work happens. The company sees the work in progress and the finished result with its evidence.</p><span class="go">Read the page →</span></a>
         <a class="gov-card reveal" data-view="gov-steer"><div class="idx">03</div><h3>Steering controls</h3><p>Pause, redirect, re-scope or add direction mid-run. Changes take effect on the next step, so the ongoing process can be corrected without restarting it.</p><span class="go">Read the page →</span></a>
         <a class="gov-card reveal" data-view="gov-review"><div class="idx">04</div><h3>Review queue &amp; sign-off</h3><p>Exceptions and final outcomes land with a named owner. A person reviews the evidence and signs off the result, confident and accountable for what ships.</p><span class="go">Read the page →</span></a>
-        <div class="gov-card reveal"><div class="idx">05</div><h3>Accountability ledger</h3><p>An append-only audit of decisions, rule versions and who approved what. Accountability is a record you can audit.</p></div>
+        <a class="gov-card reveal" data-view="gov-ledger"><div class="idx">05</div><h3>Accountability ledger</h3><p>An append-only audit of decisions, rule versions and who approved what. Accountability is a record you can audit.</p><span class="go">Read the page →</span></a>
         <div class="gov-card reveal"><div class="idx">06</div><h3>Policy as code</h3><p>Role-based access, evidence standards and compliance rules enforced in the export filter and the gates, so guardrails hold even when nobody is watching.</p></div>
       </div>
     </div>
@@ -1138,7 +1167,90 @@
         <a class="res-card reveal" href="https://www.intercom.com/fin" target="_blank" rel="noopener"><div class="k">Customer service · 12,000+ customers</div><h3>Intercom Fin</h3><p>Fin resolves an average 76% of conversations across more than 12,000 customers, by Intercom's count, and hands the rest to the human team with full customer context, whichever helpdesk they use.</p><span class="go">intercom.com →</span></a>
       </div>
     </div>
-    <div class="case-nav"><a data-view="gov-steer">← 03 Steering controls</a><a data-view="home" data-scroll="governance">Governance &amp; observability →</a></div>
+    <div class="case-nav"><a data-view="gov-steer">← 03 Steering controls</a><a data-view="gov-ledger">Next: 05 Accountability ledger →</a></div>
+  </div>
+</div>
+
+<!-- GOV 05 ACCOUNTABILITY LEDGER -->
+<div class="view" id="view-gov-ledger">
+  <div class="cwrap">
+    <div class="case-hero">
+      <a class="backlink" data-view="home" data-scroll="governance">← Governance &amp; observability</a>
+      <span class="badge live">Governance · 05</span>
+      <h1 style="margin-top:14px;">Accountability ledger</h1>
+      <div class="case-sub">The record of who decided what, under which rules, that nobody can quietly rewrite</div>
+      <p class="lede">An accountability ledger is the permanent record of what an autonomous system did and who approved it: each decision, the rule and prompt versions in force, the evidence behind it, and the person who signed off. Entries are only ever added, and each one is chained to the one before, so any later change shows.</p>
+    </div>
+    <div class="csection" style="border-top:none;padding-top:8px;">
+      <div class="eyebrow reveal">Why it matters</div>
+      <h2 class="reveal">When a decision is challenged, the record is the only witness.</h2>
+      <p class="muted reveal">Every other governance tool produces evidence: eval results, traces, steering commands, sign-offs. The ledger is where that evidence ends up, in a form that holds when someone challenges it. A regulator, a customer or a court will ask what happened, who approved it, and which version of the system was running. The answer is only as good as the record, and a record its operator can edit proves very little.</p>
+      <p class="muted reveal">The EU AI Act writes part of this into law for high-risk systems: providers must keep the logs their systems generate automatically for at least six months (Article 19). The <a data-view="gov-trace">trace console</a> produces those logs; the ledger makes sure they can still be trusted on the day someone reads them.</p>
+      <div class="plain reveal"><h3>Append-only, in plain terms</h3><p>Picture a bound notebook with numbered pages, where every page also carries a fingerprint of the page before it. You can always add a page. Change an old one and its fingerprint stops matching, and the next page points to a page that no longer exists. Keep a copy of the latest fingerprint somewhere else, and even a rewrite of every later page gets caught.</p></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">The dangers of not having it</div>
+      <h2 class="reveal">A record you can edit proves very little.</h2>
+      <div class="mini-stats grid-3">
+        <div class="mini-stat reveal"><div class="n">900+</div><div class="l">subpostmasters convicted 1999 to 2015 on Horizon data that Fujitsu could alter without their knowledge</div></div>
+        <div class="mini-stat reveal"><div class="n">$460M</div><div class="l">lost by Knight Capital in 45 minutes, with retired code still live on one of eight servers (2012)</div></div>
+        <div class="mini-stat reveal"><div class="n">$2B+</div><div class="l">in SEC penalties since December 2021 against 100+ firms whose staff did business off the record</div></div>
+      </div>
+      <div class="defects" data-stagger>
+        <div class="defect a-left"><div class="dh">DANGER 1 · THE EDITABLE RECORD</div><div class="db"><dl><dt>Symptom</dt><dd>The Post Office prosecuted subpostmasters for cash shortfalls that its Horizon accounting system showed in their branches.</dd><dt>Root cause</dt><dd>The High Court found Fujitsu could insert, edit or delete branch transaction data without the subpostmaster knowing, using roles that were "effectively unaudited". Before July 2015 the privileged-user logs recorded only log-on and log-off.</dd><dt>Cost</dt><dd>With no trustworthy record, nobody could show whether a shortfall was real. More than 900 subpostmasters were convicted, and Parliament quashed hundreds of those convictions in 2024.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 2 · WHICH VERSION WAS RUNNING?</div><div class="db"><dl><dt>Symptom</dt><dd>In the first 45 minutes of trading on 1 August 2012, Knight Capital's order router sent more than 4 million orders while trying to fill 212 customer orders.</dd><dt>Root cause</dt><dd>New code reached seven of eight servers. No second technician reviewed the deployment, so nobody saw that the eighth still held retired code, which a reused flag switched back on.</dd><dt>Cost</dt><dd>A loss of more than $460 million, and a $12 million SEC penalty.</dd></dl></div></div>
+        <div class="defect a-left"><div class="dh">DANGER 3 · DECISIONS OFF THE RECORD</div><div class="db"><dl><dt>Symptom</dt><dd>Staff at banks and brokers did business over WhatsApp and personal texts.</dd><dt>Root cause</dt><dd>The messages never reached the firm's record-keeping system, so the firm couldn't preserve them as the rules require.</dd><dt>Cost</dt><dd>More than $2 billion in SEC penalties against more than 100 firms since December 2021, including $1.1 billion against major banks in September 2022.</dd></dl></div></div>
+        <div class="defect a-right"><div class="dh">DANGER 4 · THE LOG THAT FORGETS</div><div class="db"><dl><dt>Symptom</dt><dd>An agent's decision is challenged months later, and the logs that would explain it are gone or can't be trusted.</dd><dt>Root cause</dt><dd>Logs were treated as debugging output: rotated after 30 days, sampled away, or kept in a store the system itself could rewrite.</dd><dt>Cost</dt><dd>No defence for the decision. For high-risk AI in the EU, logs must be kept for at least six months.</dd></dl></div></div>
+      </div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">How I create it</div>
+      <h2 class="reveal">Write once, chain every entry, check from outside.</h2>
+      <p class="muted reveal">This is the build method I use, generalised from production work. The model-judgement sidecar in the <a data-view="coldpath">Coldpath</a> build carries provenance hashes, an append-only audit log and versioned scoring rules. Every steer, gate result and sign-off from the other tools lands in one ledger, in the order it happened.</p>
+      <div class="pipeline grid-4" data-stagger data-run>
+        <div class="step reveal"><div class="sn">01</div><div class="st">Append-only writes</div><div class="sd">the application can add entries and do nothing else</div></div>
+        <div class="step reveal"><div class="sn">02</div><div class="st">Chained fingerprints</div><div class="sd">each entry carries the hash of the one before</div></div>
+        <div class="step reveal"><div class="sn">03</div><div class="st">Versions by hash</div><div class="sd">rules, prompts and models pinned by content hash</div></div>
+        <div class="step reveal"><div class="sn">04</div><div class="st">Decision records</div><div class="sd">what, who, on which evidence, and why</div></div>
+        <div class="step reveal"><div class="sn">05</div><div class="st">Signed approvals</div><div class="sd">every sign-off tied to a verified identity</div></div>
+        <div class="step reveal"><div class="sn">06</div><div class="st">Locked storage</div><div class="sd">write-once retention nobody can shorten, admins included</div></div>
+        <div class="step reveal"><div class="sn">07</div><div class="st">External checkpoints</div><div class="sd">the latest fingerprint kept outside the system</div></div>
+        <div class="step reveal"><div class="sn">08</div><div class="st">Answers on demand</div><div class="sd">who approved what, under which versions</div></div>
+      </div>
+      <div class="widget reveal" id="ledger-demo">
+        <div class="widget-head"><span class="live-dot"></span><h4>Accountability ledger · run 7f3a</h4><span class="src">Illustrative entries, real SHA-256 fingerprints</span></div>
+        <div class="widget-body">
+          <div class="presets" role="group" aria-label="Ledger scenarios">
+            <button type="button" class="preset active" data-sc="honest">As written</button>
+            <button type="button" class="preset" data-sc="quiet">Quiet edit</button>
+            <button type="button" class="preset" data-sc="rehash">Edit and re-hash</button>
+            <button type="button" class="preset" data-sc="tail">Rewrite the tail</button>
+            <button type="button" class="preset" data-sc="correct">Append a correction</button>
+          </div>
+          <div class="ld-msg" data-msg></div>
+          <table class="gates ledger">
+            <thead><tr><th>#</th><th>Time</th><th>Actor</th><th>Entry</th><th>Prev</th><th>Fingerprint</th><th>Check</th></tr></thead>
+            <tbody data-rows></tbody>
+          </table>
+          <div class="ld-foot"><span>Published checkpoint: <b data-ck></b></span><button type="button" class="preset" data-verify>Verify chain</button></div>
+          <div class="ld-result" data-result aria-live="polite"></div>
+        </div>
+      </div>
+      <div class="plain reveal"><h3>The discipline</h3><p>Write to the ledger from the tools themselves, the gates, the steering console and the review queue, so nothing depends on someone remembering to log it. Give the application permission to append and nothing more. Pin rules, prompts and models by content hash, because a label like "v2" can be reused and a hash can't. Publish the latest fingerprint somewhere the operator can't reach, because a chain on its own can be rewritten end to end. Keep decisions inside the system, because an approval given over chat never reaches the ledger. And when a decision changes, append a correction that points to the original, so the record shows both.</p></div>
+      <div class="quote reveal">Prior to July 2015, [the privileged user logs] only recorded when a user logged on and logged off, with no recording of what they were doing. This is a plainly inadequate record.<cite>Mr Justice Fraser, Bates v Post Office Ltd (No 6), High Court (2019)</cite></div>
+    </div>
+    <div class="csection">
+      <div class="eyebrow reveal">Who is building it for real</div>
+      <h2 class="reveal">The companies shipping it to paying customers.</h2>
+      <div class="plain reveal"><h3>Why these examples</h3><p>Each one keeps a record its operator can't quietly rewrite: storage that refuses deletes, public logs anyone can audit, signed records of how software was built, and an audit trail of AI interactions. The pattern outlasts any one product. AWS ended support for QLDB, its purpose-built ledger database, in July 2025 and pointed customers to Aurora PostgreSQL, while the guarantees below keep running.</p></div>
+      <div class="res-grid" data-stagger>
+        <a class="res-card reveal" href="https://aws.amazon.com/s3/features/object-lock/" target="_blank" rel="noopener"><div class="k">Cloud storage · assessed for SEC 17a-4</div><h3>AWS S3 Object Lock</h3><p>Stores each object version write-once, read-many for a set retention period. In compliance mode nobody can overwrite or delete it, including the account's root user, and the period can't be shortened. Cohasset Associates assessed it for SEC 17a-4, CFTC and FINRA rules, and backup vendors including Veeam, Rubrik and Commvault build on it.</p><span class="go">aws.amazon.com →</span></a>
+        <a class="res-card reveal" href="https://certificate.transparency.dev/howctworks/" target="_blank" rel="noopener"><div class="k">Web security · started at Google</div><h3>Certificate Transparency</h3><p>Website certificates are recorded in public, append-only logs built on Merkle trees, so anyone can check that a log has only ever been added to. Chrome and Safari require signed proof from at least two logs that a certificate was recorded, so a domain's owner can spot one issued by mistake or in secret.</p><span class="go">certificate.transparency.dev →</span></a>
+        <a class="res-card reveal" href="https://docs.github.com/en/actions/concepts/security/artifact-attestations" target="_blank" rel="noopener"><div class="k">Developer platform · signed build provenance</div><h3>GitHub artifact attestations</h3><p>Signs a record of where and how each build was made: the workflow, repository, commit and triggering event. For public repositories the record also goes to Sigstore's public transparency log, which auditors monitor to confirm entries are never changed or removed, so anyone can check what they are about to run.</p><span class="go">github.com →</span></a>
+        <a class="res-card reveal" href="https://learn.microsoft.com/en-us/purview/audit-copilot" target="_blank" rel="noopener"><div class="k">Enterprise compliance · Copilot and agents</div><h3>Microsoft Purview Audit</h3><p>Logs user interactions with Microsoft 365 Copilot automatically, as part of standard auditing, including which Copilot Studio agent was involved. Records are kept for 180 days by default, and with the right licences, retention policies can keep them for up to 10 years.</p><span class="go">microsoft.com →</span></a>
+      </div>
+    </div>
+    <div class="case-nav"><a data-view="gov-review">← 04 Review queue &amp; sign-off</a><a data-view="home" data-scroll="governance">Governance &amp; observability →</a></div>
   </div>
 </div>
 
@@ -1180,7 +1292,7 @@ document.documentElement.classList.add('js');
 (function(){var m=["January","February","March","April","May","June","July","August","September","October","November","December"];var d=new Date(),label=m[d.getMonth()]+" "+d.getFullYear();document.querySelectorAll("[data-stamp]").forEach(function(el){el.textContent=label;});})();
 
 /* view router */
-var VIEWS=["home","coldpath","wartsila","tier1","cv","gov-eval","gov-trace","gov-steer","gov-review"];
+var VIEWS=["home","coldpath","wartsila","tier1","cv","gov-eval","gov-trace","gov-steer","gov-review","gov-ledger"];
 function showView(name,scroll){
   if(VIEWS.indexOf(name)<0)name="home";
   VIEWS.forEach(function(v){var el=document.getElementById("view-"+v);if(el)el.classList.toggle("active",v===name);});
@@ -1195,6 +1307,68 @@ window.addEventListener("hashchange",function(){var m=(location.hash||"").match(
 
 /* ===== scrollytelling engine ===== */
 var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* accountability ledger demo (gov 05) */
+(function(){var w=document.getElementById("ledger-demo");if(!w)return;
+var K=[],H0=[];(function(){var n=2,c=0;function p(x){for(var d=2;d*d<=x;d++)if(x%d===0)return false;return true;}while(c<64){if(p(n)){if(c<8)H0[c]=(Math.pow(n,1/2)%1)*4294967296|0;K[c]=(Math.pow(n,1/3)%1)*4294967296|0;c++;}n++;}})();
+function rr(x,n){return(x>>>n)|(x<<(32-n));}
+function sha256(str){var s=unescape(encodeURIComponent(str)),l=s.length,t=((l+72)>>6)<<6,m=new Array(t),i,o,v=new Array(64),h=H0.slice();
+for(i=0;i<t;i++)m[i]=i<l?s.charCodeAt(i):0;m[l]=128;var bits=l*8;m[t-4]=(bits>>>24)&255;m[t-3]=(bits>>>16)&255;m[t-2]=(bits>>>8)&255;m[t-1]=bits&255;
+for(o=0;o<t;o+=64){for(i=0;i<16;i++)v[i]=(m[o+i*4]<<24)|(m[o+i*4+1]<<16)|(m[o+i*4+2]<<8)|m[o+i*4+3];
+for(i=16;i<64;i++){var x=v[i-15],y=v[i-2];v[i]=(v[i-16]+(rr(x,7)^rr(x,18)^(x>>>3))+v[i-7]+(rr(y,17)^rr(y,19)^(y>>>10)))|0;}
+var A=h[0],B=h[1],C=h[2],D=h[3],E=h[4],F=h[5],G=h[6],H=h[7];
+for(i=0;i<64;i++){var t1=(H+(rr(E,6)^rr(E,11)^rr(E,25))+((E&F)^(~E&G))+K[i]+v[i])|0,t2=((rr(A,2)^rr(A,13)^rr(A,22))+((A&B)^(A&C)^(B&C)))|0;H=G;G=F;F=E;E=(D+t1)|0;D=C;C=B;B=A;A=(t1+t2)|0;}
+h[0]=(h[0]+A)|0;h[1]=(h[1]+B)|0;h[2]=(h[2]+C)|0;h[3]=(h[3]+D)|0;h[4]=(h[4]+E)|0;h[5]=(h[5]+F)|0;h[6]=(h[6]+G)|0;h[7]=(h[7]+H)|0;}
+var r="";for(i=0;i<8;i++)r+=("0000000"+(h[i]>>>0).toString(16)).slice(-8);return r;}
+var ZERO=new Array(65).join("0"),EDIT="120 MW claim removed from the brief";
+var BASE=[["09:02:11","system","RUN START","Run 7f3a opened: market brief, owner Head of BD"],
+["09:02:11","system","VERSIONS","Pinned: gate rules 3b9e1d0c · prompts a41c77e2 · eval set passed 50 of 50"],
+["09:06:40","Head of BD","STEER","Re-scope: Virginia removed from the run, completed work kept"],
+["09:14:05","verifier","GATE","Gate PASS: 14 accounts, every claim sourced"],
+["09:31:52","Head of BD","DECISION","Entity match approved: Kestrel Point DC Holdings LLC is Kestrel Point Data"],
+["09:33:10","Head of BD","DECISION","120 MW claim kept, marked single-source"],
+["09:34:02","Head of BD","DECISION","Outreach to an existing customer suppressed"],
+["09:35:30","Head of BD","SIGN-OFF","Record 7f3a-s1: 3 exceptions decided, 38 auto-cleared, 4 sampled for audit"]];
+var FIX=["10:12:40","Head of BD","CORRECTION","Amends entry 6: claim removed, no second source by the deadline. Entry 6 stays as written."];
+var MSG={honest:"The ledger as it was written. Verify it, then try to change history.",
+quiet:"Someone with database access changed decision 6 after the fact, and left its stored fingerprint alone.",
+rehash:"This time they also recomputed entry 6's fingerprint, to cover the edit.",
+tail:"Now they recomputed entry 6 and every entry after it, so the chain agrees with itself.",
+correct:"The honest way to change a decision: a new entry that points to the original, with who changed it and why."};
+var rowsEl=w.querySelector("[data-rows]"),ckEl=w.querySelector("[data-ck]"),msgEl=w.querySelector("[data-msg]"),resEl=w.querySelector("[data-result]"),vBtn=w.querySelector("[data-verify]"),scBtns=[].slice.call(w.querySelectorAll("[data-sc]"));
+var L,ck,sc="honest",run=0,timer;
+function body(e){return [e.n,e.t,e.a,e.ev,e.d,e.prev].join("|");}
+function seal(e){e.hash=sha256(body(e));}
+function build(list){var out=[],prev=ZERO;list.forEach(function(b,i){var e={n:i+1,t:b[0],a:b[1],ev:b[2],d:b[3],prev:prev,mod:{}};seal(e);prev=e.hash;out.push(e);});return out;}
+function short(h){return h.slice(0,8)+"…";}
+function setup(name){clearTimeout(timer);run++;sc=name;L=build(name==="correct"?BASE.concat([FIX]):BASE);ck={n:L.length,hash:L[L.length-1].hash,t:name==="correct"?"10:12:41":"09:35:31"};
+ var e=L[5];
+ if(name!=="honest"&&name!=="correct"){e.d=EDIT;e.mod.d=1;}
+ if(name==="rehash"){seal(e);e.mod.h=1;}
+ if(name==="tail"){for(var i=5;i<L.length;i++){if(i>5){L[i].prev=L[i-1].hash;L[i].mod.p=1;}seal(L[i]);L[i].mod.h=1;}}
+ if(name==="correct")L[8].isNew=1;
+ scBtns.forEach(function(b){b.classList.toggle("active",b.getAttribute("data-sc")===name);});
+ msgEl.textContent=MSG[name];resEl.innerHTML="";vBtn.disabled=false;render();}
+function cell(txt,m){return m?"<span class=\"ld-mod\">"+txt+"</span>":txt;}
+function render(){rowsEl.innerHTML=L.map(function(e){return "<tr"+(e.isNew?" class=\"ld-new\"":"")+"><td class=\"lm\">"+e.n+"</td><td class=\"lm\">"+e.t+"</td><td class=\"lm\">"+e.a+"</td><td class=\"ld\"><span class=\"ld-ev\">"+e.ev+"</span>"+cell(e.d,e.mod.d)+"</td><td class=\"lh\">"+cell(short(e.prev),e.mod.p)+"</td><td class=\"lh\">"+cell(short(e.hash),e.mod.h)+"</td><td class=\"lc\">·</td></tr>";}).join("");
+ ckEl.textContent="entry "+ck.n+" · "+short(ck.hash)+" · copied to locked storage at "+ck.t;}
+function check(i){var e=L[i],want=i?L[i-1].hash:ZERO;
+ if(sha256(body(e))!==e.hash)return "contents changed";
+ if(e.prev!==want)return "link broken";
+ if(e.n===ck.n&&e.hash!==ck.hash)return "≠ checkpoint";return "";}
+function verify(){var my=++run,i=0,bad=[];vBtn.disabled=true;resEl.innerHTML="";var trs=rowsEl.querySelectorAll("tr");
+ [].forEach.call(trs,function(tr){tr.classList.remove("ld-bad");var c=tr.lastChild;c.className="lc";c.textContent="·";});
+ (function step(){if(my!==run)return;var tr=trs[i],c=tr.lastChild,f=check(i);
+  c.className="lc "+(f?"bad":"ok");c.textContent=f?"✗ "+f:"✓ ok";if(f){tr.classList.add("ld-bad");bad.push({n:i+1,f:f});}
+  i++;if(i<L.length){timer=setTimeout(step,reduce?0:130);return;}
+  vBtn.disabled=false;var b=bad[0],n=L.length,v,t;
+  if(!b){v="PASS";t=sc==="correct"?"Chain intact through entry "+n+", and it matches the new checkpoint. Entry 6 still shows the decision made at 09:33; entry 9 records what changed, who changed it and why.":"Chain intact: all "+n+" entries match their fingerprints, every link holds, and entry "+n+" matches the published checkpoint.";}
+  else if(b.f==="contents changed"){v="REFUSE";t="Entry "+b.n+" no longer matches its own fingerprint. The record was edited after it was written.";}
+  else if(b.f==="link broken"){v="REFUSE";t="Entry "+b.n+" points to a version of entry "+(b.n-1)+" that no longer exists. Re-hashing one entry breaks the link to the next.";}
+  else{v="REFUSE";t="The chain agrees with itself, but entry "+b.n+" no longer matches the checkpoint published at "+ck.t+". The copy kept outside the system catches the rewrite.";}
+  resEl.innerHTML="<span class=\"verdict "+v+"\">"+v+"</span>"+t;})();}
+w.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b.disabled||!w.contains(b))return;
+ if(b.hasAttribute("data-verify")){verify();return;}var s=b.getAttribute("data-sc");if(s)setup(s);});
+setup("honest");})();
 /* review queue demo (gov 04) */
 (function(){var w=document.getElementById("review-demo");if(!w)return;
 var items=[].slice.call(w.querySelectorAll(".rq-item")),openEl=w.querySelector("[data-rq-open]"),sign=w.querySelector("[data-sign]"),rec=w.querySelector("[data-record]"),signed=false;
@@ -1206,7 +1380,7 @@ w.addEventListener("click",function(e){var b=e.target.closest("button");if(!b||b
  if(b.hasAttribute("data-reset")){reset();return;}
  if(b.hasAttribute("data-sign")){signed=true;var ap=items.filter(function(it){return it.getAttribute("data-dec")==="approve";}).length;
   items.forEach(function(it){[].forEach.call(it.querySelectorAll("[data-d]"),function(x){x.disabled=true;});});
-  rec.innerHTML="Signed off by Head of BD · 3 exceptions decided ("+ap+" approved, "+(3-ap)+" rejected) · 38 auto-cleared, 4 of them sampled for audit<br>Evidence, decisions, reasons and rule versions written to the accountability ledger · record 7f3a-s1<br><button type=\"button\" class=\"preset\" data-reset>Start over</button>";refresh();return;}
+  rec.innerHTML="Signed off by Head of BD · 3 exceptions decided ("+ap+" approved, "+(3-ap)+" rejected) · 38 auto-cleared, 4 of them sampled for audit<br>Evidence, decisions, reasons and rule versions written to the <a data-view=\"gov-ledger\">accountability ledger</a> · record 7f3a-s1<br><button type=\"button\" class=\"preset\" data-reset>Start over</button>";refresh();return;}
  var it=b.closest(".rq-item");if(!it||signed)return;var d=b.getAttribute("data-d"),id=it.getAttribute("data-id");
  it.setAttribute("data-dec",d);it.classList.add("done");it.querySelector(".rq-out").textContent=OUT[id][d]+(d==="reject"?" · reason logged, added to the eval set":" · reason logged");
  [].forEach.call(it.querySelectorAll("[data-d]"),function(x){x.classList.toggle("active",x===b);});refresh();});

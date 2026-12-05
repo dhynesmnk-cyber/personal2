@@ -280,6 +280,45 @@ Who is building it for real: the companies shipping it to paying customers.
 - GitHub Copilot coding agent: your own approval of a Copilot pull request you started does not count toward required reviews; another reviewer must approve before it can merge. https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/review-copilot-prs
 - Intercom Fin (12,000+ customers): resolves an average 76% of conversations by Intercom's count and hands the rest to the human team with full customer context. https://www.intercom.com/fin
 
+### Accountability ledger (page: #/gov-ledger)
+
+The record of who decided what, under which rules, that nobody can quietly rewrite. An accountability ledger is the permanent record of what an autonomous system did and who approved it: each decision, the rule and prompt versions in force, the evidence behind it, and the person who signed off. Entries are only ever added, and each one is chained to the one before, so any later change shows.
+
+Why it matters: every other governance tool produces evidence (eval results, traces, steering commands, sign-offs), and the ledger is where that evidence ends up, in a form that holds when someone challenges it. A record its operator can edit proves very little. The EU AI Act requires providers of high-risk systems to keep automatically generated logs for at least six months (Article 19).
+
+Numbers: 900+ subpostmasters convicted 1999 to 2015 on Horizon data that Fujitsu could alter without their knowledge. $460M lost by Knight Capital in 45 minutes, with retired code still live on one of eight servers (2012). $2B+ in SEC penalties since December 2021 against 100+ firms whose staff did business off the record.
+
+The dangers of not having it:
+
+- The editable record: the High Court (Bates v Post Office, No 6, 2019) found Fujitsu could insert, edit or delete branch transaction data without the subpostmaster knowing, using roles that were "effectively unaudited"; before July 2015 the privileged-user logs recorded only log-on and log-off. Parliament quashed hundreds of convictions in 2024.
+- Which version was running? Knight Capital's new code reached seven of eight servers; no second technician reviewed the deployment, and a reused flag switched retired code back on. More than 4 million orders in 45 minutes, a loss of more than $460 million and a $12 million SEC penalty.
+- Decisions off the record: staff at banks and brokers did business over WhatsApp and personal texts that never reached the firm's records; more than $2 billion in SEC penalties against more than 100 firms since December 2021.
+- The log that forgets: logs rotated after 30 days, sampled away, or kept in a store the system itself could rewrite.
+
+How I create it (write once, chain every entry, check from outside). The model-judgement sidecar in the Coldpath build carries provenance hashes, an append-only audit log and versioned scoring rules.
+
+1. Append-only writes: the application can add entries and do nothing else.
+2. Chained fingerprints: each entry carries the hash of the one before.
+3. Versions by hash: rules, prompts and models pinned by content hash.
+4. Decision records: what, who, on which evidence, and why.
+5. Signed approvals: every sign-off tied to a verified identity.
+6. Locked storage: write-once retention nobody can shorten, admins included.
+7. External checkpoints: the latest fingerprint kept outside the system.
+8. Answers on demand: who approved what, under which versions.
+
+The page includes an interactive ledger for run 7f3a with real SHA-256 fingerprints computed in the browser: eight entries from run start to sign-off record 7f3a-s1, and scenarios to try (a quiet edit, an edit with a re-hash, a rewrite of the whole tail, and an honest appended correction). Verifying the chain catches each kind of tampering in a different place: the edited entry, the next link, or the published checkpoint.
+
+The discipline: write to the ledger from the tools themselves; give the application permission to append and nothing more; pin versions by content hash; publish the latest fingerprint somewhere the operator can't reach; keep decisions inside the system; correct by appending, never by editing.
+
+> Prior to July 2015, [the privileged user logs] only recorded when a user logged on and logged off, with no recording of what they were doing. This is a plainly inadequate record. (Mr Justice Fraser, Bates v Post Office Ltd (No 6), High Court, 2019)
+
+Who is building it for real: the companies shipping it to paying customers. AWS ended support for QLDB, its purpose-built ledger database, in July 2025; the guarantees below keep running.
+
+- AWS S3 Object Lock: write-once, read-many object storage; in compliance mode nobody can overwrite or delete a locked version, including the root user, and retention can't be shortened; assessed by Cohasset Associates for SEC 17a-4, CFTC and FINRA rules. https://aws.amazon.com/s3/features/object-lock/
+- Certificate Transparency (started at Google): public, append-only logs of website certificates built on Merkle trees; Chrome and Safari require signed proof from at least two logs. https://certificate.transparency.dev/howctworks/
+- GitHub artifact attestations: signed build provenance (workflow, repository, commit, triggering event); for public repositories also written to Sigstore's public transparency log. https://docs.github.com/en/actions/concepts/security/artifact-attestations
+- Microsoft Purview Audit: logs user interactions with Microsoft 365 Copilot and Copilot Studio agents automatically; 180 days by default, up to 10 years with retention policies and the right licences. https://learn.microsoft.com/en-us/purview/audit-copilot
+
 ## The through-line: soil to glass, code to customer
 
 Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.
