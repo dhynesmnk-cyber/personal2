@@ -258,7 +258,12 @@
   .pb-link strong{display:block;font-size:1.02rem;margin:.25em 0 .15em;color:var(--ink);}
   .pb-link .d{display:block;font-size:.86rem;color:var(--muted);line-height:1.45;}
   @media(max-width:860px){.pb-links{grid-template-columns:1fr 1fr;}}
-  @media(max-width:600px){.pb-links{grid-template-columns:1fr;}}
+  .pb-links.four{grid-template-columns:repeat(4,1fr);}
+  div.pb-link:hover{transform:none;box-shadow:none;}
+  .pb-sub{font-size:1.05rem;margin:34px 0 0;}
+  .side-link{display:inline-block;font-family:var(--mono);font-size:.8rem;margin-top:14px;}
+  @media(max-width:860px){.pb-links.four{grid-template-columns:1fr 1fr;}}
+  @media(max-width:600px){.pb-links,.pb-links.four{grid-template-columns:1fr 1fr;gap:10px;}.pb-link{padding:12px 13px;}.pb-link strong{font-size:.95rem;}.pb-link .d{font-size:.8rem;}.principle{padding:18px 20px;}}
   /* case-study delivery summary */
   .dstrip{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-2);border:1px solid var(--line-2);margin:22px 0 4px;box-shadow:var(--hard);}
   .dstrip>div{background:var(--card);padding:14px 16px;}
@@ -624,14 +629,14 @@
         <a class="work-card a-zoom" href="#/wartsila" data-view="wartsila">
           <div class="wc-top"><h3>Wärtsilä (USA): AI for data-centre power</h3><span class="badge live">Current · since Sept 2026</span></div>
           <div class="wc-sub">Market intelligence &amp; executive operations · partner to the Head of Business Development</div>
-          <p>Wärtsilä sells power plants to data centres. I delivered AI systems that watch public energy proposals, qualify the real opportunities, and give their Head of Business Development one prioritised brief instead of a flooded inbox.</p>
+          <p>Wärtsilä sells power plants to data centres. I delivered AI systems that qualify the real opportunities in public energy proposals and give their Head of Business Development one prioritised brief instead of a flooded inbox.</p>
           <div class="wc-nums"><div><div class="wn" data-count="65" data-suffix="%">65%</div><div class="wl">less admin, Head of BD</div></div><div><div class="wn">Multi-agent</div><div class="wl">pipeline in production</div></div><div><div class="wn" data-count="3">3</div><div class="wl">systems shipped</div></div></div>
           <span class="wc-link">Read the case study →</span>
         </a>
         <a class="work-card a-zoom" href="#/coldpath" data-view="coldpath">
           <div class="wc-top"><h3>Coldpath: finding the customers you are missing</h3><span class="badge live">Live demos</span></div>
           <div class="wc-sub">Account intelligence from public data · US energy-services client · Sept to Oct 2026</div>
-          <p>A sales team kept buying contact lists that told them who exists. The lists never showed who they were missing. I built an agent that reads a public safety register and surfaces the companies absent from their CRM, then hands a person an evidenced shortlist to sign off. Two real bugs were caught before launch and turned into permanent guardrails.</p>
+          <p>Bought sales lists show who exists, never who is missing. I built an agent that reads a public safety register, finds the companies absent from the CRM, and hands a person an evidenced shortlist to sign off. Two real bugs were caught before launch and became permanent guardrails.</p>
           <div class="wc-nums"><div><div class="wn" data-count="112">112</div><div class="wl">untapped accounts</div></div><div><div class="wn" data-count="49">49</div><div class="wl">safety gates</div></div><div><div class="wn" data-count="128">128</div><div class="wl">automated tests</div></div></div>
           <span class="wc-link">Read the case study →</span>
         </a>
@@ -679,37 +684,22 @@
           <p class="reveal">Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, and redesigning beverage operations from procurement to sales to customer service. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops, each judged on whether the change held.</p>
           <p class="pull reveal">I didn't make the wine. But I knew the farmers, the grapes, the seasons, the soil, the delivery and the branding well enough to choose it, implement it, and coach the staff to run with it.</p>
           <p class="reveal">From 2020 to 2024 I founded a B2B marketplace and grew it to 50+ vendors, most of them winemakers I coached into online trading. When it closed, I went back to hospitality to pay back the vendors who had backed it, and kept building AI the whole time.</p>
-          <p class="reveal">That work is now in production: market intelligence for Wärtsilä's US data-centre business, 112 untapped accounts found in a public register, and acquisition-analysis review time cut 60% at a Tier-1 advisory firm.</p>
-          <p class="reveal">The through-line never changed: know the whole system, translate it for the people who use it, and make the change hold. That is what I bring to AI delivery.</p>
+          <p class="reveal">That work is now in production for Wärtsilä USA and a Tier-1 advisory firm, and the through-line never changed: know the whole system, translate it for the people who use it, and make the change hold. That is what I bring to AI delivery.</p>
         </div>
-        <aside class="side-card reveal"><h4>What this means for your team</h4><ul><li>I run the leadership conversation, the discovery workshop and the training module.</li><li>I can read the engineer's code and verify the checks, so sign-off rests on evidence.</li><li>I have led teams through change where staff had every reason to resist it.</li><li>I define the ROI up front and judge the work on sustained adoption.</li><li>I build the eval, trace and steering tools that keep a company accountable for autonomous work.</li></ul></aside>
+        <aside class="side-card reveal"><h4>What this means for your team</h4><ul><li>I run the leadership conversation, the discovery workshop and the training module.</li><li>I can read the engineer's code and verify the checks, so sign-off rests on evidence.</li><li>I have led teams through change where staff had every reason to resist it.</li><li>I define the ROI up front and judge the work on sustained adoption.</li></ul><a class="side-link" href="#/cv" data-view="cv">Full timeline and skills on the CV →</a></aside>
       </div>
     </div>
   </section>
 
-  <section id="experience" class="block-sage">
-    <div class="wrap">
-      <div class="eyebrow reveal">Experience</div>
-      <h2 class="reveal">The timeline</h2>
-      <div class="timeline" data-stagger>
-        <div class="tl-item reveal"><div class="when">SEPT 2026 TO PRESENT</div><h3>AI delivery and strategy, contract</h3><p>Wärtsilä (USA), since Sept 2026: multi-agent market intelligence, executive triage and briefing for the Head of Business Development. Coldpath, Sept to Oct 2026: account-intelligence agent for a US energy-services company. Tier-1 professional services firm, Sept 2026: governed tooling strategy and acquisition-analysis agent. Delivery, reliability, governance and adoption owned end to end.</p></div>
-        <div class="tl-item reveal"><div class="when">2024 TO 2026</div><h3>Hospitality operations and independent AI work</h3><p>When the marketplace closed, I went back to hospitality to pay back the vendors who had backed it, and kept building AI throughout, with a planned break in early 2026.</p></div>
-        <div class="tl-item reveal"><div class="when">2020 TO 2024</div><h3>Founder, multivendor B2B marketplace</h3><p>Grew it to 50+ vendors and led the team across product, engineering, go-to-market and adoption. Coached non-technical winemakers into online B2B trading.</p></div>
-        <div class="tl-item reveal"><div class="when">2018 TO PRESENT</div><h3>Hospitality transformation consulting</h3><p>16+ venues: openings, rebrands, relaunches, beverage-operations redesign (procurement to sales to customer service). Led venue teams through the change and built the training and coaching so it held.</p></div>
-      </div>
-      <div class="skills reveal"><span class="tag">AI delivery leadership</span><span class="tag">Stakeholder management</span><span class="tag">Pilot to production</span><span class="tag">People leadership</span><span class="tag">Change management</span><span class="tag">Training &amp; coaching</span><span class="tag">Tool &amp; vendor selection</span><span class="tag">Risk &amp; compliance</span><span class="tag">Agentic orchestration</span><span class="tag">Evaluation pipelines</span><span class="tag">Observability</span><span class="tag">Governance &amp; RBAC</span><span class="tag">Python</span><span class="tag">TypeScript</span><span class="tag">PostgreSQL</span></div>
-    </div>
-  </section>
-
-  <section id="governance" class="theme-dark">
+  <section id="governance" class="block-sage">
     <div class="wrap">
       <div class="eyebrow reveal">The playbook</div>
       <h2 class="reveal">Rules I don't bend, and the tools that enforce them.</h2>
       <p class="lead reveal" style="margin-bottom:26px;">Agents should run as autonomously as possible, with a person owning the outcome. That is only safe when the company can see the work, steer it and stand behind it. Each tool below has its own page: why it matters, what goes wrong without it, and how I build it.</p>
       <div class="principles" data-stagger>
-        <div class="principle reveal"><h3>Every rule has a test</h3><p>Each safety check is a small, predictable function with a reason attached, so it can be tested automatically on every change. No black boxes.</p></div>
-        <div class="principle reveal"><h3>Refusals stay visible</h3><p>When the system says no, it keeps the record and the reason where a person can see it. Nothing is silently dropped.</p></div>
-        <div class="principle reveal"><h3>Autonomous inside, accountable at the edge</h3><p>Agents work independently and delegate to sub-agents. A person owns the final outcome and can pause, redirect or re-scope the run at any time.</p></div>
+        <div class="principle reveal"><h3>Every rule has a test</h3><p>Each safety check is a small function with a reason attached, tested automatically on every change.</p></div>
+        <div class="principle reveal"><h3>Refusals stay visible</h3><p>When the system says no, the record and the reason stay where a person can see them.</p></div>
+        <div class="principle reveal"><h3>Autonomous inside, accountable at the edge</h3><p>Agents delegate to sub-agents on their own. A person owns the outcome and can pause, redirect or re-scope at any time.</p></div>
       </div>
       <div class="pb-links" data-stagger>
         <a class="pb-link reveal" href="#/gov-eval" data-view="gov-eval"><span class="idx">01</span><strong>Eval harness</strong><span class="d">Proves a change helps before it ships.</span></a>
@@ -719,18 +709,12 @@
         <a class="pb-link reveal" href="#/gov-ledger" data-view="gov-ledger"><span class="idx">05</span><strong>Accountability ledger</strong><span class="d">Who approved what, on which rule version.</span></a>
         <a class="pb-link reveal" href="#/gov-policy" data-view="gov-policy"><span class="idx">06</span><strong>Policy as code</strong><span class="d">Guardrails that hold when nobody is watching.</span></a>
       </div>
-    </div>
-  </section>
-
-  <section id="resources" class="block-cream">
-    <div class="wrap">
-      <div class="eyebrow reveal">Writing &amp; resources</div>
-      <h2 class="reveal">On the record</h2>
-      <div class="res-grid" data-stagger>
-        <a class="res-card reveal" href="https://goodpotatoes.netlify.app/" target="_blank" rel="noopener"><div class="k">Advisory · for leaders</div><h3>Good Potatoes</h3><p>Judge AI like any other spend: return, risk, evidence. 18 pieces on AI ROI, privacy and vendor contracts, including the Privacy Act duty for automated decisions starting 10 December, plus a 26-chapter Hospitality Tools Resource.</p><span class="go">goodpotatoes.netlify.app →</span></a>
-        <a class="res-card reveal" href="https://aicoursework.netlify.app/" target="_blank" rel="noopener"><div class="k">Enablement · free course</div><h3>AI Without the Sales Pitch</h3><p>A plain-language AI course with free tools and Q&amp;A. No hype, no sales pitch. Built to show non-technical people what good looks like.</p><span class="go">aicoursework.netlify.app →</span></a>
-        <div class="res-card reveal"><div class="k">Submission</div><h3>Parliament of Australia</h3><p>A written submission to the Australian Parliament on AI: evidence and argument on policy.</p></div>
-        <div class="res-card reveal"><div class="k">Research</div><h3>Australian data centres</h3><p>Independent research on the physical limits of AI: power, grid connections and timing, in the Australian context.</p></div>
+      <h3 class="pb-sub reveal">Writing &amp; public work</h3>
+      <div class="pb-links four" data-stagger>
+        <a class="pb-link reveal" href="https://goodpotatoes.netlify.app/" target="_blank" rel="noopener"><span class="idx">For leaders</span><strong>Good Potatoes</strong><span class="d">18 pieces on AI ROI, privacy and vendor contracts.</span></a>
+        <a class="pb-link reveal" href="https://aicoursework.netlify.app/" target="_blank" rel="noopener"><span class="idx">Free course</span><strong>AI Without the Sales Pitch</strong><span class="d">Plain-language AI training I write myself.</span></a>
+        <div class="pb-link reveal"><span class="idx">Submission</span><strong>Parliament of Australia</strong><span class="d">Written evidence and argument on AI policy.</span></div>
+        <div class="pb-link reveal"><span class="idx">Research</span><strong>Australian data centres</strong><span class="d">Power, grid connections and timing.</span></div>
       </div>
     </div>
   </section>
