@@ -14,7 +14,7 @@ This file is the agent-readable version of the website at `index.html`. The inte
 - Phone: +61 411 039 718
 - LinkedIn: https://www.linkedin.com/in/david-hynes-b22608249
 - Code: https://github.com/dhynesmnk-cyber
-- CV: https://davehynes.netlify.app/cv.pdf (PDF) and cv.md (Markdown)
+- CV: https://davehynes.netlify.app/cv.pdf (PDF) and https://davehynes.netlify.app/cv.md (Markdown)
 - Location: Melbourne home base, working remotely as a digital nomad. I commit to the team's core hours in any time zone.
 - Availability: within four weeks.
 - Right to work: Australian citizen. Contract through my Australian ABN or US LLC.
@@ -395,5 +395,5 @@ Capabilities: AI delivery leadership, stakeholder management, pilot to productio
 
 - [Good Potatoes](https://goodpotatoes.netlify.app/): judge AI like any other spend (return, risk, evidence). 18 pieces on AI ROI, privacy and vendor contracts, including the Privacy Act duty for automated decisions starting 10 December, plus a 26-chapter Hospitality Tools Resource.
 - [AI Without the Sales Pitch](https://aicoursework.netlify.app/): a plain-language AI course with free tools and Q&A. No hype, no sales pitch.
-- Written submission to the Parliament of Australia on AI.
-- Independent research on Australian data centres: the physical limits of AI (power, grid connections, timing).
+- Parliament of Australia, Submission 447 to the Joint Select Committee on Artificial Intelligence (10 September 2026): one national AI media, literacy and dialogue institution, supported by five packages (creators and content integrity, community safety, adoption and sovereign capability, governance). Summary: [submission-447.md](https://davehynes.netlify.app/submission-447.md). Full text: [submission-447.pdf](https://davehynes.netlify.app/submission-447.pdf). Committee report: https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report
+- [We need to talk about data centres](https://datacentres.netlify.app/): a public record of Australian AI data-centre sites, the entities behind them, and what is known and not known about each, with essays kept separate from the record. The physical limits of AI: power, grid connections, timing.

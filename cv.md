@@ -4,7 +4,7 @@
 
 d.hynes.mnk@gmail.com · +61 411 039 718 · davehynes.netlify.app · linkedin.com/in/david-hynes-b22608249 · github.com/dhynesmnk-cyber
 
-PDF version: https://davehynes.netlify.app/cv.pdf
+This is the Markdown version of my CV, for people and AI agents. PDF version: https://davehynes.netlify.app/cv.pdf
 
 ## Profile
 
@@ -47,7 +47,8 @@ AI Delivery Lead who takes AI from pilot to daily use: scope it with leadership,
 
 - **Good Potatoes** (https://goodpotatoes.netlify.app): 18 pieces for leaders on AI ROI, privacy and vendor contracts.
 - **AI Without the Sales Pitch** (https://aicoursework.netlify.app): a free, plain-language AI course; I write the training myself.
-- Written submission to the **Parliament of Australia** on AI; independent research on **Australian data centres** (power, grid, timing).
+- **Parliament of Australia**: Submission 447 to the Joint Select Committee on Artificial Intelligence (10 September 2026). Summary: https://davehynes.netlify.app/submission-447.md · Full text: https://davehynes.netlify.app/submission-447.pdf · Committee report: https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report
+- **Australian data centres** (https://datacentres.netlify.app/): a public record of Australian AI data-centre sites, the entities behind them, and what is known and not known about each.
 
 ## Capabilities
 

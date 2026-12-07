@@ -8,6 +8,13 @@
 - [CV (PDF)](https://davehynes.netlify.app/cv.pdf): the same CV for applicant tracking systems
 - [Full site content (Markdown)](https://davehynes.netlify.app/site.md): case studies, delivery approach, governance playbook
 
+## Public work
+
+- [Submission 447, summary (Markdown)](https://davehynes.netlify.app/submission-447.md): submission to the Parliament of Australia's Joint Select Committee on Artificial Intelligence, 10 September 2026
+- [Submission 447, full text (PDF)](https://davehynes.netlify.app/submission-447.pdf)
+- [Committee inquiry and report](https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report)
+- [We need to talk about data centres](https://datacentres.netlify.app/): a public record of Australian AI data-centre sites and the entities behind them
+
 ## Contact
 
 - Email: d.hynes.mnk@gmail.com

@@ -9,6 +9,8 @@ David Hynes' personal CV site. A single self-contained `index.html` (no build st
 - `cv.md`: agent-readable version of the CV.
 - `site.md`: agent-readable version of the full site content.
 - `llms.txt`: short index for AI agents and screening tools, pointing to the files above.
+- `submission-447.pdf`: the full submission to the Parliament of Australia's Joint Select Committee on Artificial Intelligence, as lodged.
+- `submission-447.md`: agent-readable summary of the submission's recommendations. It deliberately leaves out the personal background in section 1; the PDF has the full text.
 - `og.png`: 1200×630 link-preview image used by LinkedIn, Slack and others.
 - `headshot.jpg` (add this): portrait photo, ideally 4:5 and at least 480×600. The hero shows it when the file exists and hides the slot when it does not.
 - `README.md`: this file.
