@@ -1,0 +1,15 @@
+# David Hynes
+
+> AI Delivery Lead. I take AI from pilot to daily use for startups and growing companies: scope it with leadership, ship it with engineers, govern it, and get teams using it. Production systems for Wärtsilä USA (since September 2026) and a Tier-1 advisory firm. Melbourne home base, remote in any time zone. Open to full-time roles or contracts of six months or more; available within four weeks.
+
+## Read these
+
+- [CV (Markdown)](https://davehynes.netlify.app/cv.md): one-page CV, plain text
+- [CV (PDF)](https://davehynes.netlify.app/cv.pdf): the same CV for applicant tracking systems
+- [Full site content (Markdown)](https://davehynes.netlify.app/site.md): case studies, delivery approach, governance playbook
+
+## Contact
+
+- Email: d.hynes.mnk@gmail.com
+- LinkedIn: https://www.linkedin.com/in/david-hynes-b22608249
+- Code: https://github.com/dhynesmnk-cyber
