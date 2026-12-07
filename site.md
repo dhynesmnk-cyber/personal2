@@ -1,8 +1,10 @@
 # David Hynes
 
-**AI that works, and people who trust it.**
+**AI Delivery Lead. I take AI from pilot to daily use, and prove it pays.**
 
-I help leaders decide what AI is worth building, work alongside engineers to make it dependable, and help teams change how they work. Eight years of making change stick in hospitality consulting, and production AI systems for Wärtsilä's US data-centre business and others.
+I run AI delivery end to end for startups and growing companies: scope it with leadership, ship it with engineers, govern it, and get the team using it. Live in production at Wärtsilä USA and a Tier-1 advisory firm, backed by eight years of leading change in hospitality.
+
+Proof points: 65% less admin for Wärtsilä's Head of Business Development; 60% less review time on acquisition analysis at a Tier-1 firm; 112 untapped accounts found in a public register; 16+ venues led through change.
 
 This file is the agent-readable version of the website at `index.html`. The interactive demos (gate visualiser, suppression auditor) run in the HTML; their logic and constants are described below.
 
@@ -12,41 +14,40 @@ This file is the agent-readable version of the website at `index.html`. The inte
 - Phone: +61 411 039 718
 - LinkedIn: https://www.linkedin.com/in/david-hynes-b22608249
 - Code: https://github.com/dhynesmnk-cyber
-- Location: Australian citizen, ABN + US LLC. Sydney or remote (will match employer timezone via digital-nomad visa).
-- Availability: within four weeks. No sponsorship required in Australia.
+- CV: https://davehynes.netlify.app/cv.pdf (PDF) and cv.md (Markdown)
+- Location: Melbourne home base, working remotely as a digital nomad. I commit to the team's core hours in any time zone.
+- Availability: within four weeks.
+- Right to work: Australian citizen. Contract through my Australian ABN or US LLC.
 
 ## What I am looking for
 
-A role owning AI reliability and adoption, across the tech and the people. Product management and engineering are converging, and my strength is doing both. I want to own the layer that proves an autonomous agent system works (evaluation, observability, governance) and lead the change that gets a team using it well. I am equally at home in a leadership conversation, a workshop, or the code.
+An AI Delivery Lead role, full-time or on contract. I want to own AI delivery from the first leadership conversation to a team that uses it every day: scope the work, ship it with engineers, govern it, and measure adoption and return. Startups and growing companies, where one person can own that whole path, suit me best.
 
-Target roles: AI Delivery Lead, Founding / AI Product Engineer, Forward-Deployed Engineer, Technical AI Enablement.
+- Full-time, remote: AI Delivery Lead or Head of AI Delivery. I own delivery end to end and build the habits that keep it working after launch.
+- Contract, six months or more: take an AI initiative from pilot to production, then hand it over with the evals, governance and training in place.
 
-## How I help
+Related titles: AI Program Manager, Applied AI Delivery Lead, Head of AI Delivery.
 
-Most AI projects stall on the decisions and the people around the technology. I work across all of it.
+## How I run delivery
 
-### With leadership
-Deciding what is worth building, what good looks like, and how you know it is paying off.
-- Turned executive AI goals into a governed plan delivery teams could run (Tier-1 firm).
-- [Good Potatoes](https://goodpotatoes.netlify.app/): judge AI like any other spend. Return, risk, evidence.
-- Board-defensible payback, vendor-negotiation leverage, privacy and compliance.
+Anyone can build an AI tool today. I get teams to rely on it. The plan I run, from the first conversation with leadership to a team that uses the system every day (timings are typical for one initiative; real projects vary):
 
-### With teams
-I write the training myself and coach people to lead the change.
-- [AI Without the Sales Pitch](https://aicoursework.netlify.app/): a free, plain-language AI course and tools.
-- Eight years coaching venue staff through change that held.
-- Coached 50 non-technical winemakers into online B2B trading.
+1. Decide (weeks 1 to 2): agree the use case, what success looks like, the return it should earn and the risks. Leadership signs off a one-page decision.
+2. Pilot with an eval gate (weeks 2 to 4): build a working slice and test it against a fixed set of real cases. Go or no-go rests on evidence.
+3. Ship and govern (weeks 4 to 8): roll out with a named owner, a review queue for exceptions, tracing and guardrails, so the company can see the work and stand behind it.
+4. Adopt and measure (ongoing): I write the training and coach the team. Adoption and return are measured and reported monthly, so you know it is paying off.
 
-### With engineers
-Technical enough to read the code, shape and test each AI skill, and sign off with evidence.
-- 49 ingestion gates, eval drift-quarantine, 128 automated tests.
-- Agents run autonomously and delegate to sub-agents; a person owns the final sign-off. Enforced in code.
-- Eval harness, trace console and steering controls in production.
+Who I work with:
+- With leadership: what is worth building, what good looks like, and board-defensible payback, privacy and vendor terms. Turned executive AI goals into a governed plan delivery teams could run (Tier-1 firm). [Good Potatoes](https://goodpotatoes.netlify.app/): judge AI like any other spend.
+- With engineers: close enough to the code to read it, test it and sign off on evidence. 49 ingestion gates, eval drift-quarantine, 128 automated tests.
+- With teams: I write the training myself and coach people to lead the change. [AI Without the Sales Pitch](https://aicoursework.netlify.app/), eight years coaching venue staff, 50 winemakers coached into online B2B trading.
 
 ## Selected work
 
 ### Coldpath: finding the customers you are missing
-Account intelligence from public data. US energy-services client (client name withheld, data and code real). Code: https://github.com/dhynesmnk-cyber/coldpath
+Account intelligence from public data. US energy-services client, Sept to Oct 2026 (client name withheld; data real, code published with the client's permission). Code: https://github.com/dhynesmnk-cyber/coldpath
+
+Delivery summary: Brief: find the cold-chain operators missing from the CRM, with evidence a rep can use. Stakeholders: the client's sales team, and the person who signs off outbound. Timeline: Sept to Oct 2026. My role: owned the reliability layer. Outcome: 112 untapped accounts absent from the CRM, each with sourced evidence. How it was checked: 128 automated tests, 43/43 integration checks, and two pre-launch defects kept as regression tests.
 
 A sales team kept buying contact lists that told them who exists. The lists never showed who they were missing. I built an agent that reads a public safety register and surfaces the companies absent from their CRM. It runs ingestion, resolution and suppression autonomously, delegates research to sub-agents, and hands a person an evidenced shortlist to sign off. I owned the reliability layer: what may be trusted, what a person must review, and what must never reach outbound.
 
@@ -73,6 +74,8 @@ Principle: refusing is a success state. A gate that blocks bad data has worked. 
 ### Wärtsilä (USA): AI for data-centre power
 Market intelligence and executive operations. Current engagement since September 2026.
 
+Delivery summary: Brief: turn scattered public energy proposals into a qualified pipeline, and give the Head of BD time back for decisions. Stakeholders: Head of Business Development and the commercial team. Timeline: since September 2026 (current). My role: delivery and advisory partner; built the systems, and own reliability, governance and adoption. Outcome: three systems in production; 65% less admin for the Head of BD. How it was measured: mapped the time the Head of BD spent preparing briefs and getting documents in order before conferences, exhibitions and new-target delivery, before and after.
+
 Wärtsilä supplies utility-scale power plants and microgrids for the fast-growing energy needs of US data centres. I work directly with their Head of Business Development, building AI systems that speed up market intelligence and executive operations. I own their reliability and adoption.
 
 Numbers: 65% less daily admin for the Head of BD; multi-agent pipeline in production; 3 systems (intelligence, triage, briefing).
@@ -91,7 +94,9 @@ Reliability and adoption: the pipeline is multi-agent (separate agents monitor s
 Related: independent research on Australian data centres (power, grid connections, timing).
 
 ### Tier-1 advisory: governed AI, sourced claims
-AI tooling strategy + acquisition-analysis agent. Enterprise advisory, client not named.
+AI tooling strategy + acquisition-analysis agent. Enterprise advisory, September 2026, client not named.
+
+Delivery summary: Brief: turn leadership's AI goals into a governed plan delivery teams could run, then put it into practice. Stakeholders: executive leadership, the delivery teams, and the project lead who signs off. Timeline: September 2026. My role: strategy and delivery (governance model, tool selection, and the design of the acquisition-analysis agent). Outcome: 60% less time reviewing acquisition analysis; every tool has an owner and a test.
 
 A professional-services firm had clear AI goals from leadership, but no plan the delivery teams could run, and no governance that let staff use AI with confidence. I turned those goals into a governed tooling strategy, then designed an acquisition-analysis agent where every claim is sourced and a person signs off before anything reaches a client.
 
@@ -107,7 +112,7 @@ Guardrails: role-based access, audit trail, evidence standards, compliance rules
 
 Governance enforced in code: the strategy specifies, for each tool, an owner, an evaluation gate (source coverage, consistency, compliance), and guardrails (RBAC, audit trail, evidence standards, human sign-off). The agent enforces the gate programmatically: a breakdown only advances when coverage and consistency checks pass, and every claim cites a source that exists. Failures route to a human review queue, are corrected, and re-checked (the same fail-closed, visible-refusal discipline as Coldpath). The result is a breakdown in the same shape every time, with the evidence attached and the gate result on the front page. Review time down 60%.
 
-## How I work (rules I don't bend)
+## The playbook: rules I don't bend
 
 - Every rule has a test: each safety check is a small, predictable function with a reason attached, so it can be tested automatically on every change. No black boxes.
 - Refusals stay visible: when the system says no, it keeps the record and the reason where a person can see it. Nothing is silently dropped. The loudest problems are the most visible.
@@ -360,31 +365,31 @@ Who is building it for real: the companies shipping it to paying customers.
 
 ## The through-line: soil to glass, code to customer
 
-Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, redesigning beverage operations from procurement to sales to customer service. Every engagement was about making change stick. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops.
+Since 2018 I have been a hospitality consultant: opening venues, rebranding and relaunching them, and redesigning beverage operations from procurement to sales to customer service. Sixteen-plus venues, including award-winning restaurants, bars and bottle shops, each judged on whether the change held.
 
 > I didn't make the wine. But I knew the farmers, the grapes, the seasons, the soil, the delivery and the branding well enough to choose it, implement it, and coach the staff to run with it.
 
-From 2020 to 2024 I founded a multivendor B2B marketplace and scaled it to 50+ vendors, most of them winemakers I had to explain online B2B access to from scratch. The startup failed. I spent two years in hospitality work paying back the vendors who had supported the platform and believed in the vision, and kept building AI systems the whole time.
+From 2020 to 2024 I founded a B2B marketplace and grew it to 50+ vendors, most of them winemakers I coached into online trading. When it closed, I went back to hospitality to pay back the vendors who had backed it, and kept building AI the whole time.
 
-Those systems now run market intelligence for Wärtsilä's US data-centre business, found 112 untapped accounts in a public register, and cut acquisition-analysis review time 60% at a Tier-1 advisory firm.
+That work is now in production: market intelligence for Wärtsilä's US data-centre business, 112 untapped accounts found in a public register, and acquisition-analysis review time cut 60% at a Tier-1 advisory firm.
 
-The through-line never changed: know the whole system, translate it for the people who use it, and make the change hold. That is why I build AI that fails safely, shows its evidence, and hands a person a reviewable outcome they can stand behind.
+The through-line never changed: know the whole system, translate it for the people who use it, and make the change hold. That is what I bring to AI delivery.
 
-What this means for a team:
-- I can read the engineer's code and verify the checks. Sign-off rests on evidence.
-- I can run the leadership conversation, the discovery workshop, and the training module.
-- I have made change stick in businesses where staff had every reason to resist it.
-- I judge engagements on sustained adoption, and I define the ROI.
+What this means for your team:
+- I run the leadership conversation, the discovery workshop and the training module.
+- I can read the engineer's code and verify the checks, so sign-off rests on evidence.
+- I have led teams through change where staff had every reason to resist it.
+- I define the ROI up front and judge the work on sustained adoption.
+- I build the eval, trace and steering tools that keep a company accountable for autonomous work.
 
 ## Experience timeline
 
-- Sept 2026 to present: AI systems & strategy advisory. Wärtsilä (USA): multi-agent market intelligence, executive triage, briefing. Tier-1 professional services firm: governed tooling strategy and acquisition-analysis agent. Coldpath: account-intelligence agent for a US energy-services company. Reliability, governance and adoption owned end to end.
-- Jan to Aug 2026: career break, medical treatment. A planned break for treatment and recovery. Returned to client work in September.
-- 2024 to 2026: hospitality operations. The marketplace had failed. I stayed in hospitality work to pay back the vendors who supported the platform and believed in the vision, and kept building AI systems throughout.
-- 2020 to 2024: founder, multivendor B2B marketplace. Scaled to 50+ vendors. Explained online B2B access to non-technical winemakers and coached them into trading. Product, engineering, go-to-market and adoption.
-- 2018 to present: hospitality transformation consulting. 16+ venues: openings, rebrands, relaunches, beverage-operations redesign (procurement to sales to customer service). Every engagement measured on long-term change. Built and delivered staff training and coaching so it held.
+- Sept 2026 to present: AI delivery and strategy, contract. Wärtsilä (USA), since Sept 2026: multi-agent market intelligence, executive triage and briefing for the Head of Business Development. Coldpath, Sept to Oct 2026: account-intelligence agent for a US energy-services company. Tier-1 professional services firm, Sept 2026: governed tooling strategy and acquisition-analysis agent. Delivery, reliability, governance and adoption owned end to end.
+- 2024 to 2026: hospitality operations and independent AI work. When the marketplace closed, I went back to hospitality to pay back the vendors who had backed it, and kept building AI throughout, with a planned break in early 2026.
+- 2020 to 2024: founder, multivendor B2B marketplace. Grew it to 50+ vendors and led the team across product, engineering, go-to-market and adoption. Coached non-technical winemakers into online B2B trading.
+- 2018 to present: hospitality transformation consulting. 16+ venues: openings, rebrands, relaunches, beverage-operations redesign (procurement to sales to customer service). Led venue teams through the change and built the training and coaching so it held.
 
-Capabilities: agentic orchestration, evaluation pipelines, entity resolution, observability, governance & RBAC, human-in-the-loop, Python, TypeScript, PostgreSQL, change delivery, training & coaching, leadership advisory, process design.
+Capabilities: AI delivery leadership, stakeholder management, pilot to production, people leadership, change management, training & coaching, tool & vendor selection, risk & compliance, agentic orchestration, evaluation pipelines, observability, governance & RBAC, Python, TypeScript, PostgreSQL.
 
 ## Writing & resources
 

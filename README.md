@@ -4,10 +4,14 @@ David Hynes' personal CV site. A single self-contained `index.html` (no build st
 
 ## Files
 
-- `index.html` — the whole website. Hash-routed views (home, Coldpath, Wärtsilä, Tier-1 advisory, CV, and one page per governance & observability tool: `#/gov-eval`, `#/gov-trace`, `#/gov-steer`, `#/gov-review`, `#/gov-ledger`, `#/gov-policy`), live month-year stamp, scroll animations, and two interactive demos ported from the real Coldpath source (gate visualiser + suppression auditor). Open it directly in a browser or deploy as-is.
-- `site.md` — agent-readable version of the full site content.
-- `cv.md` — agent-readable version of the CV.
-- `README.md` — this file.
+- `index.html`: the whole website. Hash-routed views (home, Coldpath, Wärtsilä, Tier-1 advisory, CV, and one page per governance & observability tool: `#/gov-eval`, `#/gov-trace`, `#/gov-steer`, `#/gov-review`, `#/gov-ledger`, `#/gov-policy`). Home sections can be linked directly as `#/home/<section>` (for example `#/home/contact`). Live month-year stamp, scroll animations, and two interactive demos ported from the real Coldpath source (gate visualiser + suppression auditor). Open it directly in a browser or deploy as-is.
+- `cv.pdf`: one-page PDF of the CV view, linked from the "Download CV" buttons. Regenerate it whenever the CV view changes (open `#/cv`, Print, Save as PDF, A4).
+- `cv.md`: agent-readable version of the CV.
+- `site.md`: agent-readable version of the full site content.
+- `llms.txt`: short index for AI agents and screening tools, pointing to the files above.
+- `og.png`: 1200×630 link-preview image used by LinkedIn, Slack and others.
+- `headshot.jpg` (add this): portrait photo, ideally 4:5 and at least 480×600. The hero shows it when the file exists and hides the slot when it does not.
+- `README.md`: this file.
 
 ## Deploy (Netlify)
 
@@ -19,8 +23,10 @@ To deploy elsewhere, serve `index.html` from any static host.
 
 - All copy is written without em dashes and without "it's not X, it's Y" or "three X, one Y" constructions.
 - The phone number is +61 411 039 718 (no leading 0).
-- The hero date stamp is generated from the current date in JavaScript, so it updates automatically.
+- Positioning: AI Delivery Lead; Melbourne home base, remote in any time zone; full-time or contracts of six months or more.
+- The month-year stamp ("Anyone can build an AI tool in December 2026") in the How I run delivery section is generated from the current date in JavaScript, so it updates automatically.
 - Scroll animations respect `prefers-reduced-motion`.
+- Internal links have real `#/...` addresses and use `history.pushState`, so Back, open-in-new-tab and keyboard navigation work.
 
 ## Contact
 
