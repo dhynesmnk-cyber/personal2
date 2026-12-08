@@ -22,15 +22,15 @@ AI Delivery Lead who takes AI from pilot to daily use: scope it and set the road
 >
 > Sean Hughes, Head of Business Development, Wärtsilä (USA)
 
-### Account-intelligence agents (contract) · Ndustrial (USA)
+### AI delivery lead (contract) · Ndustrial (USA)
 *Sep to Oct 2026 · cold-chain energy-optimisation software · for the Head of Product Marketing and a six-person sales team*
-- Coldpath: found **112 untapped accounts** absent from the CRM by reading EPA chemical-storage filings (1,382 facilities) through **49 ingestion gates** and entity resolution (272 aliases to 126 accounts). Owned the reliability layer: eval drift-quarantine, versioned scoring rules, provenance, and human sign-off enforced in the export filter. Two pre-launch defects became regression tests; **128 automated tests**.
-- Eventpath: tracks **44 key accounts** across four industry events with six-factor confidence scoring and human approval. With the team's attendee access, it ranks the attendee list and drafts introductions a salesperson approves and sends.
+- Coldpath account-intelligence agent: found **112 untapped accounts** absent from the CRM by reading EPA chemical-storage filings (1,382 facilities) through **49 ingestion gates** and entity resolution (272 aliases to 126 accounts). Owned the reliability layer: eval drift-quarantine, versioned scoring rules, provenance, and human sign-off enforced in the export filter. Two pre-launch defects became regression tests; **128 automated tests**.
+- Eventpath event-intelligence agent: tracks **44 key accounts** across four industry events with six-factor confidence scoring and human approval. With the team's attendee access, it ranks the attendee list and drafts introductions a salesperson approves and sends.
 - Code: https://github.com/dhynesmnk-cyber/coldpath
 
-### Governed AI strategy + acquisition-analysis agent · Tier-1 professional services firm
+### AI strategy and delivery advisor (contract) · Tier-1 professional services firm
 *Sep 2026 · client not named*
-- Turned executive AI goals into a governed plan delivery teams could run: tool selection, evaluation gates, guardrails, and an owner and a test for every tool (RBAC, audit trail, evidence standards, compliance, human sign-off).
+- Turned executive AI goals into a governed AI strategy delivery teams could run: tool selection, evaluation gates, guardrails, and an owner and a test for every tool (RBAC, audit trail, evidence standards, compliance, human sign-off).
 - Acquisition-analysis agent with a sourced-claims gate and lead review: **60% less review time**.
 
 ## Leadership and change experience
@@ -54,6 +54,17 @@ AI Delivery Lead who takes AI from pilot to daily use: scope it and set the road
 - **Parliament of Australia**: Submission 447 to the Joint Select Committee on Artificial Intelligence (10 September 2026). Summary: https://davehynes.netlify.app/submission-447.md · Full text: https://davehynes.netlify.app/submission-447.pdf · Committee report: https://www.aph.gov.au/Parliamentary_Business/Committees/Joint/Artificial_Intelligence/ArtificialIntelligence/Report
 - **Australian data centres** (https://datacentres.netlify.app/): a public record of Australian AI data-centre sites, the entities behind them, and what is known and not known about each.
 
+## Education and certifications
+
+- **Google Cloud**: Professional Agentic Architect, Associate Cloud Engineer, Generative AI Learning Paths (2026)
+- **The AI Executive**, Multiverse School (2026)
+- **The Operations Translator**, AI Adoption School (2025)
+- **LLM Academy** AI Consulting (2024)
+- Advanced Diploma of Business Management
+- Diploma of Hospitality Management (2011)
+
 ## Skills
 
-AI delivery leadership · AI strategy & roadmaps · Discovery & scoping · Stakeholder management · Pilot to production · Generative AI & LLM agents · Agentic orchestration · Evaluation pipelines · Observability · Governance & RBAC · Risk & compliance · Tool & vendor selection · People leadership · Cross-functional teams · Change management · Training & coaching · Python · TypeScript · PostgreSQL
+AI delivery leadership · Program management · AI strategy & roadmaps · Use-case discovery & scoping · Stakeholder management · Agile delivery · Budgets & milestones · Pilot to production · Generative AI & LLM agents · Agentic orchestration · Evaluation pipelines · Observability · Governance & RBAC · Risk & compliance · Tool & vendor selection · People leadership · Cross-functional teams · Change management · Training & coaching · Google Cloud (GCP) · Python · TypeScript · PostgreSQL
+
+References on request.
