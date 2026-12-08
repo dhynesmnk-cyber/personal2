@@ -2,9 +2,9 @@
 
 **AI Delivery Lead. I take AI from pilot to daily use, and prove it pays.**
 
-I run AI delivery end to end for startups and growing companies: scope it with leadership, ship it with engineers, govern it, and get the team using it. Live in production at Wärtsilä USA and a Tier-1 advisory firm, backed by eight years of leading change in hospitality.
+I run AI delivery end to end for startups and growing companies: scope it with leadership, ship it with engineers, govern it, and get the team using it. Systems in production at Wärtsilä USA and a Tier-1 advisory firm, and account-intelligence agents for Ndustrial's sales team, backed by eight years of leading change in hospitality.
 
-Proof points: 65% less admin for Wärtsilä's Head of Business Development; 60% less review time on acquisition analysis at a Tier-1 firm; 112 untapped accounts found in a public register; 16+ venues led through change.
+Proof points: 65% less admin for Wärtsilä's Head of Business Development; 60% less review time on acquisition analysis at a Tier-1 firm; 112 untapped accounts found for Ndustrial in public EPA filings; 16+ venues led through change.
 
 This file is the agent-readable version of the website at `index.html`. The interactive demos (gate visualiser, suppression auditor) run in the HTML; their logic and constants are described below.
 
@@ -44,20 +44,27 @@ Who I work with:
 
 ## Selected work
 
-### Coldpath: finding the customers you are missing
-Account intelligence from public data. US energy-services client, Sept to Oct 2026 (client name withheld; data real, code published with the client's permission). Code: https://github.com/dhynesmnk-cyber/coldpath
+### Ndustrial: Coldpath + Eventpath, finding the customers you are missing, then meeting them
+Account-intelligence agents for Ndustrial (https://www.ndustrial.com/), energy-optimisation software for the cold chain. Sept to Oct 2026, contract. Data real, code published with the client's permission. Code: https://github.com/dhynesmnk-cyber/coldpath
 
-Delivery summary: Brief: find the cold-chain operators missing from the CRM, with evidence a rep can use. Stakeholders: the client's sales team, and the person who signs off outbound. Timeline: Sept to Oct 2026. My role: owned the reliability layer. Outcome: 112 untapped accounts absent from the CRM, each with sourced evidence. How it was checked: 128 automated tests, 43/43 integration checks, and two pre-launch defects kept as regression tests.
+Delivery summary: Brief: find the cold-chain operators missing from the CRM, then get the sales team in front of them at the events they attend. Stakeholders: Ndustrial's Head of Product Marketing, and the six-person sales team they lead. Timeline: Sept to Oct 2026. My role: designed and built both agents as a contractor, and owned the reliability layer (what may be trusted, what a person must review, and what must never reach outbound). Outcome: 112 untapped accounts absent from the CRM, each with sourced evidence, and event intelligence on the 44 key accounts. How it was checked: 128 automated tests, 43/43 integration checks, two pre-launch defects kept as regression tests, and a person approves every event signal.
 
-A sales team kept buying contact lists that told them who exists. The lists never showed who they were missing. I built an agent that reads a public safety register and surfaces the companies absent from their CRM. It runs ingestion, resolution and suppression autonomously, delegates research to sub-agents, and hands a person an evidenced shortlist to sign off. I owned the reliability layer: what may be trusted, what a person must review, and what must never reach outbound.
+Ndustrial's Head of Product Marketing leads a six-person sales team that kept buying contact lists. The lists showed who exists and never who they were missing. I built two agents for that team. Coldpath reads public EPA filings on chemical use and storage to find the cold-chain companies absent from their CRM. It runs ingestion, resolution and suppression autonomously, delegates research to sub-agents, and hands a person an evidenced shortlist to sign off. Eventpath then finds where those accounts will be at industry events and, once the team is registered, ranks the attendee list and drafts introductions. A person signs off every lead, and a salesperson sends every message.
 
 Numbers: 1,382 facilities read from the EPA register; 49 specified safety gates; 272 aliases resolved to 126 real accounts; 112 untapped accounts absent from the CRM; 128 automated tests.
 
-The story: the client sells demand-response services to cold-chain operators (refrigerated warehouses and distribution centres). Purchased lists quietly include existing customers under subsidiary names and arrive with no evidence. We reframed the question to: which companies in our market are absent from our CRM, and why would they take the call? The answer was regulatory. Any US facility holding more than 10,000 lb of anhydrous ammonia must file a Risk Management Plan with the EPA, and those filings are public (name, address, industry, chemical quantity, accident history, grid region). That makes the register a near-complete, regularly updated census of the cold-chain market, free of charge.
+The story: Ndustrial makes energy-optimisation software for the cold chain (refrigerated warehouses, cold-storage logistics and food production). Purchased lists quietly include existing customers under subsidiary names and arrive with no evidence. We reframed the question to: which companies in our market are absent from our CRM, and why would they take the call? The answer was regulatory. Any US facility holding more than 10,000 lb of anhydrous ammonia must file a Risk Management Plan with the EPA, and those filings are public (name, address, industry, chemical quantity, accident history, grid region). That makes the register a near-complete, regularly updated census of the cold-chain market, free of charge.
 
 What I owned: fetching the data was the easy part. The real work was deciding what may be trusted, what a person must review, and what must never reach outbound, then proving those decisions in code. The agent ranks and pursues leads on its own. A person owns the final sign-off, and that policy lives in the export filter.
 
 Pipeline: public register (1,382 EPA filings) -> safety gates (pass / warn / refuse) -> entity resolution (same company, many names) -> customer check (do not pitch your own client) -> whitespace (register minus CRM = 112) -> research (sub-agents cite or drop) -> human sign-off (agent runs, person owns outcome) -> CRM (confirmed leads + briefs).
+
+Part two, Eventpath: meet them where they will be. Eventpath takes the 44 key accounts from Coldpath's EPA research and watches four industry events for them: GroceryShop, the IDDBA Show, ASHRAE conferences and FMI events.
+1. Before the event, public signals. The agent collects public evidence that a key account is exhibiting, speaking, sponsoring or attending: official speaker pages, exhibitor directories, sponsor pages and company newsrooms. Every signal carries its source link, the exact words on the page, and a confidence score from six weighted factors (type of participation, source quality and name match at 0.24 each; independent corroboration at 0.12; recency and event certainty at 0.08 each) with hard caps: an event without confirmed dates can never score above 0.60, and nothing ever scores 1.00. No signal counts until a person approves it; a rejection needs a reason; every decision is logged. Briefing notes are built from approved signals only.
+2. Once the team is registered, the attendee list. When the sales team is confirmed as attendees and the event's own web app gives them access, the agent reads the attendee list in its JSON form through that same access, ranks the people worth meeting against the key accounts, prepares the context for each, and drafts introductions and meeting requests. A salesperson approves and sends each one.
+Rules: the agent sends nothing itself; no CRM writes; no bought lists; gated sources only with the team's own access; $0 tool spend against a $60 monthly cap. Sources are classed approved, degraded or blocked; a blocked source is recorded and never worked around.
+First live run, 17 September 2026: 22 seconds, 10 public signals across 7 of the 44 accounts (seven speakers and three sponsors at GroceryShop 2026), all held for a person to check.
+Screenshots (names replaced with placeholders to keep the client's target list private): https://davehynes.netlify.app/img/eventpath-dashboard.webp (account dashboard), https://davehynes.netlify.app/img/eventpath-evidence.webp (one signal's evidence), https://davehynes.netlify.app/img/eventpath-score.webp (its six-factor confidence score).
 
 Two bugs caught before launch, now permanent regression tests:
 1. A number that was not real. A self-reported units error makes a marine terminal (Neches Terminal, 89 million lb) the highest-scoring cold-chain prospect in the country. Root cause: EPA data is self-reported and may contain errors; trusting a field just because it exists was the defect. Fix: a distribution check, anything above ten times the 99th percentile is excluded from scoring and sent for human review with its reason recorded. Nothing is silently dropped.
@@ -371,7 +378,7 @@ Since 2018 I have been a hospitality consultant: opening venues, rebranding and 
 
 From 2020 to 2024 I founded a B2B marketplace and grew it to 50+ vendors, most of them winemakers I coached into online trading. When it closed, I went back to hospitality to pay back the vendors who had backed it, and kept building AI the whole time.
 
-That work is now in production: market intelligence for Wärtsilä's US data-centre business, 112 untapped accounts found in a public register, and acquisition-analysis review time cut 60% at a Tier-1 advisory firm.
+That work now runs for real clients: market intelligence for Wärtsilä's US data-centre business, 112 untapped accounts found for Ndustrial's sales team in public EPA filings, and acquisition-analysis review time cut 60% at a Tier-1 advisory firm.
 
 The through-line never changed: know the whole system, translate it for the people who use it, and make the change hold. That is what I bring to AI delivery.
 
@@ -384,7 +391,7 @@ What this means for your team:
 
 ## Experience timeline
 
-- Sept 2026 to present: AI delivery and strategy, contract. Wärtsilä (USA), since Sept 2026: multi-agent market intelligence, executive triage and briefing for the Head of Business Development. Coldpath, Sept to Oct 2026: account-intelligence agent for a US energy-services company. Tier-1 professional services firm, Sept 2026: governed tooling strategy and acquisition-analysis agent. Delivery, reliability, governance and adoption owned end to end.
+- Sept 2026 to present: AI delivery and strategy, contract. Wärtsilä (USA), since Sept 2026: multi-agent market intelligence, executive triage and briefing for the Head of Business Development. Ndustrial, Sept to Oct 2026: Coldpath and Eventpath account-intelligence agents for the Head of Product Marketing and a six-person sales team. Tier-1 professional services firm, Sept 2026: governed tooling strategy and acquisition-analysis agent. Delivery, reliability, governance and adoption owned end to end.
 - 2024 to 2026: hospitality operations and independent AI work. When the marketplace closed, I went back to hospitality to pay back the vendors who had backed it, and kept building AI throughout, with a planned break in early 2026.
 - 2020 to 2024: founder, multivendor B2B marketplace. Grew it to 50+ vendors and led the team across product, engineering, go-to-market and adoption. Coached non-technical winemakers into online B2B trading.
 - 2018 to present: hospitality transformation consulting. 16+ venues: openings, rebrands, relaunches, beverage-operations redesign (procurement to sales to customer service). Led venue teams through the change and built the training and coaching so it held.
