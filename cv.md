@@ -18,6 +18,10 @@ AI Delivery Lead who takes AI from pilot to daily use: scope it with leadership,
 - **65% less admin** for the Head of BD, measured by mapping the time spent preparing briefs and getting documents in order before conferences, exhibitions and new-target delivery.
 - Market intelligence: sub-agents monitor, qualify (evaluation gate) and track public energy proposals and grid-interconnection requirements, producing a qualified pipeline of power opportunities for commercial strategy.
 
+> "David took our AI work from an idea to something I use every day. He scoped it around how I actually work, built the market-intelligence pipeline and my daily brief, and measured the result: about 65% less time on briefing and document preparation. He is as comfortable in a commercial conversation as he is in the technical detail."
+>
+> Sean Hughes, Head of Business Development, Wärtsilä (USA)
+
 ### Account-intelligence agents (contract) · Ndustrial (USA)
 *Sept to Oct 2026 · cold-chain energy-optimisation software · for the Head of Product Marketing and a six-person sales team*
 - Coldpath: found **112 untapped accounts** absent from the CRM by reading EPA chemical-storage filings (1,382 facilities) through **49 ingestion gates** and entity resolution (272 aliases to 126 accounts). Owned the reliability layer: eval drift-quarantine, versioned scoring rules, provenance, and human sign-off enforced in the export filter. Two pre-launch defects became regression tests; **128 automated tests**.
