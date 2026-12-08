@@ -76,6 +76,6 @@ AI Delivery Lead who takes AI from pilot to daily use: scope it and set the road
 **Tools**
 
 - **Microsoft:** Microsoft 365 Copilot, Copilot Studio, Azure AI, Power Platform, Dynamics 365, Entra ID, DLP
-- **Also:** Google Cloud (GCP), Notion, GitHub, Python, TypeScript, PostgreSQL, YAML, OAuth
+- **Also:** Google Cloud (GCP), ChatGPT, Claude, Cursor, Notion, Slack, GitHub, Python, TypeScript, PostgreSQL, YAML, OAuth
 
 References on request.
