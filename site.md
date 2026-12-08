@@ -85,6 +85,8 @@ Delivery summary: Brief: turn scattered public energy proposals into a qualified
 
 Wärtsilä supplies utility-scale power plants and microgrids for the fast-growing energy needs of US data centres. I work directly with their Head of Business Development, building AI systems that speed up market intelligence and executive operations. I own their reliability and adoption.
 
+What the client says: "David took our AI work from an idea to something I use every day. He scoped it around how I actually work, built the market-intelligence pipeline and my daily brief, and measured the result: about 65% less time on briefing and document preparation. He is as comfortable in a commercial conversation as he is in the technical detail." (Sean Hughes, Head of Business Development, Wärtsilä (USA))
+
 Numbers: 65% less daily admin for the Head of BD; multi-agent pipeline in production; 3 systems (intelligence, triage, briefing).
 
 The story: data centres need enormous amounts of power. The proposals, grid-interconnection requirements and energy filings that signal a real opportunity are public but scattered, unstructured and constant. The commercial team needs to know which ones matter quickly. The Head of BD needs to spend time on decisions instead of drowning in email, messages and call transcripts.
