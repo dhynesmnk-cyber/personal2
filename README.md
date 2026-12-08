@@ -4,13 +4,14 @@ David Hynes' personal CV site. A single self-contained `index.html` (no build st
 
 ## Files
 
-- `index.html`: the whole website. Hash-routed views (home, Coldpath, Wärtsilä, Tier-1 advisory, CV, and one page per governance & observability tool: `#/gov-eval`, `#/gov-trace`, `#/gov-steer`, `#/gov-review`, `#/gov-ledger`, `#/gov-policy`). Home sections can be linked directly as `#/home/<section>` (for example `#/home/contact`). Live month-year stamp, scroll animations, and two interactive demos ported from the real Coldpath source (gate visualiser + suppression auditor). Open it directly in a browser or deploy as-is.
+- `index.html`: the whole website. Hash-routed views (home, Ndustrial: Coldpath + Eventpath at `#/coldpath`, Wärtsilä, Tier-1 advisory, CV, and one page per governance & observability tool: `#/gov-eval`, `#/gov-trace`, `#/gov-steer`, `#/gov-review`, `#/gov-ledger`, `#/gov-policy`). Home sections can be linked directly as `#/home/<section>` (for example `#/home/contact`). Live month-year stamp, scroll animations, and two interactive demos ported from the real Coldpath source (gate visualiser + suppression auditor). Open it directly in a browser or deploy as-is.
 - `cv.pdf`: one-page PDF of the CV view, linked from the "Download CV" buttons. Regenerate it whenever the CV view changes (open `#/cv`, Print, Save as PDF, A4).
 - `cv.md`: agent-readable version of the CV.
 - `site.md`: agent-readable version of the full site content.
 - `llms.txt`: short index for AI agents and screening tools, pointing to the files above.
 - `submission-447.pdf`: the full submission to the Parliament of Australia's Joint Select Committee on Artificial Intelligence, as lodged.
 - `submission-447.md`: agent-readable summary of the submission's recommendations. It deliberately leaves out the personal background in section 1; the PDF has the full text.
+- `img/eventpath-*.webp`: three Eventpath screenshots for the Ndustrial case study. Account names, domains and people are replaced with placeholders before capture, so the client's target list never appears on the public site.
 - `og.png`: 1200×630 link-preview image used by LinkedIn, Slack and others.
 - `headshot.jpg` (add this): portrait photo, ideally 4:5 and at least 480×600. The hero shows it when the file exists and hides the slot when it does not.
 - `README.md`: this file.

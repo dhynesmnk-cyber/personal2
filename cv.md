@@ -8,7 +8,7 @@ This is the Markdown version of my CV, for people and AI agents. PDF version: ht
 
 ## Profile
 
-AI Delivery Lead who takes AI from pilot to daily use: scope it with leadership, ship it with engineers, govern it, and get teams using it. Production systems for Wärtsilä USA and a Tier-1 advisory firm, built on eight years of leading change in hospitality and founding a 50+ vendor B2B marketplace. Melbourne home base, remote in any time zone. Full-time or contracts of six months or more; available within four weeks.
+AI Delivery Lead who takes AI from pilot to daily use: scope it with leadership, ship it with engineers, govern it, and get teams using it. AI systems for Wärtsilä USA, Ndustrial and a Tier-1 advisory firm, built on eight years of leading change in hospitality and founding a 50+ vendor B2B marketplace. Melbourne home base, remote in any time zone. Full-time or contracts of six months or more; available within four weeks.
 
 ## AI delivery
 
@@ -18,10 +18,10 @@ AI Delivery Lead who takes AI from pilot to daily use: scope it with leadership,
 - **65% less admin** for the Head of BD, measured by mapping the time spent preparing briefs and getting documents in order before conferences, exhibitions and new-target delivery.
 - Market intelligence: sub-agents monitor, qualify (evaluation gate) and track public energy proposals and grid-interconnection requirements, producing a qualified pipeline of power opportunities for commercial strategy.
 
-### Coldpath account-intelligence agent · US energy-services company
-*Sept to Oct 2026 · client name withheld · code published with permission*
-- Found **112 untapped accounts** absent from the CRM by reading the EPA RMP register (1,382 facilities) through **49 ingestion gates** and entity resolution (272 aliases to 126 accounts).
-- Owned the reliability layer: eval drift-quarantine, versioned scoring rules, provenance, and human sign-off enforced in the export filter. Two pre-launch defects became regression tests; **128 automated tests**.
+### Account-intelligence agents (contract) · Ndustrial (USA)
+*Sept to Oct 2026 · cold-chain energy-optimisation software · for the Head of Product Marketing and a six-person sales team*
+- Coldpath: found **112 untapped accounts** absent from the CRM by reading EPA chemical-storage filings (1,382 facilities) through **49 ingestion gates** and entity resolution (272 aliases to 126 accounts). Owned the reliability layer: eval drift-quarantine, versioned scoring rules, provenance, and human sign-off enforced in the export filter. Two pre-launch defects became regression tests; **128 automated tests**.
+- Eventpath: tracks **44 key accounts** across four industry events with six-factor confidence scoring and human approval. With the team's attendee access, it ranks the attendee list and drafts introductions a salesperson approves and sends.
 - Code: https://github.com/dhynesmnk-cyber/coldpath
 
 ### Governed AI strategy + acquisition-analysis agent · Tier-1 professional services firm
