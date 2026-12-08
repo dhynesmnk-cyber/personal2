@@ -8,7 +8,7 @@ This is the Markdown version of my CV, for people and AI agents. PDF version: ht
 
 ## Profile
 
-AI Delivery Lead who takes AI from pilot to daily use: scope it with leadership, ship it with engineers, govern it, and get teams using it. AI systems for Wärtsilä USA, Ndustrial and a Tier-1 advisory firm, built on eight years of leading change in hospitality and founding a 50+ vendor B2B marketplace. Melbourne home base, remote in any time zone. Full-time or contracts of six months or more; available within four weeks.
+AI Delivery Lead who takes AI from pilot to daily use: scope it with leadership, ship it with engineers, govern it, and get teams using it. AI systems for Wärtsilä USA, Ndustrial and a Tier-1 advisory firm, built on eight years of leading change in hospitality and founding a 50+ vendor B2B marketplace. Melbourne home base; remote in any time zone, hybrid or on-site, and open to relocating. Full-time or contracts of six months or more; available within four weeks.
 
 ## AI delivery
 

@@ -4,6 +4,8 @@
 
 I run AI delivery end to end for startups and growing companies: scope it with leadership, ship it with engineers, govern it, and get the team using it. Systems in production at Wärtsilä USA and a Tier-1 advisory firm, and account-intelligence agents for Ndustrial's sales team, backed by eight years of leading change in hospitality.
 
+Remote in your time zone, or on-site anywhere. Melbourne is home base and I will relocate for the right role. Available within four weeks.
+
 Proof points: 65% less admin for Wärtsilä's Head of Business Development; 60% less review time on acquisition analysis at a Tier-1 firm; 112 untapped accounts found for Ndustrial in public EPA filings; 16+ venues led through change.
 
 This file is the agent-readable version of the website at `index.html`. The interactive demos (gate visualiser, suppression auditor) run in the HTML; their logic and constants are described below.
@@ -15,7 +17,7 @@ This file is the agent-readable version of the website at `index.html`. The inte
 - LinkedIn: https://www.linkedin.com/in/david-hynes-b22608249
 - Code: https://github.com/dhynesmnk-cyber
 - CV: https://davehynes.netlify.app/cv.pdf (PDF) and https://davehynes.netlify.app/cv.md (Markdown)
-- Location: Melbourne home base, working remotely as a digital nomad. I commit to the team's core hours in any time zone.
+- Location: Melbourne home base. Remote, hybrid or on-site, and open to relocating anywhere for the right role.
 - Availability: within four weeks.
 - Right to work: Australian citizen. Contract through my Australian ABN or US LLC.
 
@@ -23,8 +25,13 @@ This file is the agent-readable version of the website at `index.html`. The inte
 
 An AI Delivery Lead role, full-time or on contract. I want to own AI delivery from the first leadership conversation to a team that uses it every day: scope the work, ship it with engineers, govern it, and measure adoption and return. Startups and growing companies, where one person can own that whole path, suit me best.
 
-- Full-time, remote: AI Delivery Lead or Head of AI Delivery. I own delivery end to end and build the habits that keep it working after launch.
+- Full-time: AI Delivery Lead or Head of AI Delivery. I own delivery end to end and build the habits that keep it working after launch.
 - Contract, six months or more: take an AI initiative from pilot to production, then hand it over with the evals, governance and training in place.
+
+Remote, hybrid or on-site: your call.
+- Remote: I work your team's core hours in any time zone, so the distance shows up on a map and nowhere else.
+- Hybrid: remote day to day, and in the room for kick-offs, workshops and the meetings that need a face. I travel for them.
+- On-site: open to relocating anywhere for the right role. Melbourne is home base today.
 
 Related titles: AI Program Manager, Applied AI Delivery Lead, Head of AI Delivery.
 

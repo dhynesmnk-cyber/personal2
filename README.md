@@ -26,7 +26,7 @@ To deploy elsewhere, serve `index.html` from any static host.
 
 - All copy is written without em dashes and without "it's not X, it's Y" or "three X, one Y" constructions.
 - The phone number is +61 411 039 718 (no leading 0).
-- Positioning: AI Delivery Lead; Melbourne home base, remote in any time zone; full-time or contracts of six months or more.
+- Positioning: AI Delivery Lead; Melbourne home base; remote in any time zone, hybrid or on-site, open to relocating anywhere; full-time or contracts of six months or more. Lead with flexibility: the site never states a preference for remote.
 - The month-year stamp ("Anyone can build an AI tool in December 2026") in the How I run delivery section is generated from the current date in JavaScript, so it updates automatically.
 - Scroll animations respect `prefers-reduced-motion`.
 - Internal links have real `#/...` addresses and use `history.pushState`, so Back, open-in-new-tab and keyboard navigation work.
