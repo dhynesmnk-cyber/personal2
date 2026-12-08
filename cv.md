@@ -65,6 +65,17 @@ AI Delivery Lead who takes AI from pilot to daily use: scope it and set the road
 
 ## Skills
 
-AI delivery leadership · Program management · AI strategy & roadmaps · Use-case discovery & scoping · Stakeholder management · Agile delivery · Budgets & milestones · Pilot to production · Generative AI & LLM agents · Agentic orchestration · Evaluation pipelines · Observability · Governance & RBAC · Risk & compliance · Tool & vendor selection · People leadership · Cross-functional teams · Change management · Training & coaching · Google Cloud (GCP) · Python · TypeScript · PostgreSQL
+**AI delivery**
+
+- **Lead:** Program management, agile, budgets and milestones, stakeholder and vendor management
+- **Decide:** AI strategy and roadmaps, use-case discovery and scoping, requirements
+- **Pilot:** LLM agents, agentic workflows, prototyping, evaluation and testing, pilot to production
+- **Govern:** Responsible AI, data governance, risk and compliance, observability, RBAC
+- **Adopt:** Change management, training and coaching, people leadership, cross-functional teams
+
+**Tools**
+
+- **Microsoft:** Microsoft 365 Copilot, Copilot Studio, Azure AI, Power Platform, Dynamics 365, Entra ID, DLP
+- **Also:** Google Cloud (GCP), Notion, GitHub, Python, TypeScript, PostgreSQL, YAML, OAuth
 
 References on request.

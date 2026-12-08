@@ -407,7 +407,7 @@ What this means for your team:
 
 Education and certifications: Google Cloud: Professional Agentic Architect, Associate Cloud Engineer, Generative AI Learning Paths (2026); The AI Executive, Multiverse School (2026); The Operations Translator, AI Adoption School (2025); LLM Academy AI Consulting (2024); Advanced Diploma of Business Management; Diploma of Hospitality Management (2011). References on request.
 
-Skills: AI delivery leadership, program management, AI strategy & roadmaps, use-case discovery & scoping, stakeholder management, agile delivery, budgets & milestones, pilot to production, generative AI & LLM agents, agentic orchestration, evaluation pipelines, observability, governance & RBAC, risk & compliance, tool & vendor selection, people leadership, cross-functional teams, change management, training & coaching, Google Cloud (GCP), Python, TypeScript, PostgreSQL.
+Skills, grouped under AI delivery. Lead: program management, agile, budgets and milestones, stakeholder and vendor management. Decide: AI strategy and roadmaps, use-case discovery and scoping, requirements. Pilot: LLM agents, agentic workflows, prototyping, evaluation and testing. Govern: responsible AI, data governance, risk and compliance, observability. Adopt: change management, training and coaching, people leadership, cross-functional teams. Tools: Microsoft 365 Copilot, Copilot Studio, Azure AI, Power Platform, Dynamics 365, Entra ID, DLP; Google Cloud (GCP), Notion, GitHub, Python, TypeScript, PostgreSQL, YAML, OAuth.
 
 ## Writing & resources
 
