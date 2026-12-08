@@ -2,7 +2,7 @@
 
 **AI Delivery Lead. I take AI from pilot to daily use, and prove it pays.**
 
-I run AI delivery end to end for startups and growing companies: scope it with leadership, ship it with engineers, govern it, and get the team using it. Systems in production at Wärtsilä USA and a Tier-1 advisory firm, and account-intelligence agents for Ndustrial's sales team, backed by eight years of leading change in hospitality.
+I run AI delivery end to end for startups and growing companies: scope it and set the roadmap with leadership, ship it with engineers, govern it, and get the team using it. Systems in production at Wärtsilä USA and a Tier-1 advisory firm, and account-intelligence agents for Ndustrial's sales team, backed by eight years of leading change in hospitality.
 
 Remote in your time zone, or on-site anywhere. Melbourne is home base and I will relocate for the right role. Available within four weeks.
 
@@ -39,7 +39,7 @@ Related titles: AI Program Manager, Applied AI Delivery Lead, Head of AI Deliver
 
 Anyone can build an AI tool today. I get teams to rely on it. The plan I run, from the first conversation with leadership to a team that uses the system every day (timings are typical for one initiative; real projects vary):
 
-1. Decide (weeks 1 to 2): agree the use case, what success looks like, the return it should earn and the risks. Leadership signs off a one-page decision.
+1. Decide (weeks 1 to 2): agree the use case, what success looks like, the return it should earn and the risks. Leadership signs off the scope and a one-page roadmap.
 2. Pilot with an eval gate (weeks 2 to 4): build a working slice and test it against a fixed set of real cases. Go or no-go rests on evidence.
 3. Ship and govern (weeks 4 to 8): roll out with a named owner, a review queue for exceptions, tracing and guardrails, so the company can see the work and stand behind it.
 4. Adopt and measure (ongoing): I write the training and coach the team. Adoption and return are measured and reported monthly, so you know it is paying off.
@@ -405,7 +405,7 @@ What this means for your team:
 - 2020 to 2024: founder, multivendor B2B marketplace. Grew it to 50+ vendors and led the team across product, engineering, go-to-market and adoption. Coached non-technical winemakers into online B2B trading.
 - 2018 to present: hospitality transformation consulting. 16+ venues: openings, rebrands, relaunches, beverage-operations redesign (procurement to sales to customer service). Led venue teams through the change and built the training and coaching so it held.
 
-Capabilities: AI delivery leadership, stakeholder management, pilot to production, people leadership, change management, training & coaching, tool & vendor selection, risk & compliance, agentic orchestration, evaluation pipelines, observability, governance & RBAC, Python, TypeScript, PostgreSQL.
+Skills: AI delivery leadership, AI strategy & roadmaps, discovery & scoping, stakeholder management, pilot to production, generative AI & LLM agents, agentic orchestration, evaluation pipelines, observability, governance & RBAC, risk & compliance, tool & vendor selection, people leadership, cross-functional teams, change management, training & coaching, Python, TypeScript, PostgreSQL.
 
 ## Writing & resources
 
