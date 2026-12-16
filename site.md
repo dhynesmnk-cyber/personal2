@@ -1,8 +1,8 @@
 # David Hynes
 
-**AI Delivery Lead. I take AI from pilot to daily use, and prove it pays.**
+**AI Delivery Lead. What we build has to survive how fast cybersecurity is changing.**
 
-I run AI delivery end to end for startups and growing companies: scope it and set the roadmap with leadership, ship it with engineers, govern it, and get the team using it. Systems in production at Wärtsilä USA and a Tier-1 advisory firm, and account-intelligence agents for Ndustrial's sales team, backed by eight years of leading change in hospitality.
+AI agents now find and exploit software flaws in minutes. I take AI from pilot to daily use built to hold up against that: rules enforced outside the model, the critical ones proved, a person accountable for every outcome, and a return you can measure. I run AI delivery end to end for startups and growing companies: scope it and set the roadmap with leadership, ship it with engineers, govern it, and get the team using it. Systems in production at Wärtsilä USA and a Tier-1 advisory firm, and account-intelligence agents for Ndustrial's sales team, backed by eight years of leading change in hospitality.
 
 Remote in your time zone, or on-site anywhere. Melbourne is home base and I will relocate for the right role. Available within four weeks.
 
@@ -35,13 +35,33 @@ Remote, hybrid or on-site: your call.
 
 Related titles: AI Program Manager, Applied AI Delivery Lead, Head of AI Delivery.
 
+## Why it matters now
+
+Attackers now hand the work to AI agents. Testing alone can't keep pace. In 2026 AI started finding software flaws faster than teams can patch them, and attackers started pointing agents at live systems. A test checks the cases someone thought to write. A proof checks every case a rule covers, and this quarter the tools to write proofs at delivery speed arrived.
+
+- 11 minutes: for attackers' AI agents to go from mapping an application to writing files on its server, through a flaw nobody knew about (Amazon Threat Intelligence, 20 November 2026). https://aws.amazon.com/blogs/security/chinese-nexus-actors-cairn-ai-agents-found-a-zero-day-on-their-own/
+- 10,000+: high- or critical-severity vulnerabilities found in a month by one AI model (Claude Mythos Preview) and about 50 partners (Anthropic, Project Glasswing update, 22 May 2026). https://www.anthropic.com/research/glasswing-initial-update
+- 2 weeks: average time to patch each of those high- or critical-severity bugs. Finding is now faster than fixing (same source).
+- 3.6 months: for the length of task AI agents can complete to double, for attackers and defenders alike (METR, November 2026).
+
+> Most software is riddled with bugs, which AI can now easily find and exploit. The standard defenses against cyberattacks are no longer sufficient: we need ways to prove that code is free of bugs. (Anthropic Frontier Red Team, October 2026)
+
+What I'm building into delivery for the next three months (December 2026 to March 2027). At that doubling rate, the agents of March 2027 will take on roughly twice the work of today's, on both sides.
+
+- Proved agent rules (AWS Greenlight, preview since 1 December 2026): the rules an agent must follow are written in plain English, turned into formal policy and proved to hold, with conflicts and unapproved access flagged before launch, then enforced outside the agent on every action from deny by default. Runs as a power for Kiro and a plugin for Claude Code and Codex. https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents
+- Proofs over code (Anthropic and Theorem, October 2026): models now write formal proofs at scale and a proof checker confirms every line. Claude proved that 239 entry points across 123 open-source libraries never crash on any input under 64 MB, and found bugs that had survived years of testing on the way. In delivery, it belongs on the small, critical functions where one bug would be a breach. https://www.anthropic.com/research/formal-verification
+- AI security review on every change: attackers already use AI agents to find flaws, so scan your own code with AI on every change and shorten the time from finding a bug to shipping the fix. After Project Glasswing, Anthropic's advice to software developers was to shorten their patch cycles.
+- Sandboxes that check every action: every tool call and network request is checked before it runs, and anything not approved is refused, so a model talked into something by a web page or an email still can't take an action the rules don't allow. Greenlight deploys its proved rules to AgentCore Gateway or AWS's open-source Strands Box sandbox. https://aws.amazon.com/greenlight/
+
+More on the formal verification page (#/gov-verify), below.
+
 ## How I run delivery
 
 Anyone can build an AI tool today. I get teams to rely on it. The plan I run, from the first conversation with leadership to a team that uses the system every day (timings are typical for one initiative; real projects vary):
 
 1. Decide (weeks 1 to 2): agree the use case, what success looks like, the return it should earn and the risks. Leadership signs off the scope and a one-page roadmap.
 2. Pilot with an eval gate (weeks 2 to 4): build a working slice and test it against a fixed set of real cases. Go or no-go rests on evidence.
-3. Ship and govern (weeks 4 to 8): roll out with a named owner, a review queue for exceptions, tracing and guardrails, so the company can see the work and stand behind it.
+3. Ship and govern (weeks 4 to 8): roll out with a named owner, a review queue for exceptions, tracing, and guardrails enforced outside the model, with the rules that must never break proved first. The company can see the work and stand behind it.
 4. Adopt and measure (ongoing): I write the training and coach the team. Adoption and return are measured and reported monthly, so you know it is paying off.
 
 Who I work with:
@@ -130,13 +150,13 @@ Governance enforced in code: the strategy specifies, for each tool, an owner, an
 
 ## The playbook: rules I don't bend
 
-- Every rule has a test: each safety check is a small, predictable function with a reason attached, so it can be tested automatically on every change. No black boxes.
+- Every rule has a test, the critical ones a proof: each safety check is a small, predictable function with a reason attached, so it can be tested automatically on every change. The rules that must never break are also proved to hold in every case. No black boxes.
 - Refusals stay visible: when the system says no, it keeps the record and the reason where a person can see it. Nothing is silently dropped. The loudest problems are the most visible.
 - Autonomous inside, accountable at the edge: agents work independently and delegate to sub-agents. A person owns the final outcome and can pause, redirect or re-scope the run at any time. Autonomy inside, accountability at the edge, enforced in the code.
 
 ## Governance & observability
 
-Agents should be as autonomous as possible: a clear mandate, sub-agents to delegate the work, and a human only at the end. That autonomy is only safe when the company can see the work, review it, steer it mid-run, and stand behind the outcome. So I build the internal tools that make that possible.
+Agents should be as autonomous as possible: a clear mandate, sub-agents to delegate the work, and a human only at the end. That autonomy is only safe when the company can see the work, review it, steer it mid-run, prove the critical rules hold, and stand behind the outcome. So I build the internal tools that make that possible.
 
 - Eval harness: every gate, prompt and scoring rule replayed against a fixed eval set on each change; a drift gate quarantines any score lift that shifts too many cases.
 - Trace console: each sub-agent's inputs, outputs, provenance and cost, visible as the work happens.
@@ -144,6 +164,7 @@ Agents should be as autonomous as possible: a clear mandate, sub-agents to deleg
 - Review queue & sign-off: exceptions and final outcomes land with a named owner who reviews the evidence and signs off the result.
 - Accountability ledger: an append-only audit of decisions, rule versions and who approved what.
 - Policy as code: role-based access, evidence standards and compliance rules enforced in the export filter and the gates.
+- Formal verification: the rules that must never break, proved to hold in every case and enforced outside the model.
 
 ### Eval harness (page: #/gov-eval)
 
@@ -378,6 +399,47 @@ Who is building it for real: the companies shipping it to paying customers.
 - HashiCorp Sentinel: policy as code for infrastructure changes in HCP Terraform and Terraform Enterprise, with advisory, soft mandatory and hard mandatory enforcement; overrides are recorded. https://developer.hashicorp.com/sentinel/docs/concepts/enforcement-levels
 - Auth0 for AI Agents (Okta, GA November 2025): FGA for RAG so an agent only reaches documents its user may see, and asynchronous authorization that pauses critical actions until a person approves. https://auth0.com/blog/auth0-for-ai-agents-generally-available/
 - Databricks Unity Catalog ABAC (GA May 2026): row filters and column masks defined once against governed tags and applied to every matching table, with automated classification of sensitive data. https://www.databricks.com/blog/abac-row-filtering-and-column-masking-policies-governed-tags-and-data-classification-are-now
+
+### Formal verification (page: #/gov-verify)
+
+Proof that a rule holds in every case, before an attacker looks for the one that breaks it. Formal verification proves that a policy or a piece of code follows a rule in every possible case, instead of the cases someone thought to test. When the proof fails, it hands back the exact case that breaks the rule. It used to take specialists years. Models now write the proofs and a proof checker confirms them, which brings it inside a normal delivery cycle.
+
+Why it matters: when attackers run agents, the case you didn't test is the one they find. Tests, evals and fuzzing all check samples. In 2026 attackers' AI agents found a flaw nobody knew about and wrote files to the server in about 11 minutes (Amazon Threat Intelligence), and one AI model with about 50 partners found more than ten thousand high- or critical-severity vulnerabilities in a month (Anthropic). A proof covers every input and every ordering the rule describes, and checks rules against each other for loopholes. Writing proofs used to be the bottleneck: the seL4 kernel took two person-years to build and twenty to verify. In October 2026 Claude wrote about 180 million lines of machine-checked proof across 123 open-source libraries, and on 1 December AWS put Greenlight into preview, applying the same idea to the rules AI agents run under.
+
+In plain terms: the rule is "the agent never spends more than $1,000 in a calendar month". A test tries a few purchases and checks the total. A proof reasons about every possible run: any number of purchases, any amounts, any order, two sub-agents buying at the same time. If any run reaches $1,001, the prover finds it and shows you how.
+
+Numbers: 8.5M Windows devices crashed by one CrowdStrike content update that had passed its validator (Microsoft's estimate, July 2024). 100M+ people's data taken from Capital One's cloud storage through one misconfigured firewall and the credentials behind it (2019). About 20 MB: the input needed to trigger a memory bug Claude found while writing a proof; fuzzers typically cap inputs at 1 MB (Anthropic, 2026).
+
+The dangers of not having it:
+
+- The case nobody tested: a CrowdStrike content update crashed about 8.5 million Windows computers in July 2024. A new template type defined 21 input fields, but the code that called it supplied only 20; no test used a specific value in the 21st field, so the validator and the tests passed it. CrowdStrike then added a check on the number of input fields and bounds checking in the interpreter.
+- The path between two settings: in 2019 an attacker took the personal data of about 100 million people in the US and 6 million in Canada from Capital One's cloud storage. A misconfigured web application firewall could be tricked into handing over cloud credentials, and those credentials could reach storage holding customer data. The OCC imposed an $80 million penalty.
+- The input too big to fuzz: while proving open-source libraries crash-free, Claude found a decompressor that wrote past the end of its memory, but only on inputs of about 20 MB with one rare layout. Fuzzers typically cap inputs at 1 MB; the same effort turned up bugs that had escaped detection for years despite trillions of test runs.
+- The wrong rule, proved: the proof checked the rule as written, on the system as modelled, and nobody checked that the rule says what the business meant. As Anthropic puts it, "formally verified" does not mean "bug-free".
+
+How I create it (state it plainly, prove it holds, enforce it outside the model). This is the method I'm adding to delivery now, starting where one failure would cost the most. It builds on the Coldpath gates, which are already pure functions with a stated rule and a test: the shape a prover can check. Proof sits alongside the eval harness: evals judge quality across many cases; proofs guarantee the few rules that must always hold.
+
+1. Pick what must never happen: the few rules where one failure is too many.
+2. Write it with the owner: plain English, signed off by the person accountable.
+3. Formalise, then read back: the tool drafts the formal rule; a person checks it says the same.
+4. Prove it holds: every input and ordering; a failure returns the breaking case.
+5. Check the rules together: conflicts and unapproved access found before launch.
+6. Enforce outside the model: deny by default, every action checked as it runs.
+7. Re-prove on every change: a new rule, prompt, tool or model reruns the proof.
+8. Record the proof: result and rule version written to the ledger.
+
+The page includes an interactive demo (test or proof, spend limit): three versions of a $1,000-a-month spend rule for two purchasing sub-agents. All three pass the same five tests the team wrote. An exhaustive check of every run in a small model (up to 3 purchases of $100 to $1,000, split across 2 sub-agents, in every possible order) breaks version A (caps each purchase, never the month: $100 then $1,000 is allowed) and version B (two sub-agents both read the running total before either records a charge: $1,100 spent), and finds no breaking run for version C (checks and reserves against the total in one atomic step) across 20,620 runs.
+
+The discipline: prove the few rules where one failure is too many, and keep tests and evals for everything else; write each rule in plain English with its owner and have a person read the formal version back; enforce proved rules outside the model through policy as code; rerun the proofs on every change and log each result with its rule version to the ledger; say exactly what was proved.
+
+> Formal verification, which was historically practical only for bespoke expert-crafted guarantees in the most safety-critical code, will soon be as practical as fuzzing is today for almost all production software. (Anthropic Frontier Red Team, "LLMs are making formal software verification feasible at a much larger scale", October 2026)
+
+Who is building it for real: the companies shipping it to paying customers.
+
+- AWS Greenlight (preview since 1 December 2026): plain-language rules for agents, drafted from documents and agent traces, verified to hold, checked for conflicts and unapproved access, and enforced outside the agent from deny by default; a power for Kiro and a plugin for Claude Code and Codex. Delta Air Lines, LoanLogics and Datadog are among the companies looking to use it. https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents
+- Anthropic and Theorem (October 2026): about 180 million lines of Rocq proof showing 239 entry points across 123 open-source libraries never crash on any input under 64 MB. Theorem offers to run the pipeline for other open-source projects and publishes a Claude skill for verifying your own code. https://www.anthropic.com/research/formal-verification
+- AWS Zelkova: turns AWS access policies into logic and asks a solver questions such as "can anyone outside this account read this data?"; run at the scale of about a billion solver queries a day (Neha Rungta, "A billion SMT queries a day", 2022). https://www.amazon.science/publications/a-billion-smt-queries-a-day
+- Automated Reasoning checks in Amazon Bedrock Guardrails (GA August 2025, Sydney region June 2026): checks each model answer against a formal policy of a domain's rules; AWS claims up to 99% accuracy in detecting correct answers. https://aws.amazon.com/about-aws/whats-new/2025/08/automated-reasoning-checks-amazon-bedrock-guardrails/
 
 ## The through-line: soil to glass, code to customer
 
