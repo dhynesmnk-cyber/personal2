@@ -24,7 +24,7 @@ AI Delivery Lead who takes AI from pilot to daily use: scope it and set the road
 
 ### AI delivery lead (contract) · Ndustrial (USA)
 *Sep to Oct 2026 · cold-chain energy-optimisation software · for the Head of Product Marketing and a six-person sales team*
-- Coldpath account-intelligence agent: found **112 untapped accounts** absent from the CRM by reading EPA chemical-storage filings (1,382 facilities) through **49 ingestion gates** and entity resolution (272 aliases to 126 accounts). Owned the reliability layer: eval drift-quarantine, versioned scoring rules, provenance, and human sign-off enforced in the export filter. Two pre-launch defects became regression tests; **128 automated tests**.
+- Coldpath account-intelligence agent: found **123 prospect accounts** by reading EPA chemical-storage filings (1,382 facilities) through **49 ingestion gates**, entity resolution (272 aliases to 126 accounts) and customer suppression. Owned the reliability layer: eval drift-quarantine, versioned scoring rules, provenance, and human sign-off enforced in the export filter. Two pre-launch defects became regression tests; **178 automated tests**.
 - Eventpath event-intelligence agent: tracks **44 key accounts** across four industry events with six-factor confidence scoring and human approval. With the team's attendee access, it ranks the attendee list and drafts introductions a salesperson approves and sends.
 - Code: https://github.com/dhynesmnk-cyber/coldpath
 
